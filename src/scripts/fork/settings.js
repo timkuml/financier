@@ -16,6 +16,7 @@ angular
   .controller(
     "settingsCtrl",
     function (
+      $q,
       $timeout,
       budgetRecord,
       flags,
@@ -51,16 +52,22 @@ angular
         // Only writes into the record, flagNames.save() below saves it once.
         accountGroups.applyGroups(budgetRecord, this.accountGroups);
 
-        return flagNames.save(budgetRecord, this.flagNames).then(() => {
-          this.flagNames = flagNames.get(budgetRecord);
-          this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
-          this.saved = true;
+        // The save is a native PouchDB promise: $q.when brings the result
+        // back into the digest, otherwise "Gespeichert" never shows up.
+        return $q
+          .when(flagNames.save(budgetRecord, this.flagNames))
+          .then(() => {
+            this.flagNames = flagNames.get(budgetRecord);
+            this.accountGroups = angular.copy(
+              accountGroups.groups(budgetRecord),
+            );
+            this.saved = true;
 
-          $timeout.cancel(hideSaved);
-          hideSaved = $timeout(() => {
-            this.saved = false;
-          }, 2000);
-        });
+            $timeout.cancel(hideSaved);
+            hideSaved = $timeout(() => {
+              this.saved = false;
+            }, 2000);
+          });
       };
     },
   );
