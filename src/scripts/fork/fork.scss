@@ -78,3 +78,20 @@ fork-clear-all {
   margin-left: auto;
   padding-right: 1em;
 }
+
+// Outflow popover in the budget view: a bit larger, so the columns are
+// readable, and the rows are clickable (jump to the transaction, see
+// transactionLink.js).
+.drop .outflow-tip {
+  width: 45em;
+  max-width: 90vw;
+  height: 15em;
+}
+
+.fork-transaction-link {
+  cursor: pointer;
+
+  &:hover .account__td {
+    background-color: $primary-hover;
+  }
+}
