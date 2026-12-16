@@ -37,6 +37,17 @@ const en = {
   NO_ACCOUNT: "No account",
   BUDGET_BY_CATEGORIES: "Group by categories",
   BUDGET_BY_ACCOUNTS: "Group by accounts",
+  HIDE_CATEGORY: "Hide category",
+  SHOW_CATEGORY: "Show category again",
+  HIDE_CATEGORY_REST_MESSAGE:
+    '"{{category}}" still has {{amount}} left this month. Move the rest back to "Available to budget" (lowers this month\'s budget by that amount)? Past months stay unchanged.',
+  HIDE_CATEGORY_BOOK_REST: "Move rest back",
+  HIDE_CATEGORY_KEEP_REST: "Just hide",
+  HIDDEN_CATEGORIES: "Hidden categories",
+  HIDDEN_CATEGORIES_HINT:
+    "Hidden categories are no longer offered for transactions and only appear in the budget in months with activity. Calculations stay unchanged.",
+  HIDDEN_CATEGORIES_NONE:
+    'No hidden categories. Hide one via its name in the budget › "Hide category".',
 };
 
 const de = {
@@ -75,6 +86,17 @@ const de = {
   NO_ACCOUNT: "Ohne Konto",
   BUDGET_BY_CATEGORIES: "Nach Kategorien gruppieren",
   BUDGET_BY_ACCOUNTS: "Nach Konten gruppieren",
+  HIDE_CATEGORY: "Kategorie ausblenden",
+  SHOW_CATEGORY: "Kategorie wieder einblenden",
+  HIDE_CATEGORY_REST_MESSAGE:
+    "„{{category}}“ hat diesen Monat noch {{amount}} übrig. Den Rest zurück ins „Verfügbar“ buchen (das Budget dieses Monats sinkt um diesen Betrag)? Vergangene Monate bleiben unverändert.",
+  HIDE_CATEGORY_BOOK_REST: "Rest zurückbuchen",
+  HIDE_CATEGORY_KEEP_REST: "Nur ausblenden",
+  HIDDEN_CATEGORIES: "Ausgeblendete Kategorien",
+  HIDDEN_CATEGORIES_HINT:
+    "Ausgeblendete Kategorien werden bei Buchungen nicht mehr angeboten und erscheinen im Budget nur noch in Monaten mit Aktivität. Die Berechnung bleibt unverändert.",
+  HIDDEN_CATEGORIES_NONE:
+    "Keine ausgeblendeten Kategorien. Ausblenden über den Kategorienamen im Budget › „Kategorie ausblenden“.",
 };
 
 angular.module("financier").config(($translateProvider) => {

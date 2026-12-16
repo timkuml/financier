@@ -73,6 +73,32 @@
     </section>
 
     <section class="settings__section">
+      <h2 class="settings__heading">{{'HIDDEN_CATEGORIES' | translate}}</h2>
+      <p class="settings__hint">{{'HIDDEN_CATEGORIES_HINT' | translate}}</p>
+
+      <p class="settings__hint" ng-if="!settingsCtrl.hiddenCategories.length">
+        {{'HIDDEN_CATEGORIES_NONE' | translate}}
+      </p>
+
+      <div
+        class="settings__group"
+        ng-repeat="category in settingsCtrl.hiddenCategories track by category.id"
+      >
+        <span class="settings__hidden-category">
+          <i class="fa fa-eye-slash"></i> {{category.name}}
+          <span class="settings__check-hint">{{category.group}}</span>
+        </span>
+        <button
+          type="button"
+          class="button button--link settings__group-button"
+          ng-click="settingsCtrl.showCategory($index)"
+        >
+          <i class="fa fa-eye"></i> {{'SHOW_CATEGORY' | translate}}
+        </button>
+      </div>
+    </section>
+
+    <section class="settings__section">
       <h2 class="settings__heading">{{'DISPLAY_OPTIONS' | translate}}</h2>
       <p class="settings__hint">{{'DISPLAY_OPTIONS_HINT' | translate}}</p>
 

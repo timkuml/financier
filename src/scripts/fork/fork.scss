@@ -299,3 +299,36 @@ fork-budget-view-switch {
 .fork-category-account__select {
   width: 100%;
 }
+
+// Hidden categories (hiddenCategories.js)
+.fork-category--gone {
+  display: none !important;
+}
+
+.fork-category--hidden {
+  .budget__category-label,
+  .budget__month-cell--display {
+    opacity: 0.5;
+  }
+
+  .budget__category-name > span::after {
+    font-family: FontAwesome;
+    content: "\f070"; // fa-eye-slash
+    margin-left: 0.4em;
+    font-size: 0.85em;
+  }
+}
+
+.fork-category-hide {
+  display: block;
+  margin: 0 0 0.5em;
+  padding-left: 0;
+}
+
+.settings__hidden-category {
+  flex: 1;
+
+  .settings__check-hint {
+    margin-left: 0.5em;
+  }
+}

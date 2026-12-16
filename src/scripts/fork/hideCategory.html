@@ -1,0 +1,16 @@
+<h2>{{'HIDE_CATEGORY' | translate}}</h2>
+
+<p
+  translate="HIDE_CATEGORY_REST_MESSAGE"
+  translate-values="{category: category, amount: (balance | intCurrency : true : currencyDigits | currency : currencySymbol : currencyDigits)}"
+></p>
+
+<footer>
+  <button class="primary" ng-click="confirm('book')">
+    {{'HIDE_CATEGORY_BOOK_REST' | translate}}
+  </button>
+  <button ng-click="confirm('hide')">
+    {{'HIDE_CATEGORY_KEEP_REST' | translate}}
+  </button>
+  <button ng-click="closeThisDialog()">{{'CANCEL' | translate}}</button>
+</footer>

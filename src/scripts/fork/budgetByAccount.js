@@ -215,6 +215,7 @@ angular
               id: outer.$eval(attrs.forkCategoryAccount),
               budgetRecord: outer.$eval("dbCtrl.budgetRecord"),
               accounts: outer.$eval("dbCtrl.accounts"),
+              dbCtrl: outer.$eval("dbCtrl"),
             };
           }
 
