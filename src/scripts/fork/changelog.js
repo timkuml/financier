@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 11,
+    date: "2026-12-16",
+    changes: [
+      "Änderungsprotokoll deutlich breiter, Hinweis zum Neustart der App entfernt, Datumsangaben mit Jahr (16.12.26).",
+    ],
+  },
+  {
     version: 10,
     date: "2026-12-16",
     changes: [

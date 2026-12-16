@@ -120,6 +120,12 @@ fork-clear-all {
   opacity: 0.8;
 }
 
+// Changelog dialog: about as wide as the budget list on the overview.
+.ngdialog.ngdialog-theme-default.fork-changelog-dialog .ngdialog-content {
+  width: 700px;
+  max-width: 90vw;
+}
+
 .fork-changelog__info {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -135,11 +141,6 @@ fork-clear-all {
   }
 }
 
-.fork-changelog__hint {
-  color: $dark-gray;
-  font-size: 0.9em;
-}
-
 .fork-changelog__list {
   max-height: 50vh;
   overflow-y: auto;
@@ -147,6 +148,7 @@ fork-clear-all {
 
 .fork-changelog__entry {
   h3 {
+    text-align: left;
     font-size: 1.05em;
     font-weight: 400;
     margin: 1em 0 0.25em;
