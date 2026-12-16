@@ -7,6 +7,13 @@
 
 export default [
   {
+    version: "1.30",
+    date: "2026-12-16",
+    changes: [
+      "iPhone-App vom Home-Bildschirm, zweiter Anlauf gegen den weißen Schleier: iOS 26 lässt ihn weg, wenn ganz oben ein fester Balken in einer Farbe liegt. Ein unsichtbarer grüner Balken sorgt jetzt dafür, die Statusleiste wird grün. Die Einstellung aus 1.29 (durchscheinende Statusleiste) ist wieder raus, sie hielt den Schleier fest. Dafür die App noch einmal löschen und neu hinzufügen.",
+    ],
+  },
+  {
     version: "1.29",
     date: "2026-12-16",
     changes: [

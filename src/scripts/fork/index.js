@@ -2,7 +2,7 @@
 // Everything the fork adds lives in this folder, so upstream syncs stay simple.
 
 import "./fork.scss";
-import "./safeArea.scss";
+import "./topEdge.js";
 
 import "./translations.js";
 import "./popoverViewport.js";
