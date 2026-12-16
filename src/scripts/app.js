@@ -9,3 +9,5 @@ import "./app.controllers.js";
 import "./app.directives.js";
 import "./app.filters.js";
 import "./app.services.js";
+
+import "./fork/index.js";
