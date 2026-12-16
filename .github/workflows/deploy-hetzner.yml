@@ -37,7 +37,9 @@ jobs:
       - name: Build dist
         run: pnpm build
       - name: Check that .htaccess is in dist
-        run: test -f dist/.htaccess
+        run: test -f dist/.htaccess && test -f dist/sync/.htaccess
+      - name: Make sure no sync config lands in dist
+        run: rm -f dist/sync/config.php
       - name: Upload changed files via FTPS
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
@@ -47,5 +49,9 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # sync/config.php holds the server credentials. It is not in git and
+          # is uploaded once by hand; excluding it here guarantees the deploy
+          # never uploads, overwrites or deletes it.
           exclude: |
             **/.DS_Store
+            sync/config.php

@@ -7,3 +7,4 @@ npm-debug.log
 .env
 playwright-report/
 test-results/
+public/sync/config.php
