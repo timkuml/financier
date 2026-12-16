@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.35",
+    date: "2026-12-16 23:16",
+    changes: [
+      "Sync-Anzeige ist jetzt eine Wolke statt eines Kreises. Beim Abgleich erscheinen darin von links drei Punkte (bei 25, 50 und 75 %), am Ende der Haken. Offline ist die Wolke gestrichelt mit der Zahl wartender Änderungen, bei einem Fehler steht ein Stopp-Zeichen darin.",
+    ],
+  },
+  {
     version: "1.34",
     date: "2026-12-16 23:15",
     changes: [

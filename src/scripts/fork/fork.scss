@@ -714,36 +714,31 @@ fork-budget-view-switch {
   }
 }
 
-.fork-sync__track {
+.fork-sync__cloud {
   fill: none;
   stroke: currentColor;
   stroke-width: 4;
-  opacity: 0.3;
+  stroke-linejoin: round;
 }
 
-.fork-sync__ring {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 4;
-  stroke-linecap: round;
-  transition: stroke-dasharray 0.3s ease-out;
+.fork-sync__circle--offline .fork-sync__cloud {
+  stroke-dasharray: 6 5;
+}
+
+.fork-sync__dot {
+  fill: currentColor;
 }
 
 .fork-sync__check {
   fill: none;
   stroke: currentColor;
-  stroke-width: 7;
+  stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.fork-sync__cloud {
-  fill: currentColor;
-  opacity: 0.7;
-}
-
 .fork-sync__count {
-  fill: #fff;
+  fill: currentColor;
   font-size: 15px;
   font-weight: 600;
 }
