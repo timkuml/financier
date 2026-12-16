@@ -57,3 +57,8 @@
 .app-view__sidebar-footer-button--sign-in {
   display: none;
 }
+
+// Same on the budget overview: hide "Upgrade/Sign up" and "Login".
+.budgets-header__action[ng-if="!userCtrl.email"] {
+  display: none;
+}
