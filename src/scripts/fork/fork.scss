@@ -72,3 +72,9 @@
 .budgets-footer {
   display: none;
 }
+
+// "Alle abgleichen" toggle: pushed to the right end of the action row.
+fork-clear-all {
+  margin-left: auto;
+  padding-right: 1em;
+}

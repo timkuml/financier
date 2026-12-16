@@ -8,6 +8,8 @@ const en = {
   FLAG_NAMES_HINT:
     "Give each flag color its own meaning. Empty fields keep the color name.",
   NO_FLAG: "None",
+  CLEAR_ALL_TRANSACTIONS: "Mark all as cleared",
+  UNCLEAR_ALL_TRANSACTIONS: "Unmark all as cleared",
 };
 
 const de = {
@@ -17,6 +19,8 @@ const de = {
   FLAG_NAMES_HINT:
     "Gib jeder Markierungsfarbe eine eigene Bedeutung. Leere Felder behalten den Farbnamen.",
   NO_FLAG: "Keine",
+  CLEAR_ALL_TRANSACTIONS: "Alle als abgeglichen markieren",
+  UNCLEAR_ALL_TRANSACTIONS: "Abgleich-Markierungen entfernen",
 };
 
 angular.module("financier").config(($translateProvider) => {
