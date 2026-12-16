@@ -1,0 +1,51 @@
+<div
+  class="app-view__accounts-list-border"
+  ng-class="{'app-view__accounts-list-border--no-top': !$first}"
+  ng-repeat="group in groups track by group.id"
+>
+  <div class="app-view__accounts-title" ng-click="toggle(group)">
+    <span class="app-view__accounts-name">
+      <i
+        class="fa fa-angle-down app-view__accounts-angle"
+        ng-class="{'app-view__accounts-angle--collapsed': isCollapsed(group)}"
+      ></i>
+      {{group.name}}
+    </span>
+    <span class="app-view__accounts-value"
+      >{{dbCtrl.totalAccountsBalance(group.accounts) | intCurrency : true :
+      dbCtrl.currencyDigits | currency : dbCtrl.currencySymbol :
+      dbCtrl.currencyDigits}}</span
+    >
+  </div>
+
+  <ul
+    class="app-view__accounts-list"
+    ng-sortable="dbCtrl.accountSortable"
+    collapse="isCollapsed(group)"
+    touch-start="dbCtrl.accountSortable.disabled = true"
+    touch-end="dbCtrl.accountSortable.disabled = false"
+  >
+    <li
+      class="app-view__account"
+      ng-repeat="account in group.accounts"
+      ui-sref="user.app.manager.view.account({accountId: account.id})"
+      ui-sref-active="app-view__account--active"
+      edit-account="account"
+      on-remove-account="dbCtrl.removeAccount(account)"
+      on-account-change="dbCtrl.filterAccounts()"
+    >
+      <span class="app-view__name"
+        >{{account.name}}
+        <i
+          class="fa fa-eye-slash fork-account-off-budget"
+          ng-if="!account.onBudget"
+          title="{{'OFF_BUDGET' | translate}}"
+        ></i
+      ></span>
+      <span
+        >{{account.cache.balance | intCurrency : true : dbCtrl.currencyDigits |
+        currency : dbCtrl.currencySymbol : dbCtrl.currencyDigits}}</span
+      >
+    </li>
+  </ul>
+</div>

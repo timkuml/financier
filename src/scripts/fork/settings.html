@@ -21,6 +21,58 @@
     </section>
 
     <section class="settings__section">
+      <h2 class="settings__heading">{{'ACCOUNT_GROUPS' | translate}}</h2>
+      <p class="settings__hint">{{'ACCOUNT_GROUPS_HINT' | translate}}</p>
+
+      <div
+        class="settings__group"
+        ng-repeat="group in settingsCtrl.accountGroups track by group.id"
+      >
+        <input
+          type="text"
+          class="form__textarea settings__flag-input"
+          maxlength="40"
+          ng-model="group.name"
+          placeholder="{{'ACCOUNT_GROUP_NAME' | translate}}"
+        />
+        <button
+          type="button"
+          class="button button--link settings__group-button"
+          ng-disabled="$first"
+          ng-click="settingsCtrl.moveGroup($index, -1)"
+          title="{{'MOVE_UP' | translate}}"
+        >
+          <i class="fa fa-arrow-up"></i>
+        </button>
+        <button
+          type="button"
+          class="button button--link settings__group-button"
+          ng-disabled="$last"
+          ng-click="settingsCtrl.moveGroup($index, 1)"
+          title="{{'MOVE_DOWN' | translate}}"
+        >
+          <i class="fa fa-arrow-down"></i>
+        </button>
+        <button
+          type="button"
+          class="button button--link-danger settings__group-button"
+          ng-click="settingsCtrl.removeGroup($index)"
+          title="{{'FORK_DELETE' | translate}}"
+        >
+          <i class="fa fa-minus-circle"></i>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="button button--link"
+        ng-click="settingsCtrl.addGroup()"
+      >
+        <i class="fa fa-plus"></i> {{'ADD_ACCOUNT_GROUP' | translate}}
+      </button>
+    </section>
+
+    <section class="settings__section">
       <h2 class="settings__heading">{{'DISPLAY_OPTIONS' | translate}}</h2>
       <p class="settings__hint">{{'DISPLAY_OPTIONS_HINT' | translate}}</p>
 

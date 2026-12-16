@@ -5,6 +5,7 @@ import "./fork.scss";
 
 import "./translations.js";
 import "./flagNames.js";
+import "./accountGroups.js";
 import "./displayPrefs.js";
 import "./settings.js";
 import "./clearAll.js";
