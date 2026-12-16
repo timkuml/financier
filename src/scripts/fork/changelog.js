@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 12,
+    date: "2026-12-16",
+    changes: [
+      "Versionsanzeige nur noch auf der Startseite, im geöffneten Budget bleibt der Platz für den Budgetnamen.",
+    ],
+  },
+  {
     version: 11,
     date: "2026-12-16",
     changes: [

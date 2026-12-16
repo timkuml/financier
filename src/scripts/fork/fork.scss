@@ -103,16 +103,6 @@ fork-clear-all {
   cursor: pointer;
   white-space: nowrap;
   font-size: 0.9rem;
-
-  .app-view__title & {
-    padding: 0 0.75em;
-    opacity: 0.85;
-
-    &:hover {
-      opacity: 1;
-      background-color: rgba(0, 0, 0, 0.1);
-    }
-  }
 }
 
 .fork-version__build {

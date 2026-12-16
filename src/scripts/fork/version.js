@@ -1,10 +1,9 @@
-// Version label ("v8 · 16.12. 18:20") in the header of the budget overview
-// and the budget view. Clicking it opens the fork changelog, so it is easy
+// Version label ("v12 · 16.12.26 18:20") in the header of the budget
+// overview (start screen). Clicking it opens the fork changelog, so it is easy
 // to see whether the latest deploy is running or the PWA needs a restart.
 //
 // Used as <li class="budgets-header__action" fork-version></li> in
-// src/views/budgets.html and <fork-version></fork-version> in
-// src/views/appView.html. FORK_BUILD comes from buildInfo.js via Vite define.
+// src/views/budgets.html. FORK_BUILD comes from buildInfo.js via Vite define.
 
 import moment from "moment";
 import changelog from "./changelog.js";
