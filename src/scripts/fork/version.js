@@ -19,15 +19,15 @@ angular
       number: changelog[0].version,
       upstream: VERSION.number,
       hash: FORK_BUILD.hash,
-      buildShort: time.format("DD.MM. HH:mm"),
-      buildLong: time.format("DD.MM.YYYY HH:mm"),
+      buildShort: time.format("DD.MM.YY HH:mm"),
+      buildLong: time.format("DD.MM.YY HH:mm"),
       changelog: changelog.map((entry) => ({
         ...entry,
-        date: moment(entry.date).format("DD.MM.YYYY"),
+        date: moment(entry.date).format("DD.MM.YY"),
       })),
     };
   })
-  .directive("forkVersion", (forkVersion, ngDialog, $rootScope) => ({
+  .directive("forkVersion", (forkVersion, ngDialog, $rootScope, $timeout) => ({
     restrict: "EA",
     scope: {},
     template: `v{{ v.number }} <small class="fork-version__build">· {{ v.buildShort }}</small>`,
@@ -39,17 +39,19 @@ angular
       element.on("click", (event) => {
         event.stopPropagation();
 
-        const dialogScope = $rootScope.$new();
-        dialogScope.v = forkVersion;
+        // Open inside a digest, so the dialog renders right away.
+        $timeout(() => {
+          const dialogScope = $rootScope.$new();
+          dialogScope.v = forkVersion;
 
-        ngDialog.open({
-          template: changelogHtml,
-          plain: true,
-          scope: dialogScope,
-          className: "ngdialog-theme-default fork-changelog-dialog",
-          preCloseCallback: () => dialogScope.$destroy(),
+          ngDialog.open({
+            template: changelogHtml,
+            plain: true,
+            scope: dialogScope,
+            className: "ngdialog-theme-default modal fork-changelog-dialog",
+            preCloseCallback: () => dialogScope.$destroy(),
+          });
         });
-        scope.$applyAsync();
       });
     },
   }));

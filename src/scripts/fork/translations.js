@@ -14,8 +14,6 @@ const en = {
   FORK_VERSION: "Version",
   FORK_BASED_ON: "based on",
   FORK_BUILD_TIME: "Built",
-  FORK_UPDATE_HINT:
-    "If a newer deploy is online but an older version shows here, close the app completely and open it again.",
 };
 
 const de = {
@@ -31,8 +29,6 @@ const de = {
   FORK_VERSION: "Version",
   FORK_BASED_ON: "basiert auf",
   FORK_BUILD_TIME: "Gebaut",
-  FORK_UPDATE_HINT:
-    "Ist ein neueres Deploy online, hier aber noch die alte Version zu sehen, die App ganz schließen und neu öffnen.",
 };
 
 angular.module("financier").config(($translateProvider) => {
