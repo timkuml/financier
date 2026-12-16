@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 22,
+    date: "2026-12-16",
+    changes: [
+      "Ausgaben-Popup im Budget: Spalte „Betrag“ ist jetzt übersetzt (stand vorher als „Amount“ da).",
+    ],
+  },
+  {
     version: 20,
     date: "2026-12-16",
     changes: [

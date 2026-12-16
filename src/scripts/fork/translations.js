@@ -2,6 +2,8 @@
 // the existing tables, so the upstream JSON files stay untouched.
 
 const en = {
+  // Upstream uses AMOUNT (outflow popover) but has no translation for it.
+  AMOUNT: "Amount",
   SETTINGS: "Settings",
   SETTINGS_SAVED: "Saved.",
   DISPLAY_OPTIONS: "Display",
@@ -52,6 +54,7 @@ const en = {
 };
 
 const de = {
+  AMOUNT: "Betrag",
   SETTINGS: "Einstellungen",
   SETTINGS_SAVED: "Gespeichert.",
   DISPLAY_OPTIONS: "Anzeige",
