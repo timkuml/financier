@@ -1,4 +1,5 @@
 @import "../../styles/core/variables";
+@import "../../styles/core/ribbon";
 
 .settings {
   height: 100%;
@@ -10,6 +11,34 @@
 .settings__title {
   font-weight: 300;
   margin-top: 0;
+}
+
+.settings__heading {
+  font-size: 1.2em;
+  font-weight: 400;
+  margin-bottom: 0.25em;
+}
+
+.settings__hint {
+  color: $dark-gray;
+  font-size: 0.9em;
+  margin-top: 0;
+}
+
+.settings__flag {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5em;
+}
+
+.settings__flag-ribbon {
+  @include ribbon(16px);
+  margin-right: 1em;
+}
+
+.settings__flag-input {
+  flex: 1;
+  max-width: 20em;
 }
 
 .settings__actions {

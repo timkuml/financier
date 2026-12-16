@@ -4,4 +4,5 @@
 import "./fork.scss";
 
 import "./translations.js";
+import "./flagNames.js";
 import "./settings.js";

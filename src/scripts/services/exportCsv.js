@@ -4,7 +4,7 @@ import JSZip from "jszip";
 
 angular
   .module("financier")
-  .factory("exportCsv", ($translate, $filter, flags) => {
+  .factory("exportCsv", ($translate, $filter, flagNames) => {
     const intCurrency = $filter("intCurrency"),
       currency = $filter("currency"),
       dateFilter = $filter("date"),
@@ -36,6 +36,7 @@ angular
       masterCategories = {},
       payees = {},
       accounts = [],
+      budgetRecord,
     }) {
       return Papa.unparse({
         fields: [
@@ -63,6 +64,7 @@ angular
             const account = _getAccount(trans.account, accounts);
             const flag = _getFlagColor(
               trans.transaction ? trans.transaction.flag : trans.flag,
+              budgetRecord,
             );
             const date = dateFilter(trans.date, "shortDate");
 
@@ -264,12 +266,8 @@ angular
       return zip.generateAsync({ type: "blob" });
     }
 
-    function _getFlagColor(color) {
-      for (let i = 0; i < flags.length; i++) {
-        if (flags[i].color === color) {
-          return $translate.instant(flags[i].label);
-        }
-      }
+    function _getFlagColor(color, budgetRecord) {
+      return flagNames.label(color, budgetRecord);
     }
 
     function _getCategory(transaction, categories) {
