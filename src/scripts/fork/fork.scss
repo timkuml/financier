@@ -49,3 +49,11 @@
   margin-left: 1em;
   color: $dark-primary;
 }
+
+// Self-hosted without financier.io accounts: hide the upgrade hint, the
+// offline warning and the sign-in button at the bottom of the sidebar.
+.app-view__sync,
+.app-view__sidebar-footer-offline-warning,
+.app-view__sidebar-footer-button--sign-in {
+  display: none;
+}
