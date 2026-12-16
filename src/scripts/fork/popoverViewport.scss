@@ -1,0 +1,7 @@
+// See popoverViewport.js: a popover that had to be shifted into the window
+// no longer sits next to its target, so its arrow would point to the wrong
+// spot. Hide it while pinned.
+.drop-element.drop-pinned .drop-content::before,
+.drop-element.drop-pinned .drop-content::after {
+  display: none;
+}

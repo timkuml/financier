@@ -13,6 +13,7 @@
 // the app is open; a reload resets them.
 
 import transactionFilterHtml from "./transactionFilter.html?raw";
+import { fitPanelToViewport } from "./popoverViewport.js";
 
 function emptyCriteria() {
   return {
@@ -230,6 +231,9 @@ angular
           if (f.open) {
             f.groups = categoryGroups();
             $timeout(() => {
+              fitPanelToViewport(
+                element[0].querySelector(".fork-filter__panel"),
+              );
               const input = element[0].querySelector(".fork-filter__search");
               input && input.focus();
             });

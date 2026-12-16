@@ -7,6 +7,13 @@
 
 export default [
   {
+    version: "1.24",
+    date: "2026-12-16",
+    changes: [
+      "Popups bleiben im Fenster: Alle Bearbeitungs-Popups (Konto, Kategorie, Notiz, Markierung, Ausgaben, Budget-Schnellwahl usw.) werden verschoben, wenn sie unten oder oben aus dem Fenster ragen würden. Ist ein Popup höher als das Fenster, lässt sich sein Inhalt scrollen, „Speichern“ bleibt erreichbar. Das Filter-Fenster der Kontoansicht scrollt ebenso.",
+    ],
+  },
+  {
     version: "1.23",
     date: "2026-12-16",
     changes: [
