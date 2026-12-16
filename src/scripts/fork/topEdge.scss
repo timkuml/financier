@@ -1,0 +1,23 @@
+// See topEdge.js. Only in the installed app on touch devices (iPhone).
+.fork-top-edge {
+  display: none;
+}
+
+@media (display-mode: standalone) and (hover: none) and (pointer: coarse) {
+  .fork-top-edge {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px; // WebKit needs more than 10px
+    z-index: 2147483647;
+    pointer-events: none;
+
+    // WebKit reads this colour for the status bar area, but the box paints
+    // nothing: background-clip text on an empty box is invisible.
+    background-color: #76b852;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
