@@ -6,8 +6,8 @@
 // evaluates the expression with the same safe parser (utils/evaluateMath.js)
 // and hands the result on as a plain number in the locale's format, so the
 // upstream parser keeps doing the rest (rounding, 0/empty handling).
-// An unfinished expression ("10+") is passed through unchanged and behaves as
-// before. On blur the field shows the computed, formatted amount.
+// While an expression is unfinished ("10+") the part typed so far counts.
+// On blur the field shows the computed, formatted amount.
 
 import { evaluateMath } from "../utils/evaluateMath.js";
 
@@ -41,18 +41,42 @@ angular.module("financier").config(($provide) => {
           return value;
         }
 
-        try {
-          const result = evaluateMath(normalize(value));
-          if (!isFinite(result)) {
-            return value;
-          }
+        const decimalSep = $locale.NUMBER_FORMATS.DECIMAL_SEP || ".";
+        const toView = (num) => String(num).replace(".", decimalSep);
 
-          const decimalSep = $locale.NUMBER_FORMATS.DECIMAL_SEP || ".";
-          return String(result).replace(".", decimalSep);
-          // eslint-disable-next-line no-unused-vars
-        } catch (e) {
-          return value;
+        const tryEvaluate = (expr) => {
+          try {
+            const result = evaluateMath(expr);
+            return isFinite(result) ? result : null;
+            // eslint-disable-next-line no-unused-vars
+          } catch (e) {
+            return null;
+          }
+        };
+
+        const expr = normalize(value);
+        let result = tryEvaluate(expr);
+
+        // Unfinished while typing ("10+", "(3*2"): use what is complete so
+        // far, so the model keeps its value. Otherwise the transaction's
+        // getter/setter turns the field to 0 and Angular clears the input.
+        if (result === null) {
+          let partial = expr.trim().replace(/[-+*/(\s]+$/, "");
+          const open =
+            (partial.match(/\(/g) || []).length -
+            (partial.match(/\)/g) || []).length;
+          partial += ")".repeat(Math.max(open, 0));
+          result = partial ? tryEvaluate(partial) : null;
         }
+
+        if (result === null) {
+          // Still nothing usable: keep the current amount.
+          const digits = scope.$parent.dbCtrl.currencyDigits;
+          const current = ngModelCtrl.$modelValue;
+          return current ? toView(current / Math.pow(10, digits)) : "";
+        }
+
+        return toView(result);
       });
 
       element.on("blur", () => {
