@@ -1,0 +1,28 @@
+<h2>{{ 'FORK_CHANGELOG' | translate }}</h2>
+
+<dl class="fork-changelog__info">
+  <dt>{{ 'FORK_VERSION' | translate }}</dt>
+  <dd>
+    v{{ v.number }} ({{ 'FORK_BASED_ON' | translate }} Financier {{ v.upstream
+    }})
+  </dd>
+  <dt>{{ 'FORK_BUILD_TIME' | translate }}</dt>
+  <dd>{{ v.buildLong }}</dd>
+  <dt>Commit</dt>
+  <dd><code>{{ v.hash }}</code></dd>
+</dl>
+
+<p class="fork-changelog__hint">{{ 'FORK_UPDATE_HINT' | translate }}</p>
+
+<div class="fork-changelog__list">
+  <section class="fork-changelog__entry" ng-repeat="entry in v.changelog">
+    <h3>v{{ entry.version }} <small>{{ entry.date }}</small></h3>
+    <ul>
+      <li ng-repeat="change in entry.changes">{{ change }}</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <button ng-click="closeThisDialog()">{{ 'CLOSE' | translate }}</button>
+</footer>

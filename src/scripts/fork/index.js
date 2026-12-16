@@ -9,3 +9,4 @@ import "./settings.js";
 import "./clearAll.js";
 import "./transactionMath.js";
 import "./transactionLink.js";
+import "./version.js";

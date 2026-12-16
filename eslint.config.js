@@ -14,6 +14,7 @@ export default [
         angular: true,
         inject: true,
         VERSION: true,
+        FORK_BUILD: true,
         process: true,
       },
     },

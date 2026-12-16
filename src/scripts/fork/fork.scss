@@ -95,3 +95,69 @@ fork-clear-all {
     background-color: $primary-hover;
   }
 }
+
+// Version label in the headers (see version.js).
+.fork-version {
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.9rem;
+
+  .app-view__title & {
+    padding: 0 0.75em;
+    opacity: 0.85;
+
+    &:hover {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.fork-version__build {
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.fork-changelog__info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 1em;
+  margin: 0 0 1em;
+
+  dt {
+    color: $dark-gray;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.fork-changelog__hint {
+  color: $dark-gray;
+  font-size: 0.9em;
+}
+
+.fork-changelog__list {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.fork-changelog__entry {
+  h3 {
+    font-size: 1.05em;
+    font-weight: 400;
+    margin: 1em 0 0.25em;
+
+    small {
+      color: $dark-gray;
+      font-weight: 300;
+      margin-left: 0.5em;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25em;
+  }
+}

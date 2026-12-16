@@ -5,6 +5,7 @@ import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 import pJson from "./package.json" with { type: "json" };
 import { webfontDownload } from "vite-plugin-webfont-dl";
+import { forkBuildDefine } from "./src/scripts/fork/buildInfo.js";
 
 export default defineConfig({
   assetsInclude: ["src/**/*.html"],
@@ -75,6 +76,7 @@ export default defineConfig({
       number: pJson.version,
       date: pJson.releaseDate,
     },
+    ...forkBuildDefine(),
   },
   build: {
     rollupOptions: {
