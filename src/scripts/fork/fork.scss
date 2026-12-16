@@ -428,9 +428,31 @@ fork-transaction-filter {
 }
 
 // Changelog dialog: about as wide as the budget list on the overview.
-.ngdialog.ngdialog-theme-default.fork-changelog-dialog .ngdialog-content {
-  width: 700px;
-  max-width: 90vw;
+// It always fits into the window: only the list scrolls, never the page.
+.ngdialog.ngdialog-theme-default.fork-changelog-dialog {
+  padding-top: 5vh;
+  padding-bottom: 0;
+  overflow: hidden;
+
+  .ngdialog-content {
+    width: 700px;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fork-changelog__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  footer {
+    flex-shrink: 0;
+    margin-top: 1em;
+  }
 }
 
 .fork-changelog__info {
