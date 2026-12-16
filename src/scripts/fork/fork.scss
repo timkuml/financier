@@ -91,8 +91,10 @@ fork-clear-all {
 .fork-transaction-link {
   cursor: pointer;
 
+  // Same blue as a selected row in the account view (account.scss).
   &:hover .account__td {
-    background-color: $primary-hover;
+    background-color: $blue-hover;
+    color: $white;
   }
 }
 
