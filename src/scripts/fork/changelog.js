@@ -1,0 +1,62 @@
+// Changelog of the fork, shown when clicking the version label.
+//
+// For every new feature: add an entry at the TOP with the next version
+// number, the date and a short German description. The first entry is the
+// current fork version.
+
+export default [
+  {
+    version: 8,
+    date: "2026-12-16",
+    changes: [
+      "Versionsanzeige oben rechts mit diesem Änderungsprotokoll, inklusive Build-Zeit und Commit.",
+    ],
+  },
+  {
+    version: 7,
+    date: "2026-12-16",
+    changes: [
+      "Buchungen im Ausgaben-Popup des Budgets sind anklickbar und springen zur Buchung im Konto.",
+    ],
+  },
+  {
+    version: 6,
+    date: "2026-12-16",
+    changes: [
+      "Rechnen in Ausgabe/Einnahme einer Buchung, z. B. 12,50+3,20 oder 100/3.",
+    ],
+  },
+  {
+    version: 5,
+    date: "2026-12-16",
+    changes: [
+      "Schalter „Alle als abgeglichen markieren“ in der Kontoansicht (wirkt auf die gefilterten Buchungen).",
+    ],
+  },
+  {
+    version: 4,
+    date: "2026-12-16",
+    changes: ["Automatisches Deployment auf Hetzner per GitHub Action."],
+  },
+  {
+    version: 3,
+    date: "2026-12-16",
+    changes: [
+      "Anmelden, Upgraden und Offline-Hinweis in der Seitenleiste ausgeblendet.",
+      "Upgraden/Anmelden, Abrechnung und Fußzeile in der Budget-Übersicht ausgeblendet.",
+    ],
+  },
+  {
+    version: 2,
+    date: "2026-12-16",
+    changes: [
+      "Einstellungsseite im Zahnrad-Menü.",
+      "Eigene Namen für die Markierungsfarben, gespeichert im Budget.",
+    ],
+  },
+  {
+    version: 1,
+    date: "2026-12-16",
+    changes: ["Statisches Hosting auf Apache ohne Node-Server."],
+  },
+];

@@ -1,0 +1,55 @@
+// Version label ("v8 · 16.12. 18:20") in the header of the budget overview
+// and the budget view. Clicking it opens the fork changelog, so it is easy
+// to see whether the latest deploy is running or the PWA needs a restart.
+//
+// Used as <li class="budgets-header__action" fork-version></li> in
+// src/views/budgets.html and <fork-version></fork-version> in
+// src/views/appView.html. FORK_BUILD comes from buildInfo.js via Vite define.
+
+import moment from "moment";
+import changelog from "./changelog.js";
+import changelogHtml from "./changelog.html?raw";
+
+angular
+  .module("financier")
+  .factory("forkVersion", () => {
+    const time = moment(FORK_BUILD.time);
+
+    return {
+      number: changelog[0].version,
+      upstream: VERSION.number,
+      hash: FORK_BUILD.hash,
+      buildShort: time.format("DD.MM. HH:mm"),
+      buildLong: time.format("DD.MM.YYYY HH:mm"),
+      changelog: changelog.map((entry) => ({
+        ...entry,
+        date: moment(entry.date).format("DD.MM.YYYY"),
+      })),
+    };
+  })
+  .directive("forkVersion", (forkVersion, ngDialog, $rootScope) => ({
+    restrict: "EA",
+    scope: {},
+    template: `v{{ v.number }} <small class="fork-version__build">· {{ v.buildShort }}</small>`,
+    link(scope, element) {
+      scope.v = forkVersion;
+      element.addClass("fork-version");
+      element.attr("title", "Changelog");
+
+      element.on("click", (event) => {
+        event.stopPropagation();
+
+        const dialogScope = $rootScope.$new();
+        dialogScope.v = forkVersion;
+
+        ngDialog.open({
+          template: changelogHtml,
+          plain: true,
+          scope: dialogScope,
+          className: "ngdialog-theme-default fork-changelog-dialog",
+          preCloseCallback: () => dialogScope.$destroy(),
+        });
+        scope.$applyAsync();
+      });
+    },
+  }));
