@@ -20,6 +20,27 @@
       </label>
     </section>
 
+    <section class="settings__section">
+      <h2 class="settings__heading">{{'DISPLAY_OPTIONS' | translate}}</h2>
+      <p class="settings__hint">{{'DISPLAY_OPTIONS_HINT' | translate}}</p>
+
+      <label class="settings__check">
+        <input type="checkbox" ng-model="settingsCtrl.display.hideCloudHints" />
+        {{'HIDE_CLOUD_HINTS' | translate}}
+        <span class="settings__check-hint">
+          {{'HIDE_CLOUD_HINTS_HINT' | translate}}
+        </span>
+      </label>
+
+      <label class="settings__check">
+        <input type="checkbox" ng-model="settingsCtrl.display.hideFooter" />
+        {{'HIDE_FOOTER' | translate}}
+        <span class="settings__check-hint">
+          {{'HIDE_FOOTER_HINT' | translate}}
+        </span>
+      </label>
+    </section>
+
     <div class="settings__actions">
       <button type="submit" class="button button--primary">
         <i class="fa fa-check"></i> {{'SAVE' | translate}}

@@ -41,6 +41,23 @@
   max-width: 20em;
 }
 
+.settings__check {
+  display: block;
+  margin-bottom: 0.75em;
+  cursor: pointer;
+}
+
+.settings__check-hint {
+  display: block;
+  margin-left: 1.6em;
+  color: $dark-gray;
+  font-size: 0.85em;
+}
+
+.settings__section + .settings__section {
+  margin-top: 2em;
+}
+
 .settings__actions {
   margin-top: 1.5em;
 }
@@ -56,26 +73,28 @@
   margin: 0.35em 0.75em 0 0;
 }
 
-// Self-hosted without financier.io accounts: hide the upgrade hint, the
-// offline warning and the sign-in button at the bottom of the sidebar.
-.app-view__sync,
-.app-view__sidebar-footer-offline-warning,
-.app-view__sidebar-footer-button--sign-in {
-  display: none;
+// Financier cloud hints and the start page footer. Hidden by default, can
+// be shown again on the settings page (classes set by displayPrefs.js).
+.fork-hide-cloud-hints {
+  // sidebar: upgrade hint, offline warning, sign-in button
+  .app-view__sync,
+  .app-view__sidebar-footer-offline-warning,
+  .app-view__sidebar-footer-button--sign-in {
+    display: none;
+  }
+
+  // budget overview: "Upgrade/Sign up" and "Login"
+  .budgets-header__action[ng-if="!userCtrl.email"] {
+    display: none;
+  }
+
+  // budget overview: everything below the budget list ("Abrechnung")
+  .budgets__budgets ~ * {
+    display: none;
+  }
 }
 
-// Same on the budget overview: hide "Upgrade/Sign up" and "Login".
-.budgets-header__action[ng-if="!userCtrl.email"] {
-  display: none;
-}
-
-// Budget overview: hide everything below the budget list ("Abrechnung",
-// account management) and the footer with the financier.io link.
-.budgets__budgets ~ * {
-  display: none;
-}
-
-.budgets-footer {
+.fork-hide-footer .budgets-footer {
   display: none;
 }
 

@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 14,
+    date: "2026-12-16",
+    changes: [
+      "Einstellungen › Anzeige: „Financier-Cloud-Hinweise ausblenden“ und „Footer ausblenden“ als Checkboxen (standardmäßig an, pro Gerät gespeichert).",
+    ],
+  },
+  {
     version: 13,
     date: "2026-12-16",
     changes: [
