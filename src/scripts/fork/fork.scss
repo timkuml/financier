@@ -1,0 +1,22 @@
+@import "../../styles/core/variables";
+
+.settings {
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5em 2em;
+  max-width: 40em;
+}
+
+.settings__title {
+  font-weight: 300;
+  margin-top: 0;
+}
+
+.settings__actions {
+  margin-top: 1.5em;
+}
+
+.settings__saved {
+  margin-left: 1em;
+  color: $dark-primary;
+}

@@ -1,0 +1,14 @@
+<div class="settings">
+  <h1 class="settings__title">{{'SETTINGS' | translate}}</h1>
+
+  <form ng-submit="settingsCtrl.save()">
+    <div class="settings__actions">
+      <button type="submit" class="button button--primary">
+        <i class="fa fa-check"></i> {{'SAVE' | translate}}
+      </button>
+      <span class="settings__saved" ng-if="settingsCtrl.saved">
+        {{'SETTINGS_SAVED' | translate}}
+      </span>
+    </div>
+  </form>
+</div>
