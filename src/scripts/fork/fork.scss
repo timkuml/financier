@@ -62,3 +62,13 @@
 .budgets-header__action[ng-if="!userCtrl.email"] {
   display: none;
 }
+
+// Budget overview: hide everything below the budget list ("Abrechnung",
+// account management) and the footer with the financier.io link.
+.budgets__budgets ~ * {
+  display: none;
+}
+
+.budgets-footer {
+  display: none;
+}
