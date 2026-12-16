@@ -1,5 +1,6 @@
 // Settings page, reachable via the gear menu in the sidebar.
-// Settings are stored in the budget record, so they travel with backups.
+// Flag names are stored in the budget record, so they travel with backups.
+// Display options are per device (see displayPrefs.js).
 
 import settingsHtml from "./settings.html?raw";
 
@@ -14,14 +15,17 @@ angular
   })
   .controller(
     "settingsCtrl",
-    function ($timeout, budgetRecord, flags, flagNames) {
+    function ($timeout, budgetRecord, flags, flagNames, displayPrefs) {
       this.flags = flags;
       this.flagNames = flagNames.get(budgetRecord);
+      this.display = displayPrefs.get();
       this.saved = false;
 
       let hideSaved;
 
       this.save = () => {
+        displayPrefs.save(this.display);
+
         return flagNames.save(budgetRecord, this.flagNames).then(() => {
           this.flagNames = flagNames.get(budgetRecord);
           this.saved = true;
