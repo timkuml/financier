@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 13,
+    date: "2026-12-16",
+    changes: [
+      "Zahnrad in der Seitenleiste sitzt rechtsbündig, „+ Ein Konto hinzufügen“ bleibt links.",
+    ],
+  },
+  {
     version: 12,
     date: "2026-12-16",
     changes: [
