@@ -33,6 +33,10 @@ const en = {
   MOVE_UP: "Move up",
   MOVE_DOWN: "Move down",
   FORK_DELETE: "Delete",
+  FORK_ACCOUNT: "Account",
+  NO_ACCOUNT: "No account",
+  BUDGET_BY_CATEGORIES: "Group by categories",
+  BUDGET_BY_ACCOUNTS: "Group by accounts",
 };
 
 const de = {
@@ -67,6 +71,10 @@ const de = {
   MOVE_UP: "Nach oben",
   MOVE_DOWN: "Nach unten",
   FORK_DELETE: "Löschen",
+  FORK_ACCOUNT: "Konto",
+  NO_ACCOUNT: "Ohne Konto",
+  BUDGET_BY_CATEGORIES: "Nach Kategorien gruppieren",
+  BUDGET_BY_ACCOUNTS: "Nach Konten gruppieren",
 };
 
 angular.module("financier").config(($translateProvider) => {

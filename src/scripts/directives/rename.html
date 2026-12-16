@@ -8,6 +8,9 @@
       required
     />
     <br />
+    <fork-category-account-select
+      ng-if="forkCategory"
+    ></fork-category-account-select>
     <button class="button button--primary" ng-disabled="!myNote">
       <i class="fa fa-check"></i> {{'SAVE' | translate}}
     </button>
