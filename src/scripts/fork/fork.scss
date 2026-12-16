@@ -332,3 +332,18 @@ fork-budget-view-switch {
     margin-left: 0.5em;
   }
 }
+
+// Account pickers grouped by account group (accountPickers.js)
+.fork-dropdown__group {
+  list-style: none;
+  padding-left: 1em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.fork-dropdown__item--grouped {
+  padding-left: 2em;
+}

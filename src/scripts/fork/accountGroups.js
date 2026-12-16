@@ -116,6 +116,38 @@ angular
         return result;
       },
 
+      // Sections for account pickers (transfer list in the payee dropdown,
+      // account dropdown of a transaction): with custom groups, the sidebar
+      // sections plus closed accounts at the end. Without custom groups one
+      // section without a name, in the upstream order (on budget, off
+      // budget, closed), so the pickers look like before.
+      pickerSections(budgetRecord, accounts, translate) {
+        const closed = accounts.filter((a) => a.closed).sort(bySort);
+        const open = this.sections(budgetRecord, accounts, translate);
+
+        if (!groups(budgetRecord).length) {
+          return [
+            {
+              id: "all",
+              name: null,
+              accounts: open
+                .reduce((list, s) => list.concat(s.accounts), [])
+                .concat(closed),
+            },
+          ];
+        }
+
+        return open
+          .concat([
+            {
+              id: "closed",
+              name: translate("CLOSED_ACCOUNTS"),
+              accounts: closed,
+            },
+          ])
+          .filter((s) => s.accounts.length);
+      },
+
       categoryAccount(budgetRecord, categoryId) {
         return (data(budgetRecord).categoryAccount || {})[categoryId] || null;
       },
@@ -208,8 +240,8 @@ angular
     },
   }))
 
-  // "Gruppe" select in the account's edit popover. Applied together with the
-  // popover's "Speichern".
+  // "Gruppe" select in the account's edit popover and in the "Neues Konto"
+  // dialog (attribute `new`). Applied together with the form's submit.
   .directive("forkAccountGroupSelect", (accountGroups, $translate) => ({
     restrict: "E",
     scope: true,
@@ -231,8 +263,13 @@ angular
 
       scope.groups = accountGroups.groups(br);
       scope.sel = { groupId: accountGroups.groupOf(br, account.id) };
+      // A new account has no type yet, so no "(Im Budget)" hint there.
       scope.noneLabel = $translate.instant(
-        account.onBudget ? "ACCOUNT_GROUP_NONE_ON" : "ACCOUNT_GROUP_NONE_OFF",
+        "new" in attrs
+          ? "ACCOUNT_GROUP_NONE"
+          : account.onBudget
+            ? "ACCOUNT_GROUP_NONE_ON"
+            : "ACCOUNT_GROUP_NONE_OFF",
       );
 
       const form = element[0].closest("form");
