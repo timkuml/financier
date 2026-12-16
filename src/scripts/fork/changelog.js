@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.36",
+    date: "2026-12-16 23:21",
+    changes: [
+      "Sync-Wolke: Haken, Zahl der wartenden Änderungen und Stopp-Zeichen sitzen höher und optisch mittig in der Wolke. Die drei Punkte beim Abgleich bleiben, wo sie waren.",
+    ],
+  },
+  {
     version: "1.35",
     date: "2026-12-16 23:16",
     changes: [
