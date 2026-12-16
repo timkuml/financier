@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.38",
+    date: "2026-12-16 23:29",
+    changes: [
+      "Sync-Wolke: Haken, Zahl und Stopp-Zeichen sitzen jetzt in der Mitte der Wolke, zwischen der Höhe von 1.36 (zu tief) und 1.37 (zu hoch). Die drei Punkte bleiben unverändert tiefer.",
+    ],
+  },
+  {
     version: "1.37",
     date: "2026-12-16 23:24",
     changes: [
