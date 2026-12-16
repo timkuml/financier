@@ -19,12 +19,12 @@ angular
       upstream: VERSION.number,
       hash: FORK_BUILD.hash,
       buildShort: time.format("DD.MM.YY HH:mm"),
-      buildLong: time.format("DD.MM.YY HH:mm"),
+      buildLong: time.format("DD.MM.YY - HH:mm"),
       changelog: changelog.map((entry) => ({
         ...entry,
         // "YYYY-MM-DD HH:mm"; older entries without a time show the date only.
         date: moment(entry.date).format(
-          entry.date.length > 10 ? "DD.MM.YY HH:mm" : "DD.MM.YY",
+          entry.date.length > 10 ? "DD.MM.YY - HH:mm" : "DD.MM.YY",
         ),
       })),
     };

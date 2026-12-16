@@ -15,6 +15,13 @@ export default [
     ],
   },
   {
+    version: "1.33",
+    date: "2026-12-16 23:15",
+    changes: [
+      "Änderungsprotokoll passt immer ins Fenster: nur die Liste scrollt, keine Scrollleiste mehr rechts, Schließen bleibt sichtbar. Datum und Uhrzeit mit Strich getrennt (16.12.26 - 22:55).",
+    ],
+  },
+  {
     version: "1.32",
     date: "2026-12-16 22:55",
     changes: [
