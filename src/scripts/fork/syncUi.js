@@ -21,7 +21,7 @@ angular
           ng-click="sync.click()"
           title="{{sync.title()}}"
         >
-          <svg viewBox="0 0 100 100" aria-hidden="true">
+          <svg viewBox="10 20 80 56" aria-hidden="true">
             <!-- cloud outline, empty inside -->
             <path
               class="fork-sync__cloud"
@@ -38,21 +38,21 @@ angular
             <path
               ng-if="sync.showCheck()"
               class="fork-sync__check"
-              d="M38,51 L46,58 L62,43"
+              d="M37,47 L45,54 L61,39"
             />
 
             <text
               ng-if="sync.status.state === 'offline' && sync.status.pending"
               class="fork-sync__count"
-              x="50" y="56" text-anchor="middle"
+              x="49" y="52" text-anchor="middle"
             >{{sync.status.pending > 99 ? '99+' : sync.status.pending}}</text>
 
             <g ng-if="sync.status.state === 'error' || sync.status.state === 'needsKey'">
               <polygon
                 class="fork-sync__stop"
-                points="45,39 55,39 62,46 62,56 55,63 45,63 38,56 38,46"
+                points="44,35 54,35 61,42 61,52 54,59 44,59 37,52 37,42"
               />
-              <rect class="fork-sync__stop-bar" x="43" y="49" width="14" height="4" rx="1" />
+              <rect class="fork-sync__stop-bar" x="42" y="45" width="14" height="4" rx="1" />
             </g>
           </svg>
         </button>
