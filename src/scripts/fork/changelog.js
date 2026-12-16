@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 17,
+    date: "2026-12-16",
+    changes: [
+      "Einstellungen: Nach „Speichern“ erscheint jetzt wieder der Hinweis „Gespeichert“ (wurde bisher nie angezeigt, gespeichert wurde trotzdem).",
+    ],
+  },
+  {
     version: 16,
     date: "2026-12-16",
     changes: [
