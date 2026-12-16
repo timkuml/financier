@@ -1,16 +1,112 @@
 @import "../../styles/core/variables";
 @import "../../styles/core/ribbon";
 
+// Settings page: full width, tabs at the top, panels below.
 .settings {
   height: 100%;
   overflow-y: auto;
-  padding: 1.5em 2em;
-  max-width: 40em;
+}
+
+.settings__top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: $white;
+  padding: 1.5em 2em 0;
+  border-bottom: 1px solid $light-gray;
 }
 
 .settings__title {
   font-weight: 300;
+  margin: 0 0 0.5em;
+}
+
+.settings__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  margin-bottom: -1px;
+}
+
+.settings__tab {
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  padding: 0.5em 1.1em;
+  font: inherit;
+  color: $dark-gray;
+  cursor: pointer;
+
+  &:hover {
+    color: $dark-primary;
+  }
+}
+
+.settings__tab--active {
+  background: $white;
+  border-color: $light-gray;
+  color: $dark-primary;
+  font-weight: 500;
+}
+
+.settings__body {
+  padding: 1.5em 2em 2em;
+}
+
+// "Ordnung": flag names, account groups and hidden categories side by side,
+// as many columns as fit.
+.settings__panel--columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22em, 1fr));
+  gap: 1.5em 3em;
+  align-items: start;
+
+  .settings__section + .settings__section {
+    margin-top: 0;
+  }
+
+  .settings__heading {
+    margin-top: 0;
+  }
+}
+
+.settings__panel .settings__section:first-child .settings__heading {
   margin-top: 0;
+}
+
+// "Sync": connection on the left, encryption on the right if there is room.
+@media (min-width: 1000px) {
+  .settings__panel--sync .fork-sync-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3em;
+    align-items: start;
+
+    > * {
+      grid-column: 1;
+    }
+
+    .fork-sync-settings__encryption {
+      grid-column: 2;
+      grid-row: 1 / span 10;
+      margin-top: 0;
+
+      .fork-sync-settings__subheading {
+        font-size: 1.2em;
+        font-weight: 400;
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.settings__panel--history {
+  max-width: 60em;
+
+  .fork-changelog__entry h3 {
+    margin-top: 1.25em;
+  }
 }
 
 .settings__heading {

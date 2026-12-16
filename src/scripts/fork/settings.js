@@ -4,6 +4,8 @@
 
 import settingsHtml from "./settings.html?raw";
 
+let lastTab = "view";
+
 angular
   .module("financier")
   .config(($stateProvider) => {
@@ -24,8 +26,25 @@ angular
       displayPrefs,
       accountGroups,
       hiddenCategories,
+      forkVersion,
       $scope,
     ) {
+      // Tabs; the last one used is kept while the app is open.
+      this.tabs = [
+        { id: "view", label: "SETTINGS_TAB_VIEW", icon: "fa-eye" },
+        { id: "order", label: "SETTINGS_TAB_ORDER", icon: "fa-list" },
+        { id: "sync", label: "SETTINGS_TAB_SYNC", icon: "fa-refresh" },
+        { id: "history", label: "SETTINGS_TAB_HISTORY", icon: "fa-history" },
+      ];
+      this.tab = lastTab;
+      $scope.$watch(
+        () => this.tab,
+        (tab) => {
+          lastTab = tab;
+        },
+      );
+
+      this.version = forkVersion;
       this.flags = flags;
       this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
       this.flagNames = flagNames.get(budgetRecord);

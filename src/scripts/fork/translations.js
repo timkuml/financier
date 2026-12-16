@@ -7,6 +7,10 @@ const en = {
   SETTINGS: "Settings",
   SETTINGS_SAVED: "Saved.",
   DISPLAY_OPTIONS: "Display",
+  SETTINGS_TAB_VIEW: "View",
+  SETTINGS_TAB_ORDER: "Organization",
+  SETTINGS_TAB_SYNC: "Sync",
+  SETTINGS_TAB_HISTORY: "Version history",
   DISPLAY_OPTIONS_HINT: "Applies to this device and browser.",
   HIDE_CLOUD_HINTS: "Hide financier.io cloud hints",
   HIDE_CLOUD_HINTS_HINT:
@@ -127,6 +131,10 @@ const de = {
   SETTINGS: "Einstellungen",
   SETTINGS_SAVED: "Gespeichert.",
   DISPLAY_OPTIONS: "Anzeige",
+  SETTINGS_TAB_VIEW: "Ansicht",
+  SETTINGS_TAB_ORDER: "Ordnung",
+  SETTINGS_TAB_SYNC: "Sync",
+  SETTINGS_TAB_HISTORY: "Versionshistorie",
   DISPLAY_OPTIONS_HINT: "Gilt für dieses Gerät und diesen Browser.",
   HIDE_CLOUD_HINTS: "Financier-Cloud-Hinweise ausblenden",
   HIDE_CLOUD_HINTS_HINT:
