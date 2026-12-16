@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 9,
+    date: "2026-12-16",
+    changes: [
+      "Hover im Ausgaben-Popup des Budgets in demselben Blau wie markierte Buchungen im Konto.",
+    ],
+  },
+  {
     version: 8,
     date: "2026-12-16",
     changes: [
