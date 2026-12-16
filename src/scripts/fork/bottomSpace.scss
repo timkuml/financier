@@ -1,0 +1,26 @@
+// Room below the end of long lists, so the last rows can be scrolled up
+// away from the window edge (iPhone: rounded corners and home indicator).
+// Budget table, account transactions, heat map report, settings, sidebar.
+$fork-bottom-space: calc(100px + env(safe-area-inset-bottom));
+
+// Flex/virtual-scroll containers: a spacer element at the end is safer than
+// padding (vs-repeat measures its own rows).
+.budget__tbody.overflowable::after,
+.account__tbody.virtual-list::after {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  height: $fork-bottom-space;
+}
+
+.report-sub,
+.settings {
+  padding-bottom: $fork-bottom-space;
+}
+
+.app-view__sidebar-main::after {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  height: calc(40px + env(safe-area-inset-bottom));
+}
