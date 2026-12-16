@@ -1,28 +1,36 @@
 // Changelog of the fork, shown when clicking the version label.
 //
 // For every new feature: add an entry at the TOP with the next version
-// (raise the number after the dot: "1.22" -> "1.23"), the date and a short
+// (raise the number after the dot: "1.22" -> "1.23"), date and time of the
+// commit ("YYYY-MM-DD HH:mm", local time) and a short
 // German description. The first entry is the current fork version.
 // Tim decides when the major number goes up (then "2.0", "2.1", ...).
 
 export default [
   {
+    version: "1.31",
+    date: "2026-12-16 22:56",
+    changes: [
+      "Versionshistorie zeigt bei jedem Eintrag auch die Uhrzeit (z. B. 16.12.26 22:44).",
+    ],
+  },
+  {
     version: "1.30",
-    date: "2026-12-16",
+    date: "2026-12-16 22:49",
     changes: [
       "iPhone-App vom Home-Bildschirm, zweiter Anlauf gegen den weißen Schleier: iOS 26 lässt ihn weg, wenn ganz oben ein fester Balken in einer Farbe liegt. Ein unsichtbarer grüner Balken sorgt jetzt dafür, die Statusleiste wird grün. Die Einstellung aus 1.29 (durchscheinende Statusleiste) ist wieder raus, sie hielt den Schleier fest. Dafür die App noch einmal löschen und neu hinzufügen.",
     ],
   },
   {
     version: "1.29",
-    date: "2026-12-16",
+    date: "2026-12-16 22:43",
     changes: [
       "iPhone-App vom Home-Bildschirm: Unter der Statusleiste (Uhrzeit, Akku) ist es jetzt grün wie der Header, mit weißer Schrift, statt des weißen Schleiers, der sich über den Header legte. Dafür die App einmal vom Home-Bildschirm löschen und neu hinzufügen.",
     ],
   },
   {
     version: "1.28",
-    date: "2026-12-16",
+    date: "2026-12-16 22:41",
     changes: [
       "iPhone: Der Menü-Button (Kontenliste) sitzt jetzt links, wo das Menü hereinfährt, das „F“ rechts.",
       "Ein Tippen außerhalb des offenen Menüs schließt es wieder (bisher nur ein zweites Tippen auf den Button).",
@@ -30,7 +38,7 @@ export default [
   },
   {
     version: "1.27",
-    date: "2026-12-16",
+    date: "2026-12-16 22:40",
     changes: [
       "iPhone: Betragsfelder (Ausgabe/Einnahme inkl. Aufteilungen, Budget-Zellen, Abgleich-Saldo, Anfangssaldo, Filter-Beträge) öffnen die Zahlentastatur mit Komma.",
       "Dazu erscheint über der Tastatur eine schmale Leiste mit + − × ÷ ( ) zum Rechnen und ↵ (wie Enter: nächste Budget-Zelle bzw. Buchung speichern). Nur auf Touch-Geräten, am Mac bleibt alles wie bisher.",
@@ -39,14 +47,14 @@ export default [
   },
   {
     version: "1.26",
-    date: "2026-12-16",
+    date: "2026-12-16 22:26",
     changes: [
       "Einstellungen mit Tabs und voller Breite: „Ansicht“ (Cloud-Hinweise, Footer), „Ordnung“ (Markierungen, Kontogruppen, ausgeblendete Kategorien nebeneinander), „Sync“ (Verbindung links, Verschlüsselung rechts) und „Versionshistorie“ (dieses Änderungsprotokoll). Der zuletzt offene Tab bleibt gemerkt.",
     ],
   },
   {
     version: "1.25",
-    date: "2026-12-16",
+    date: "2026-12-16 22:00",
     changes: [
       "Eigener Sync über das Webhosting: Alle Budgets werden pro Datensatz mit sync.php (MySQL) abgeglichen, Löschungen inklusive. Beim Öffnen, kurz nach jeder Änderung, jede Minute und wieder online. Offline-Änderungen warten und gehen später raus.",
       "Einstellungen → Sync (und „Sync“ auf der Budget-Übersicht für ein neues Gerät): Server-Adresse, Sync-Passwort, „Jetzt abgleichen“, Zeitpunkt des letzten Abgleichs.",
@@ -56,152 +64,152 @@ export default [
   },
   {
     version: "1.24",
-    date: "2026-12-16",
+    date: "2026-12-16 21:59",
     changes: [
       "Popups bleiben im Fenster: Alle Bearbeitungs-Popups (Konto, Kategorie, Notiz, Markierung, Ausgaben, Budget-Schnellwahl usw.) werden verschoben, wenn sie unten oder oben aus dem Fenster ragen würden. Ist ein Popup höher als das Fenster, lässt sich sein Inhalt scrollen, „Speichern“ bleibt erreichbar. Das Filter-Fenster der Kontoansicht scrollt ebenso.",
     ],
   },
   {
     version: "1.23",
-    date: "2026-12-16",
+    date: "2026-12-16 21:55",
     changes: [
       "Versionsnummern im Format 1.x (bisher v1 bis v22, jetzt 1.1 bis 1.22).",
     ],
   },
   {
     version: "1.22",
-    date: "2026-12-16",
+    date: "2026-12-16 20:03",
     changes: [
       "Ausgaben-Popup im Budget: Spalte „Betrag“ ist jetzt übersetzt (stand vorher als „Amount“ da).",
     ],
   },
   {
     version: "1.21",
-    date: "2026-12-16",
+    date: "2026-12-16 20:04",
     changes: [
       "Kontoansicht: Button „Filtern“ in der Mitte der Aktionsleiste. Er öffnet ein Fenster mit Suche (Empfänger, Notiz, Kategorie, Betrag), Zeitraum mit Schnellwahl, Kategorien, Betrag von/bis (auch nur Aus- oder Einzahlungen), Markierung und Status. Die Liste filtert sofort; unten stehen Anzahl, Summe und „Zurücksetzen“. Aktive Filter zeigt der Button als Zahl an.",
     ],
   },
   {
     version: "1.20",
-    date: "2026-12-16",
+    date: "2026-12-16 19:57",
     changes: [
       "Kontogruppen auch in den Konto-Auswahllisten: „Zu/Von Account übertragen“ im Zahlungsempfänger-Feld und Konto-Feld einer Buchung (Ansicht „Alle Konten“) zeigen die Konten nach Gruppen. Beim Anlegen eines Kontos lässt sich direkt die Gruppe wählen.",
     ],
   },
   {
     version: "1.19",
-    date: "2026-12-16",
+    date: "2026-12-16 19:54",
     changes: [
       "Budget: Umschalter Kategorien/Konten sitzt vertikal mittig im gelben Kopfstreifen, etwas größer und weiter links.",
     ],
   },
   {
     version: "1.18",
-    date: "2026-12-16",
+    date: "2026-12-16 19:56",
     changes: [
       "Budget: Kategorien lassen sich ausblenden statt löschen (Klick auf den Kategorienamen › „Kategorie ausblenden“). Die Berechnung bleibt unverändert. Im Budget erscheint die Kategorie ausgegraut nur noch in Monaten mit Budget, Ausgaben oder Restbetrag, bei neuen Buchungen wird sie nicht mehr angeboten. Hat sie noch einen Restbetrag, fragt die App, ob er diesen Monat zurück ins „Verfügbar“ soll. Wieder einblenden über das Popup oder die Einstellungen. Gespeichert im Budget, wandert mit Export/Import.",
     ],
   },
   {
     version: "1.17",
-    date: "2026-12-16",
+    date: "2026-12-16 19:28",
     changes: [
       "Einstellungen: Nach „Speichern“ erscheint jetzt wieder der Hinweis „Gespeichert“ (wurde bisher nie angezeigt, gespeichert wurde trotzdem).",
     ],
   },
   {
     version: "1.16",
-    date: "2026-12-16",
+    date: "2026-12-16 18:55",
     changes: [
       "Budget: Jede Kategorie kann einem Konto zugewiesen werden (Klick auf den Kategorienamen › „Konto“). Der Umschalter (Symbole Etikett / Karte) über der Kategorieliste gruppiert die Budgetzeilen wahlweise nach Konten, mit Monatssummen je Konto. Kategorien ohne Konto stehen unter „Ohne Konto“. Gespeichert im Budget, wandert mit Export/Import.",
     ],
   },
   {
     version: "1.15",
-    date: "2026-12-16",
+    date: "2026-12-16 18:51",
     changes: [
       "Eigene Kontogruppen (z. B. Konten, Sparkonten, Bar): anlegen, benennen und sortieren unter Einstellungen › Kontogruppen, Konto per Rechtsklick › „Gruppe“ zuweisen. Die Gruppen erscheinen in der Seitenleiste statt „Im Budget“ / „Nicht im Budget“, jeweils mit Summe. Gespeichert im Budget, wandert mit Export/Import.",
     ],
   },
   {
     version: "1.14",
-    date: "2026-12-16",
+    date: "2026-12-16 18:36",
     changes: [
       "Einstellungen › Anzeige: „Financier-Cloud-Hinweise ausblenden“ und „Footer ausblenden“ als Checkboxen (standardmäßig an, pro Gerät gespeichert).",
     ],
   },
   {
     version: "1.13",
-    date: "2026-12-16",
+    date: "2026-12-16 18:35",
     changes: [
       "Zahnrad in der Seitenleiste sitzt rechtsbündig, „+ Ein Konto hinzufügen“ bleibt links.",
     ],
   },
   {
     version: "1.12",
-    date: "2026-12-16",
+    date: "2026-12-16 18:34",
     changes: [
       "Versionsanzeige nur noch auf der Startseite, im geöffneten Budget bleibt der Platz für den Budgetnamen.",
     ],
   },
   {
     version: "1.11",
-    date: "2026-12-16",
+    date: "2026-12-16 18:24",
     changes: [
       "Änderungsprotokoll deutlich breiter, Hinweis zum Neustart der App entfernt, Datumsangaben mit Jahr (16.12.26).",
     ],
   },
   {
     version: "1.10",
-    date: "2026-12-16",
+    date: "2026-12-16 18:20",
     changes: [
       "Einstellungsseite gleitet wie die anderen Seiten: kommt immer von unten herein und verlässt den Bildschirm nach unten.",
     ],
   },
   {
     version: "1.9",
-    date: "2026-12-16",
+    date: "2026-12-16 18:17",
     changes: [
       "Hover im Ausgaben-Popup des Budgets in demselben Blau wie markierte Buchungen im Konto.",
     ],
   },
   {
     version: "1.8",
-    date: "2026-12-16",
+    date: "2026-12-16 18:17",
     changes: [
       "Versionsanzeige oben rechts mit diesem Änderungsprotokoll, inklusive Build-Zeit und Commit.",
     ],
   },
   {
     version: "1.7",
-    date: "2026-12-16",
+    date: "2026-12-16 18:09",
     changes: [
       "Buchungen im Ausgaben-Popup des Budgets sind anklickbar und springen zur Buchung im Konto.",
     ],
   },
   {
     version: "1.6",
-    date: "2026-12-16",
+    date: "2026-12-16 18:03",
     changes: [
       "Rechnen in Ausgabe/Einnahme einer Buchung, z. B. 12,50+3,20 oder 100/3.",
     ],
   },
   {
     version: "1.5",
-    date: "2026-12-16",
+    date: "2026-12-16 17:57",
     changes: [
       "Schalter „Alle als abgeglichen markieren“ in der Kontoansicht (wirkt auf die gefilterten Buchungen).",
     ],
   },
   {
     version: "1.4",
-    date: "2026-12-16",
+    date: "2026-12-16 17:31",
     changes: ["Automatisches Deployment auf Hetzner per GitHub Action."],
   },
   {
     version: "1.3",
-    date: "2026-12-16",
+    date: "2026-12-16 17:27",
     changes: [
       "Anmelden, Upgraden und Offline-Hinweis in der Seitenleiste ausgeblendet.",
       "Upgraden/Anmelden, Abrechnung und Fußzeile in der Budget-Übersicht ausgeblendet.",
@@ -209,7 +217,7 @@ export default [
   },
   {
     version: "1.2",
-    date: "2026-12-16",
+    date: "2026-12-16 17:22",
     changes: [
       "Einstellungsseite im Zahnrad-Menü.",
       "Eigene Namen für die Markierungsfarben, gespeichert im Budget.",
@@ -217,7 +225,7 @@ export default [
   },
   {
     version: "1.1",
-    date: "2026-12-16",
+    date: "2026-12-16 16:49",
     changes: ["Statisches Hosting auf Apache ohne Node-Server."],
   },
 ];
