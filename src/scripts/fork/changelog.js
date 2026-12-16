@@ -7,6 +7,14 @@
 
 export default [
   {
+    version: "1.28",
+    date: "2026-12-16",
+    changes: [
+      "iPhone: Der Menü-Button (Kontenliste) sitzt jetzt links, wo das Menü hereinfährt, das „F“ rechts.",
+      "Ein Tippen außerhalb des offenen Menüs schließt es wieder (bisher nur ein zweites Tippen auf den Button).",
+    ],
+  },
+  {
     version: "1.27",
     date: "2026-12-16",
     changes: [

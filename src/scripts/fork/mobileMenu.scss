@@ -1,0 +1,13 @@
+// Mobile header (narrow screens): menu button on the left, where the
+// account sidebar slides in, and the "F" on the right. Only the order
+// changes, the upstream markup stays as it is. See mobileMenu.js.
+@media (max-width: 600px) {
+  .app-view__header .app-view__title > span:first-child {
+    order: 3;
+  }
+
+  .app-view__header .app-view__title > span:last-child {
+    order: -1;
+    cursor: pointer;
+  }
+}
