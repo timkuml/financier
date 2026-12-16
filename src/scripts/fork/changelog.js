@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.37",
+    date: "2026-12-16 23:24",
+    changes: [
+      "Sync-Wolke: Haken, Zahl und Stopp-Zeichen jetzt deutlich höher, mittig in der Wolke. Die Wolke sitzt tiefer und näher an den zwei Zeilen darunter.",
+    ],
+  },
+  {
     version: "1.36",
     date: "2026-12-16 23:21",
     changes: [
