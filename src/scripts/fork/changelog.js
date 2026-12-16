@@ -7,6 +7,13 @@
 
 export default [
   {
+    version: "1.26",
+    date: "2026-12-16",
+    changes: [
+      "Einstellungen mit Tabs und voller Breite: „Ansicht“ (Cloud-Hinweise, Footer), „Ordnung“ (Markierungen, Kontogruppen, ausgeblendete Kategorien nebeneinander), „Sync“ (Verbindung links, Verschlüsselung rechts) und „Versionshistorie“ (dieses Änderungsprotokoll). Der zuletzt offene Tab bleibt gemerkt.",
+    ],
+  },
+  {
     version: "1.25",
     date: "2026-12-16",
     changes: [
