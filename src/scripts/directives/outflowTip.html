@@ -37,6 +37,7 @@
       class="account__tr"
       ng-class="{'account__tr--stripe': ($index + startIndex) % 2}"
       ng-repeat="transaction in displayedTransactions track by transaction.id"
+      fork-transaction-link="transaction"
     >
       <div class="account__td">
         <span><span>{{transaction.date | date : 'shortDate'}}</span></span>
