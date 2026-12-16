@@ -10,6 +10,8 @@ Einmalig, ca. 10 Minuten. Danach gleichen Mac und iPhone alle Budgets über
    (steht dort, meist `localhost` oder `sqlXXX.your-server.de`).
 
 Die Tabellen legt `sync.php` beim ersten Abgleich selbst an (alle beginnen mit `fs_`).
+Der normale Datenbank-Benutzer reicht. Ein Benutzer mit nur Lese-/Schreibrechten geht auch,
+wenn er Tabellen anlegen darf (CREATE, ALTER).
 
 ## 2. config.php ausfüllen
 
