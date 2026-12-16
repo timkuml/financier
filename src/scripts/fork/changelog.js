@@ -13,6 +13,13 @@ export default [
     ],
   },
   {
+    version: 18,
+    date: "2026-12-16",
+    changes: [
+      "Budget: Kategorien lassen sich ausblenden statt löschen (Klick auf den Kategorienamen › „Kategorie ausblenden“). Die Berechnung bleibt unverändert. Im Budget erscheint die Kategorie ausgegraut nur noch in Monaten mit Budget, Ausgaben oder Restbetrag, bei neuen Buchungen wird sie nicht mehr angeboten. Hat sie noch einen Restbetrag, fragt die App, ob er diesen Monat zurück ins „Verfügbar“ soll. Wieder einblenden über das Popup oder die Einstellungen. Gespeichert im Budget, wandert mit Export/Import.",
+    ],
+  },
+  {
     version: 17,
     date: "2026-12-16",
     changes: [

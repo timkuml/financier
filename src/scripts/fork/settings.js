@@ -1,5 +1,5 @@
 // Settings page, reachable via the gear menu in the sidebar.
-// Flag names and account groups are stored in the budget record, so they travel with backups.
+// Flag names, account groups and hidden categories are stored in the budget record, so they travel with backups.
 // Display options are per device (see displayPrefs.js).
 
 import settingsHtml from "./settings.html?raw";
@@ -23,12 +23,40 @@ angular
       flagNames,
       displayPrefs,
       accountGroups,
+      hiddenCategories,
+      $scope,
     ) {
       this.flags = flags;
       this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
       this.flagNames = flagNames.get(budgetRecord);
       this.display = displayPrefs.get();
       this.saved = false;
+
+      // Hidden categories that still exist, in budget order. "Einblenden"
+      // only removes them from this list, "Speichern" applies it.
+      const loadHidden = () => {
+        const dbCtrl = $scope.dbCtrl;
+        const hidden = hiddenCategories.map(budgetRecord);
+        const masters = Object.keys(dbCtrl.masterCategories)
+          .map((id) => dbCtrl.masterCategories[id])
+          .sort((a, b) => a.sort - b.sort);
+
+        return masters.reduce(
+          (list, master) =>
+            list.concat(
+              master.categories
+                .filter((c) => hidden[c.id])
+                .map((c) => ({ id: c.id, name: c.name, group: master.name })),
+            ),
+          [],
+        );
+      };
+
+      this.hiddenCategories = loadHidden();
+
+      this.showCategory = (index) => {
+        this.hiddenCategories.splice(index, 1);
+      };
 
       let hideSaved;
 
@@ -51,6 +79,10 @@ angular
 
         // Only writes into the record, flagNames.save() below saves it once.
         accountGroups.applyGroups(budgetRecord, this.accountGroups);
+        hiddenCategories.apply(
+          budgetRecord,
+          this.hiddenCategories.map((c) => c.id),
+        );
 
         // The save is a native PouchDB promise: $q.when brings the result
         // back into the digest, otherwise "Gespeichert" never shows up.
@@ -61,6 +93,7 @@ angular
             this.accountGroups = angular.copy(
               accountGroups.groups(budgetRecord),
             );
+            this.hiddenCategories = loadHidden();
             this.saved = true;
 
             $timeout.cancel(hideSaved);
