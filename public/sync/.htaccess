@@ -1,5 +1,7 @@
 # Financier-Sync: nur sync.php darf von außen aufgerufen werden.
-# Die Konfiguration (config.php) und alles andere bleibt gesperrt.
+# Gesperrt bleiben u. a. config.php und die Anleitung SYNC-EINRICHTUNG.md
+# (die liegt nur zum Wiederfinden per FTP hier).
+
 
 Options -Indexes
 
