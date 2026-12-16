@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.34",
+    date: "2026-12-16 23:15",
+    changes: [
+      "Mehr Platz unter langen Listen: Budget, Kontobuchungen, Heatmap-Bericht, Einstellungen und die Kontenliste im Menü lassen sich jetzt rund 100 px über das Ende hinaus scrollen (auf dem iPhone plus Abstand zum Bildschirmrand). So liegt die letzte Zeile nicht mehr an der runden Displayecke.",
+    ],
+  },
+  {
     version: "1.32",
     date: "2026-12-16 22:55",
     changes: [
