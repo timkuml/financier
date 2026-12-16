@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 19,
+    date: "2026-12-16",
+    changes: [
+      "Budget: Umschalter Kategorien/Konten sitzt vertikal mittig im gelben Kopfstreifen, etwas größer und weiter links.",
+    ],
+  },
+  {
     version: 17,
     date: "2026-12-16",
     changes: [

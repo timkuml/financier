@@ -227,10 +227,39 @@ fork-clear-all {
 }
 
 // Budget view switch "Kategorien / Konten" (budgetByAccount.js)
+// The header label sits vertically centered in the height of the yellow
+// column header strip, with the icons a bit larger and further left.
+.budget__categories-label {
+  top: 0;
+  left: 8px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+}
+
+fork-budget-view-switch {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.fork-budget-switch {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+// upstream gives every span in the category column 15px left padding
+.budget__category-label .fork-budget-switch,
+.budget__category-label .fork-budget-switch__label {
+  padding-left: 0;
+}
+
 .fork-budget-switch__option {
   cursor: pointer;
   opacity: 0.45;
-  margin-right: 0.35em;
+  font-size: 1.35em;
+  margin-right: 0.45em;
 
   &:hover {
     opacity: 0.8;
@@ -243,7 +272,11 @@ fork-clear-all {
 }
 
 .fork-budget-switch__label {
-  margin-left: 0.15em;
+  margin-left: 0.3em;
+  font-size: 1.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 // In account mode the groups are virtual: no adding, no renaming.
