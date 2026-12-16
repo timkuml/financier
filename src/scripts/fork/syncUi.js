@@ -1,5 +1,5 @@
 // Sync UI (fork-only):
-// - <fork-sync-status>: the gray circle in the free field above the
+// - <fork-sync-status>: the gray cloud in the free field above the
 //   Kategorien/Konten switch in the budget view, with the last sync time below
 // - <fork-sync-settings>: the "Sync" section on the settings page
 // - fork-sync-link: "Sync" in the header of the budget overview, opens the
@@ -22,40 +22,37 @@ angular
           title="{{sync.title()}}"
         >
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="fork-sync__track" cx="50" cy="50" r="46" />
-            <!-- ring drawn clockwise from 12 o'clock; while syncing it shows the progress -->
-            <circle
-              class="fork-sync__ring"
-              cx="50" cy="50" r="46"
-              pathLength="100"
-              transform="rotate(-90 50 50)"
-              ng-attr-stroke-dasharray="{{sync.ring()}} 100"
+            <!-- cloud outline, empty inside -->
+            <path
+              class="fork-sync__cloud"
+              d="M29,72 H71 A15,15 0 0 0 74,42.5 A21,21 0 0 0 34,36 A18,18 0 0 0 29,72 Z"
             />
+
+            <!-- while syncing: three dots from the left (25, 50, 75 %), then the check -->
+            <g ng-if="sync.status.state === 'syncing' && sync.status.progress < 1">
+              <circle ng-if="sync.status.progress >= 0.25" class="fork-sync__dot" cx="38" cy="58" r="4.5" />
+              <circle ng-if="sync.status.progress >= 0.5" class="fork-sync__dot" cx="51" cy="58" r="4.5" />
+              <circle ng-if="sync.status.progress >= 0.75" class="fork-sync__dot" cx="64" cy="58" r="4.5" />
+            </g>
 
             <path
               ng-if="sync.showCheck()"
               class="fork-sync__check"
-              d="M30,52 L44,66 L71,37"
+              d="M38,57 L47,65 L63,48"
             />
 
-            <g ng-if="sync.status.state === 'offline'">
-              <path
-                class="fork-sync__cloud"
-                d="M33,64 a11,11 0 0 1 1,-22 a15,15 0 0 1 29,-3 a12,12 0 0 1 4,25 Z"
-              />
-              <text
-                ng-if="sync.status.pending"
-                class="fork-sync__count"
-                x="50" y="59" text-anchor="middle"
-              >{{sync.status.pending > 99 ? '99+' : sync.status.pending}}</text>
-            </g>
+            <text
+              ng-if="sync.status.state === 'offline' && sync.status.pending"
+              class="fork-sync__count"
+              x="51" y="63" text-anchor="middle"
+            >{{sync.status.pending > 99 ? '99+' : sync.status.pending}}</text>
 
             <g ng-if="sync.status.state === 'error' || sync.status.state === 'needsKey'">
               <polygon
                 class="fork-sync__stop"
-                points="38,24 62,24 76,38 76,62 62,76 38,76 24,62 24,38"
+                points="46,45 56,45 63,52 63,62 56,69 46,69 39,62 39,52"
               />
-              <rect class="fork-sync__stop-bar" x="35" y="46" width="30" height="8" rx="2" />
+              <rect class="fork-sync__stop-bar" x="44" y="55" width="14" height="4" rx="1" />
             </g>
           </svg>
         </button>
@@ -70,10 +67,6 @@ angular
       this.status = forkSync.status;
 
       const syncing = () => this.status.state === "syncing";
-
-      // percent of the ring that is drawn
-      this.ring = () =>
-        syncing() ? Math.max(1, Math.round(this.status.progress * 100)) : 100;
 
       this.showCheck = () =>
         this.status.state === "synced" ||
