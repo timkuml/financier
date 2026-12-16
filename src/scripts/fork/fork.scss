@@ -657,11 +657,14 @@ fork-budget-view-switch {
 }
 
 .fork-sync {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 0.4em 0;
+  // room for the two text lines; the text itself is positioned absolutely,
+  // so the circle never moves when the text changes (e.g. while syncing)
+  padding: 0.4em 0 2.6em;
 }
 
 .fork-sync__circle {
@@ -672,7 +675,7 @@ fork-budget-view-switch {
   border: 0;
   background: none;
   cursor: pointer;
-  color: #b5b5b5;
+  color: #d2d2d2;
   line-height: 0;
   outline: none;
   transition: color 0.2s;
@@ -685,19 +688,23 @@ fork-budget-view-switch {
 
   &:hover,
   &:focus-visible {
-    color: #8c8c8c;
+    color: #b4b4b4;
   }
+}
+
+.fork-sync__track {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  opacity: 0.3;
 }
 
 .fork-sync__ring {
   fill: none;
   stroke: currentColor;
   stroke-width: 4;
-}
-
-.fork-sync__pie {
-  fill: currentColor;
-  opacity: 0.55;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease-out;
 }
 
 .fork-sync__check {
@@ -727,32 +734,24 @@ fork-budget-view-switch {
   fill: #fff;
 }
 
-.fork-sync__circle--syncing .fork-sync__ring {
-  animation: fork-sync-pulse 1.2s ease-in-out infinite;
-}
-
 .fork-sync__circle--error,
 .fork-sync__circle--needsKey {
-  color: #c9a0a0;
+  color: #dcbcbc;
 
   &:hover {
-    color: #b07a7a;
-  }
-}
-
-@keyframes fork-sync-pulse {
-  50% {
-    opacity: 0.45;
+    color: #c9a0a0;
   }
 }
 
 .fork-sync__text {
-  margin-top: 0.35em;
-  color: #a0a0a0;
+  position: absolute;
+  top: calc(100% - 2.9em);
+  left: 2.5%;
+  right: 2.5%;
+  color: #b4b4b4;
   font-size: 0.8em;
   text-align: center;
   line-height: 1.25;
-  max-width: 95%;
   white-space: normal;
 }
 
@@ -761,7 +760,7 @@ fork-budget-view-switch {
 }
 
 .fork-sync__text--problem {
-  color: #a07a7a;
+  color: #c09a9a;
 }
 
 // Settings page

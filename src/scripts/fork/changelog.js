@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.32",
+    date: "2026-12-16 22:55",
+    changes: [
+      "Sync-Kreis heller und dezenter. Beim Abgleich wird der Kreis im Uhrzeigersinn gezeichnet, ist er voll, erscheint der Haken. Darunter zwei Zeilen: „Zuletzt abgeglichen“ und darunter Datum und Uhrzeit. Der Kreis bleibt dabei immer an derselben Stelle, auch wenn sich der Text darunter ändert.",
+    ],
+  },
+  {
     version: "1.31",
     date: "2026-12-16 22:56",
     changes: [

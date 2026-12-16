@@ -8,17 +8,6 @@
 
 import syncSettingsHtml from "./syncSettings.html?raw";
 
-const PIE_RADIUS = 38;
-
-// SVG path of a pie slice from 12 o'clock, clockwise, for 0 < p < 1
-function piePath(p) {
-  const a = Math.max(0.02, Math.min(0.999, p)) * 2 * Math.PI;
-  const x = 50 + PIE_RADIUS * Math.sin(a);
-  const y = 50 - PIE_RADIUS * Math.cos(a);
-  const large = a > Math.PI ? 1 : 0;
-  return `M50,50 L50,${50 - PIE_RADIUS} A${PIE_RADIUS},${PIE_RADIUS} 0 ${large} 1 ${x.toFixed(2)},${y.toFixed(2)} Z`;
-}
-
 angular
   .module("financier")
   .directive("forkSyncStatus", (forkSync) => ({
@@ -33,23 +22,18 @@ angular
           title="{{sync.title()}}"
         >
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="fork-sync__ring" cx="50" cy="50" r="46" />
-
-            <g ng-if="sync.status.state === 'syncing'">
-              <circle
-                ng-if="sync.status.progress >= 1"
-                class="fork-sync__pie"
-                cx="50" cy="50" r="${PIE_RADIUS}"
-              />
-              <path
-                ng-if="sync.status.progress < 1"
-                class="fork-sync__pie"
-                ng-attr-d="{{sync.pie()}}"
-              />
-            </g>
+            <circle class="fork-sync__track" cx="50" cy="50" r="46" />
+            <!-- ring drawn clockwise from 12 o'clock; while syncing it shows the progress -->
+            <circle
+              class="fork-sync__ring"
+              cx="50" cy="50" r="46"
+              pathLength="100"
+              transform="rotate(-90 50 50)"
+              ng-attr-stroke-dasharray="{{sync.ring()}} 100"
+            />
 
             <path
-              ng-if="sync.status.state === 'synced' || sync.status.state === 'idle'"
+              ng-if="sync.showCheck()"
               class="fork-sync__check"
               d="M30,52 L44,66 L71,37"
             />
@@ -76,7 +60,8 @@ angular
           </svg>
         </button>
         <div class="fork-sync__text" ng-class="{'fork-sync__text--problem': sync.problem()}">
-          {{sync.line()}}
+          <div>{{sync.line1()}}</div>
+          <div>{{sync.line2()}}</div>
         </div>
       </div>
     `,
@@ -84,22 +69,28 @@ angular
     controller: function ($filter, $translate) {
       this.status = forkSync.status;
 
-      this.pie = () => piePath(this.status.progress);
+      const syncing = () => this.status.state === "syncing";
+
+      // percent of the ring that is drawn
+      this.ring = () =>
+        syncing() ? Math.max(1, Math.round(this.status.progress * 100)) : 100;
+
+      this.showCheck = () =>
+        this.status.state === "synced" ||
+        this.status.state === "idle" ||
+        (syncing() && this.status.progress >= 1);
 
       this.problem = () =>
         ["error", "needsKey", "offline"].indexOf(this.status.state) !== -1;
 
-      const lastSync = () =>
+      const time = () =>
         this.status.lastSync
-          ? $translate.instant("FORK_SYNC_LAST", {
-              time: $filter("date")(this.status.lastSync, "dd.MM.yy HH:mm"),
-            })
-          : $translate.instant("FORK_SYNC_NEVER");
+          ? $filter("date")(this.status.lastSync, "dd.MM.yy HH:mm")
+          : "";
 
-      this.line = () => {
+      // first line: what is going on, second line: time of the last sync
+      this.line1 = () => {
         switch (this.status.state) {
-          case "syncing":
-            return $translate.instant("FORK_SYNC_SYNCING");
           case "error":
           case "needsKey":
             return this.status.message;
@@ -108,11 +99,15 @@ angular
               ? $translate.instant("FORK_SYNC_OFFLINE_PENDING", {
                   count: this.status.pending,
                 })
-              : `${$translate.instant("FORK_SYNC_OFFLINE")} · ${lastSync()}`;
+              : $translate.instant("FORK_SYNC_OFFLINE");
           default:
-            return lastSync();
+            return this.status.lastSync
+              ? $translate.instant("FORK_SYNC_LAST_LABEL")
+              : $translate.instant("FORK_SYNC_NEVER");
         }
       };
+
+      this.line2 = time;
 
       this.title = () => $translate.instant("FORK_SYNC_NOW");
 
