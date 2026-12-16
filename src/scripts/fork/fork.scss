@@ -225,3 +225,44 @@ fork-clear-all {
   margin-left: 0.25em;
   padding: 0 0.4em;
 }
+
+// Budget view switch "Kategorien / Konten" (budgetByAccount.js)
+.fork-budget-switch__option {
+  cursor: pointer;
+  opacity: 0.45;
+  margin-right: 0.35em;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.fork-budget-switch__option--active {
+  opacity: 1;
+  cursor: default;
+}
+
+.fork-budget-switch__label {
+  margin-left: 0.15em;
+}
+
+// In account mode the groups are virtual: no adding, no renaming.
+.fork-budget--by-account {
+  .budget__add-master-category,
+  .budget__add-category {
+    display: none;
+  }
+
+  .budget__master-category-label .budget__category-name span {
+    pointer-events: none;
+  }
+}
+
+.fork-category-account {
+  display: block;
+  margin: 0.25em 0 0.5em;
+}
+
+.fork-category-account__select {
+  width: 100%;
+}

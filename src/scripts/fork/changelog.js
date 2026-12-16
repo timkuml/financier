@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 16,
+    date: "2026-12-16",
+    changes: [
+      "Budget: Jede Kategorie kann einem Konto zugewiesen werden (Klick auf den Kategorienamen › „Konto“). Der Umschalter (Symbole Etikett / Karte) über der Kategorieliste gruppiert die Budgetzeilen wahlweise nach Konten, mit Monatssummen je Konto. Kategorien ohne Konto stehen unter „Ohne Konto“. Gespeichert im Budget, wandert mit Export/Import.",
+    ],
+  },
+  {
     version: 15,
     date: "2026-12-16",
     changes: [

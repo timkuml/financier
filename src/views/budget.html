@@ -1,4 +1,4 @@
-<div class="budget" flex-months>
+<div class="budget" flex-months fork-budget-view>
   <div class="budget__table">
     <div class="budget__thead">
       <div class="budget__tr">
@@ -124,7 +124,7 @@
           ng-style="styles"
         >
           <div class="budget__categories-label">
-            {{'CATEGORIES' | translate}}
+            <fork-budget-view-switch></fork-budget-view-switch>
             <div
               class="budget__add-master-category"
               add-category="budgetCtrl.addMasterCategory(name)"
@@ -173,7 +173,7 @@
       disable-ng-animate
     >
       <div
-        ng-repeat="masterCategory in budgetCtrl.masterCategoriesArray track by masterCategory.id"
+        ng-repeat="masterCategory in (forkBudgetView.byAccount ? forkBudgetView.groups : budgetCtrl.masterCategoriesArray) track by masterCategory.id"
       >
         <div class="budget__tr month-body__row month-body__row--master">
           <div
@@ -256,6 +256,7 @@
                 <div class="budget__category-name">
                   <span
                     rename
+                    fork-category-account="category.id"
                     ng-model="category.name"
                     on-remove="budgetCtrl.removeCategory(category.id, masterCategory)"
                     >{{category.name}}</span
