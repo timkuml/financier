@@ -543,3 +543,182 @@ fork-budget-view-switch {
 .fork-dropdown__item--grouped {
   padding-left: 2em;
 }
+
+// ---------------------------------------------------------------- Sync
+
+// Status circle in the free field above the Kategorien/Konten switch.
+// Upstream gives that cell a fixed 20px height; let it fill the row instead.
+.budget__category-label:has(> fork-sync-status) {
+  height: auto;
+  align-self: stretch;
+}
+
+.budget__category-label fork-sync-status {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.fork-sync {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0.4em 0;
+}
+
+.fork-sync__circle {
+  width: 50%;
+  max-width: 6.5em;
+  min-width: 3em;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #b5b5b5;
+  line-height: 0;
+  outline: none;
+  transition: color 0.2s;
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #8c8c8c;
+  }
+}
+
+.fork-sync__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+
+.fork-sync__pie {
+  fill: currentColor;
+  opacity: 0.55;
+}
+
+.fork-sync__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fork-sync__cloud {
+  fill: currentColor;
+  opacity: 0.7;
+}
+
+.fork-sync__count {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fork-sync__stop {
+  fill: currentColor;
+}
+
+.fork-sync__stop-bar {
+  fill: #fff;
+}
+
+.fork-sync__circle--syncing .fork-sync__ring {
+  animation: fork-sync-pulse 1.2s ease-in-out infinite;
+}
+
+.fork-sync__circle--error,
+.fork-sync__circle--needsKey {
+  color: #c9a0a0;
+
+  &:hover {
+    color: #b07a7a;
+  }
+}
+
+@keyframes fork-sync-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.fork-sync__text {
+  margin-top: 0.35em;
+  color: #a0a0a0;
+  font-size: 0.8em;
+  text-align: center;
+  line-height: 1.25;
+  max-width: 95%;
+  white-space: normal;
+}
+
+.budget__category-label .fork-sync__text {
+  padding-left: 0;
+}
+
+.fork-sync__text--problem {
+  color: #a07a7a;
+}
+
+// Settings page
+.fork-sync-settings form + form,
+.fork-sync-settings__encryption {
+  margin-top: 1em;
+}
+
+.fork-sync-settings__field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.6em;
+
+  span {
+    font-size: 0.9em;
+    margin-bottom: 0.2em;
+  }
+
+  input {
+    max-width: 28em;
+  }
+}
+
+.fork-sync-settings__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0.4em 0 0.8em;
+}
+
+.fork-sync-settings__subheading {
+  font-size: 1em;
+  font-weight: 500;
+  margin: 1.2em 0 0.3em;
+}
+
+.fork-sync-settings__message {
+  font-size: 0.9em;
+  color: #4a8a4a;
+}
+
+.fork-sync-settings__message--error,
+.fork-sync-settings__problem {
+  color: #b05050;
+}
+
+.fork-sync-link {
+  cursor: pointer;
+}
+
+.ngdialog.ngdialog-theme-default.fork-sync-dialog .ngdialog-content {
+  width: 36em;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}

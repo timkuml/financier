@@ -1,0 +1,183 @@
+<section class="settings__section fork-sync-settings">
+  <h2 class="settings__heading">{{'FORK_SYNC' | translate}}</h2>
+  <p class="settings__hint">{{'FORK_SYNC_HINT' | translate}}</p>
+
+  <form ng-submit="syncSettings.connect()" autocomplete="off">
+    <label class="fork-sync-settings__field">
+      <span>{{'FORK_SYNC_URL' | translate}}</span>
+      <input
+        type="url"
+        class="form__textarea"
+        ng-model="syncSettings.form.url"
+        required
+      />
+    </label>
+    <label class="fork-sync-settings__field">
+      <span>{{'FORK_SYNC_PASSWORD' | translate}}</span>
+      <input
+        type="password"
+        class="form__textarea"
+        ng-model="syncSettings.form.password"
+        autocomplete="new-password"
+        required
+      />
+    </label>
+
+    <div class="fork-sync-settings__buttons">
+      <button
+        type="submit"
+        class="button button--primary"
+        ng-disabled="syncSettings.busy"
+      >
+        <i class="fa fa-plug"></i>
+        {{(syncSettings.status.configured ? 'FORK_SYNC_SAVE' :
+        'FORK_SYNC_CONNECT') | translate}}
+      </button>
+      <button
+        type="button"
+        class="button button--link"
+        ng-if="syncSettings.status.configured"
+        ng-click="syncSettings.syncNow()"
+        ng-disabled="syncSettings.status.state === 'syncing'"
+      >
+        <i class="fa fa-refresh"></i> {{'FORK_SYNC_NOW' | translate}}
+      </button>
+      <button
+        type="button"
+        class="button button--link-danger"
+        ng-if="syncSettings.status.configured"
+        ng-click="syncSettings.disconnect()"
+      >
+        <i class="fa fa-chain-broken"></i> {{'FORK_SYNC_DISCONNECT' |
+        translate}}
+      </button>
+    </div>
+  </form>
+
+  <p class="settings__hint" ng-if="syncSettings.status.configured">
+    {{'FORK_SYNC_LAST_LABEL' | translate}}: {{syncSettings.lastSync()}}
+    <span
+      class="fork-sync-settings__problem"
+      ng-if="syncSettings.status.state === 'error' || syncSettings.status.state === 'needsKey' || syncSettings.status.state === 'offline'"
+    >
+      · {{syncSettings.status.message}}
+    </span>
+  </p>
+
+  <p
+    class="fork-sync-settings__message"
+    ng-class="{'fork-sync-settings__message--error': syncSettings.error}"
+    ng-if="syncSettings.message"
+  >
+    {{syncSettings.message}}
+  </p>
+
+  <div
+    class="fork-sync-settings__encryption"
+    ng-if="syncSettings.status.configured"
+  >
+    <h3 class="fork-sync-settings__subheading">
+      {{'FORK_SYNC_ENCRYPTION' | translate}}
+    </h3>
+
+    <!-- server encrypted, this device knows the key -->
+    <div
+      ng-if="syncSettings.status.serverEncrypted && syncSettings.status.hasKey"
+    >
+      <p class="settings__hint">
+        <i class="fa fa-lock"></i> {{'FORK_SYNC_ENCRYPTED_OK' | translate}}
+      </p>
+      <button
+        type="button"
+        class="button button--link-danger"
+        ng-click="syncSettings.disableEncryption()"
+        ng-disabled="syncSettings.busy"
+      >
+        <i class="fa fa-unlock"></i> {{'FORK_SYNC_ENCRYPT_OFF' | translate}}
+      </button>
+    </div>
+
+    <!-- server encrypted, this device needs the passphrase -->
+    <form
+      ng-if="syncSettings.status.serverEncrypted && !syncSettings.status.hasKey"
+      ng-submit="syncSettings.unlock()"
+      autocomplete="off"
+    >
+      <p class="settings__hint">
+        <i class="fa fa-lock"></i> {{'FORK_SYNC_NEEDS_KEY_HINT' | translate}}
+      </p>
+      <label class="fork-sync-settings__field">
+        <span>{{'FORK_SYNC_KEY' | translate}}</span>
+        <input
+          type="password"
+          class="form__textarea"
+          ng-model="syncSettings.encrypt.unlock"
+          autocomplete="new-password"
+          required
+        />
+      </label>
+      <button
+        type="submit"
+        class="button button--primary"
+        ng-disabled="syncSettings.busy"
+      >
+        <i class="fa fa-key"></i> {{'FORK_SYNC_UNLOCK' | translate}}
+      </button>
+    </form>
+
+    <!-- server not encrypted -->
+    <div ng-if="!syncSettings.status.serverEncrypted">
+      <label class="settings__check">
+        <input type="checkbox" ng-model="syncSettings.encrypt.wanted" />
+        {{'FORK_SYNC_ENCRYPT' | translate}}
+        <span class="settings__check-hint">
+          {{'FORK_SYNC_ENCRYPT_HINT' | translate}}
+        </span>
+      </label>
+
+      <form
+        ng-if="syncSettings.encrypt.wanted"
+        ng-submit="syncSettings.enableEncryption()"
+        autocomplete="off"
+      >
+        <label class="fork-sync-settings__field">
+          <span>{{'FORK_SYNC_KEY' | translate}}</span>
+          <input
+            type="password"
+            class="form__textarea"
+            ng-model="syncSettings.encrypt.pass"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+        </label>
+        <label class="fork-sync-settings__field">
+          <span>{{'FORK_SYNC_KEY_REPEAT' | translate}}</span>
+          <input
+            type="password"
+            class="form__textarea"
+            ng-model="syncSettings.encrypt.repeat"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+        <p
+          class="fork-sync-settings__message fork-sync-settings__message--error"
+          ng-if="syncSettings.passMismatch()"
+        >
+          {{'FORK_SYNC_KEY_MISMATCH' | translate}}
+        </p>
+        <p class="settings__hint">
+          {{'FORK_SYNC_ENCRYPT_WARNING' | translate}}
+        </p>
+        <button
+          type="submit"
+          class="button button--primary"
+          ng-disabled="syncSettings.busy || syncSettings.passMismatch() || syncSettings.encrypt.pass.length < 8"
+        >
+          <i class="fa fa-lock"></i> {{'FORK_SYNC_ENCRYPT_ON' | translate}}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

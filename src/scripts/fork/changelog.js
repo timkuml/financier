@@ -7,6 +7,16 @@
 
 export default [
   {
+    version: "1.25",
+    date: "2026-12-16",
+    changes: [
+      "Eigener Sync über das Webhosting: Alle Budgets werden pro Datensatz mit sync.php (MySQL) abgeglichen, Löschungen inklusive. Beim Öffnen, kurz nach jeder Änderung, jede Minute und wieder online. Offline-Änderungen warten und gehen später raus.",
+      "Einstellungen → Sync (und „Sync“ auf der Budget-Übersicht für ein neues Gerät): Server-Adresse, Sync-Passwort, „Jetzt abgleichen“, Zeitpunkt des letzten Abgleichs.",
+      "Optional „Synchronisation verschlüsseln“ mit eigenem Passwort (AES-GCM im Browser). Ein Gerät ohne richtiges Passwort lädt nichts hoch.",
+      "Grauer Status-Kreis über dem Kategorien/Konten-Umschalter: Haken = abgeglichen, füllender Kreis = läuft, Wolke mit Zahl = offline, Stopp-Zeichen = Fehler. Klick gleicht sofort ab, darunter „Zuletzt abgeglichen …“.",
+    ],
+  },
+  {
     version: "1.24",
     date: "2026-12-16",
     changes: [

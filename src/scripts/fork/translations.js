@@ -70,6 +70,56 @@ const en = {
   FORK_FILTER_RESULT: "{{shown}} of {{total}} transactions",
   FORK_FILTER_RESET: "Reset",
   FORK_FILTER_CLOSE: "Close",
+  FORK_SYNC: "Sync",
+  FORK_SYNC_HINT:
+    "Syncs all budgets through your own server (sync.php on your web hosting). These settings only apply to this device.",
+  FORK_SYNC_URL: "Server address",
+  FORK_SYNC_PASSWORD: "Sync password",
+  FORK_SYNC_CONNECT: "Connect",
+  FORK_SYNC_SAVE: "Save and connect",
+  FORK_SYNC_DISCONNECT: "Disconnect",
+  FORK_SYNC_DISCONNECT_CONFIRM:
+    "Stop syncing on this device? The data on this device and on the server is kept.",
+  FORK_SYNC_CONNECTED: "Connected. Syncing now.",
+  FORK_SYNC_NOW: "Sync now",
+  FORK_SYNC_LAST_LABEL: "Last synced",
+  FORK_SYNC_LAST: "Last synced {{time}}",
+  FORK_SYNC_NEVER: "Not synced yet",
+  FORK_SYNC_SYNCING: "Syncing …",
+  FORK_SYNC_OFFLINE: "Offline",
+  FORK_SYNC_OFFLINE_PENDING: "Offline · {{count}} change(s) waiting to sync",
+  FORK_SYNC_NEEDS_KEY: "Encryption password required",
+  FORK_SYNC_ERR_PASSWORD: "Wrong sync password",
+  FORK_SYNC_ERR_LOCKED:
+    "Too many failed attempts, server locked for 15 minutes",
+  FORK_SYNC_ERR_NOT_CONFIGURED: "Server not set up (config.php missing)",
+  FORK_SYNC_ERR_HTTPS: "The server only allows HTTPS",
+  FORK_SYNC_ERR_SERVER: "Server error ({{status}})",
+  FORK_SYNC_ERR_DECRYPT: "Data from the server could not be decrypted",
+  FORK_SYNC_ERR_CRYPTO: "This browser cannot encrypt",
+  FORK_SYNC_ENCRYPTION: "Encryption",
+  FORK_SYNC_ENCRYPT: "Encrypt sync",
+  FORK_SYNC_ENCRYPT_HINT:
+    "Data is encrypted on the device, the server only stores unreadable text.",
+  FORK_SYNC_KEY: "Encryption password",
+  FORK_SYNC_KEY_REPEAT: "Repeat password",
+  FORK_SYNC_KEY_MISMATCH: "The passwords don't match.",
+  FORK_SYNC_ENCRYPT_WARNING:
+    "At least 8 characters, preferably much more. Keep it safe: without it the data on the server is useless. Data on your devices and your backups are not affected.",
+  FORK_SYNC_ENCRYPT_ON: "Turn on encryption",
+  FORK_SYNC_ENCRYPT_CONFIRM:
+    "Turn on encryption? This device syncs first, then uploads everything again, encrypted. Your other devices will ask for the password once.",
+  FORK_SYNC_ENCRYPT_ON_DONE: "Encryption is on.",
+  FORK_SYNC_ENCRYPTED_OK: "Sync is encrypted. This device knows the password.",
+  FORK_SYNC_ENCRYPT_OFF: "Turn off encryption",
+  FORK_SYNC_DECRYPT_CONFIRM:
+    "Turn off encryption? This device uploads everything again, unencrypted.",
+  FORK_SYNC_ENCRYPT_OFF_DONE: "Encryption is off.",
+  FORK_SYNC_NEEDS_KEY_HINT:
+    "The data on the server is encrypted. Enter the encryption password once, this device remembers it.",
+  FORK_SYNC_UNLOCK: "Unlock",
+  FORK_SYNC_KEY_WRONG: "Wrong encryption password.",
+  FORK_SYNC_KEY_OK: "Unlocked. Syncing now.",
 };
 
 const de = {
@@ -140,6 +190,58 @@ const de = {
   FORK_FILTER_RESULT: "{{shown}} von {{total}} Buchungen",
   FORK_FILTER_RESET: "Zurücksetzen",
   FORK_FILTER_CLOSE: "Schließen",
+  FORK_SYNC: "Sync",
+  FORK_SYNC_HINT:
+    "Gleicht alle Budgets über deinen eigenen Server ab (sync.php auf deinem Webhosting). Diese Angaben gelten nur für dieses Gerät.",
+  FORK_SYNC_URL: "Server-Adresse",
+  FORK_SYNC_PASSWORD: "Sync-Passwort",
+  FORK_SYNC_CONNECT: "Verbinden",
+  FORK_SYNC_SAVE: "Speichern und verbinden",
+  FORK_SYNC_DISCONNECT: "Trennen",
+  FORK_SYNC_DISCONNECT_CONFIRM:
+    "Sync auf diesem Gerät beenden? Die Daten auf diesem Gerät und auf dem Server bleiben erhalten.",
+  FORK_SYNC_CONNECTED: "Verbunden. Der Abgleich läuft.",
+  FORK_SYNC_NOW: "Jetzt abgleichen",
+  FORK_SYNC_LAST_LABEL: "Zuletzt abgeglichen",
+  FORK_SYNC_LAST: "Zuletzt abgeglichen {{time}}",
+  FORK_SYNC_NEVER: "Noch nicht abgeglichen",
+  FORK_SYNC_SYNCING: "Wird abgeglichen …",
+  FORK_SYNC_OFFLINE: "Offline",
+  FORK_SYNC_OFFLINE_PENDING:
+    "Offline · {{count}} Änderung(en) warten auf den Abgleich",
+  FORK_SYNC_NEEDS_KEY: "Passwort für die Verschlüsselung nötig",
+  FORK_SYNC_ERR_PASSWORD: "Sync-Passwort falsch",
+  FORK_SYNC_ERR_LOCKED:
+    "Zu viele Fehlversuche, der Server ist 15 Minuten gesperrt",
+  FORK_SYNC_ERR_NOT_CONFIGURED: "Server nicht eingerichtet (config.php fehlt)",
+  FORK_SYNC_ERR_HTTPS: "Der Server erlaubt nur HTTPS",
+  FORK_SYNC_ERR_SERVER: "Serverfehler ({{status}})",
+  FORK_SYNC_ERR_DECRYPT: "Daten vom Server ließen sich nicht entschlüsseln",
+  FORK_SYNC_ERR_CRYPTO: "Dieser Browser kann nicht verschlüsseln",
+  FORK_SYNC_ENCRYPTION: "Verschlüsselung",
+  FORK_SYNC_ENCRYPT: "Synchronisation verschlüsseln",
+  FORK_SYNC_ENCRYPT_HINT:
+    "Die Daten werden auf dem Gerät verschlüsselt, auf dem Server liegt nur unlesbarer Text.",
+  FORK_SYNC_KEY: "Passwort für die Verschlüsselung",
+  FORK_SYNC_KEY_REPEAT: "Passwort wiederholen",
+  FORK_SYNC_KEY_MISMATCH: "Die Passwörter stimmen nicht überein.",
+  FORK_SYNC_ENCRYPT_WARNING:
+    "Mindestens 8 Zeichen, besser deutlich mehr. Gut aufheben: Ohne dieses Passwort sind die Daten auf dem Server unbrauchbar. Die Daten auf deinen Geräten und deine Backups betrifft das nicht.",
+  FORK_SYNC_ENCRYPT_ON: "Verschlüsselung einschalten",
+  FORK_SYNC_ENCRYPT_CONFIRM:
+    "Verschlüsselung einschalten? Erst wird abgeglichen, dann lädt dieses Gerät alles verschlüsselt neu hoch. Auf deinen anderen Geräten musst du danach einmal das Passwort eingeben.",
+  FORK_SYNC_ENCRYPT_ON_DONE: "Verschlüsselung ist eingeschaltet.",
+  FORK_SYNC_ENCRYPTED_OK:
+    "Die Synchronisation ist verschlüsselt. Dieses Gerät kennt das Passwort.",
+  FORK_SYNC_ENCRYPT_OFF: "Verschlüsselung ausschalten",
+  FORK_SYNC_DECRYPT_CONFIRM:
+    "Verschlüsselung ausschalten? Dieses Gerät lädt alles unverschlüsselt neu hoch.",
+  FORK_SYNC_ENCRYPT_OFF_DONE: "Verschlüsselung ist ausgeschaltet.",
+  FORK_SYNC_NEEDS_KEY_HINT:
+    "Die Daten auf dem Server sind verschlüsselt. Gib einmal das Passwort für die Verschlüsselung ein, dieses Gerät merkt es sich.",
+  FORK_SYNC_UNLOCK: "Entsperren",
+  FORK_SYNC_KEY_WRONG: "Das Passwort für die Verschlüsselung ist falsch.",
+  FORK_SYNC_KEY_OK: "Entsperrt. Der Abgleich läuft.",
 };
 
 angular.module("financier").config(($translateProvider) => {
