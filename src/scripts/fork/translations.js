@@ -51,6 +51,25 @@ const en = {
   HIDDEN_CATEGORIES_NONE:
     'No hidden categories. Hide one via its name in the budget › "Hide category".',
   ACCOUNT_GROUP_NONE: "No group",
+  FORK_FILTER: "Filter",
+  FORK_FILTER_SEARCH: "Search payee, memo, category, amount …",
+  FORK_FILTER_DATE: "Date range",
+  FORK_FILTER_THIS_MONTH: "This month",
+  FORK_FILTER_LAST_MONTH: "Last month",
+  FORK_FILTER_THIS_YEAR: "This year",
+  FORK_FILTER_CATEGORIES: "Categories",
+  FORK_FILTER_INCOME: "Income",
+  FORK_FILTER_AMOUNT: "Amount",
+  FORK_FILTER_FROM: "from",
+  FORK_FILTER_TO: "to",
+  FORK_FILTER_BOTH: "Outflow and inflow",
+  FORK_FILTER_FLAG: "Flag",
+  FORK_FILTER_STATUS: "Status",
+  FORK_FILTER_ALL: "All",
+  FORK_FILTER_OPEN: "Uncleared",
+  FORK_FILTER_RESULT: "{{shown}} of {{total}} transactions",
+  FORK_FILTER_RESET: "Reset",
+  FORK_FILTER_CLOSE: "Close",
 };
 
 const de = {
@@ -102,6 +121,25 @@ const de = {
   HIDDEN_CATEGORIES_NONE:
     "Keine ausgeblendeten Kategorien. Ausblenden über den Kategorienamen im Budget › „Kategorie ausblenden“.",
   ACCOUNT_GROUP_NONE: "Keine Gruppe",
+  FORK_FILTER: "Filtern",
+  FORK_FILTER_SEARCH: "Suche in Empfänger, Notiz, Kategorie, Betrag …",
+  FORK_FILTER_DATE: "Zeitraum",
+  FORK_FILTER_THIS_MONTH: "Dieser Monat",
+  FORK_FILTER_LAST_MONTH: "Letzter Monat",
+  FORK_FILTER_THIS_YEAR: "Dieses Jahr",
+  FORK_FILTER_CATEGORIES: "Kategorien",
+  FORK_FILTER_INCOME: "Einkommen",
+  FORK_FILTER_AMOUNT: "Betrag",
+  FORK_FILTER_FROM: "von",
+  FORK_FILTER_TO: "bis",
+  FORK_FILTER_BOTH: "Aus- und Einzahlungen",
+  FORK_FILTER_FLAG: "Markierung",
+  FORK_FILTER_STATUS: "Status",
+  FORK_FILTER_ALL: "Alle",
+  FORK_FILTER_OPEN: "Offen",
+  FORK_FILTER_RESULT: "{{shown}} von {{total}} Buchungen",
+  FORK_FILTER_RESET: "Zurücksetzen",
+  FORK_FILTER_CLOSE: "Schließen",
 };
 
 angular.module("financier").config(($translateProvider) => {

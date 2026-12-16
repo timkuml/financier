@@ -11,6 +11,7 @@ import "./accountPickers.js";
 import "./hiddenCategories.js";
 import "./displayPrefs.js";
 import "./settings.js";
+import "./transactionFilter.js";
 import "./clearAll.js";
 import "./transactionMath.js";
 import "./transactionLink.js";
