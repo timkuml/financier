@@ -7,6 +7,13 @@
 
 export default [
   {
+    version: "1.29",
+    date: "2026-12-16",
+    changes: [
+      "iPhone-App vom Home-Bildschirm: Unter der Statusleiste (Uhrzeit, Akku) ist es jetzt grün wie der Header, mit weißer Schrift, statt des weißen Schleiers, der sich über den Header legte. Dafür die App einmal vom Home-Bildschirm löschen und neu hinzufügen.",
+    ],
+  },
+  {
     version: "1.28",
     date: "2026-12-16",
     changes: [
