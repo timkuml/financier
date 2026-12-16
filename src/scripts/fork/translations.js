@@ -22,6 +22,17 @@ const en = {
   FORK_VERSION: "Version",
   FORK_BASED_ON: "based on",
   FORK_BUILD_TIME: "Built",
+  ACCOUNT_GROUPS: "Account groups",
+  ACCOUNT_GROUPS_HINT:
+    'Your own groups for the sidebar (e.g. Accounts, Savings, Cash). They replace "On Budget" / "Off Budget" there. Assign an account by right-clicking it in the sidebar.',
+  ACCOUNT_GROUP_NAME: "Group name",
+  ADD_ACCOUNT_GROUP: "Add group",
+  ACCOUNT_GROUP: "Group",
+  ACCOUNT_GROUP_NONE_ON: "No group (On Budget)",
+  ACCOUNT_GROUP_NONE_OFF: "No group (Off Budget)",
+  MOVE_UP: "Move up",
+  MOVE_DOWN: "Move down",
+  FORK_DELETE: "Delete",
 };
 
 const de = {
@@ -45,6 +56,17 @@ const de = {
   FORK_VERSION: "Version",
   FORK_BASED_ON: "basiert auf",
   FORK_BUILD_TIME: "Gebaut",
+  ACCOUNT_GROUPS: "Kontogruppen",
+  ACCOUNT_GROUPS_HINT:
+    "Eigene Gruppen für die Seitenleiste (z. B. Konten, Sparkonten, Bar). Sie ersetzen dort „Im Budget“ / „Nicht im Budget“. Ein Konto weist du per Rechtsklick auf das Konto in der Seitenleiste zu.",
+  ACCOUNT_GROUP_NAME: "Name der Gruppe",
+  ADD_ACCOUNT_GROUP: "Gruppe hinzufügen",
+  ACCOUNT_GROUP: "Gruppe",
+  ACCOUNT_GROUP_NONE_ON: "Keine Gruppe (Im Budget)",
+  ACCOUNT_GROUP_NONE_OFF: "Keine Gruppe (Nicht im Budget)",
+  MOVE_UP: "Nach oben",
+  MOVE_DOWN: "Nach unten",
+  FORK_DELETE: "Löschen",
 };
 
 angular.module("financier").config(($translateProvider) => {

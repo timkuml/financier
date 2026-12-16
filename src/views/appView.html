@@ -62,9 +62,10 @@
         </ul>
 
         <div class="app-view__accounts">
+          <fork-account-groups></fork-account-groups>
           <div
             class="app-view__accounts-list-border"
-            ng-show="dbCtrl.onBudgetAccounts.length"
+            ng-show="dbCtrl.forkOnBudgetAccounts.length"
           >
             <div
               class="app-view__accounts-title"
@@ -78,7 +79,7 @@
                 {{'ON_BUDGET' | translate}}
               </span>
               <span class="app-view__accounts-value"
-                >{{dbCtrl.totalAccountsBalance(dbCtrl.onBudgetAccounts) |
+                >{{dbCtrl.totalAccountsBalance(dbCtrl.forkOnBudgetAccounts) |
                 intCurrency : true : dbCtrl.currencyDigits | currency :
                 dbCtrl.currencySymbol : dbCtrl.currencyDigits}}</span
               >
@@ -93,7 +94,7 @@
             >
               <li
                 class="app-view__account"
-                ng-repeat="account in dbCtrl.onBudgetAccounts"
+                ng-repeat="account in dbCtrl.forkOnBudgetAccounts"
                 ui-sref="user.app.manager.view.account({accountId: account.id})"
                 ui-sref-active="app-view__account--active"
                 edit-account="account"
@@ -112,7 +113,7 @@
 
           <div
             class="app-view__accounts-list-border app-view__accounts-list-border--no-top"
-            ng-show="dbCtrl.offBudgetAccounts.length"
+            ng-show="dbCtrl.forkOffBudgetAccounts.length"
           >
             <div
               class="app-view__accounts-title"
@@ -126,7 +127,7 @@
                 {{'OFF_BUDGET' | translate}}
               </span>
               <span class="app-view__accounts-value"
-                >{{dbCtrl.totalAccountsBalance(dbCtrl.offBudgetAccounts) |
+                >{{dbCtrl.totalAccountsBalance(dbCtrl.forkOffBudgetAccounts) |
                 intCurrency : true : dbCtrl.currencyDigits | currency :
                 dbCtrl.currencySymbol : dbCtrl.currencyDigits}}</span
               >
@@ -141,7 +142,7 @@
             >
               <li
                 class="app-view__account"
-                ng-repeat="account in dbCtrl.offBudgetAccounts"
+                ng-repeat="account in dbCtrl.forkOffBudgetAccounts"
                 ui-sref="user.app.manager.view.account({accountId: account.id})"
                 ui-sref-active="app-view__account--active"
                 edit-account="account"

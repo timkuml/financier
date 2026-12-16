@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 15,
+    date: "2026-12-16",
+    changes: [
+      "Eigene Kontogruppen (z. B. Konten, Sparkonten, Bar): anlegen, benennen und sortieren unter Einstellungen › Kontogruppen, Konto per Rechtsklick › „Gruppe“ zuweisen. Die Gruppen erscheinen in der Seitenleiste statt „Im Budget“ / „Nicht im Budget“, jeweils mit Summe. Gespeichert im Budget, wandert mit Export/Import.",
+    ],
+  },
+  {
     version: 14,
     date: "2026-12-16",
     changes: [

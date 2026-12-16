@@ -201,3 +201,27 @@ fork-clear-all {
 .view-transition.state-user-app-manager-view-settings-leave.ng-enter {
   animation: slideInLeft 0.5s both ease;
 }
+
+// Custom account groups in the sidebar (accountGroups.js). When groups are
+// shown above "Im Budget", that section loses its own top border.
+.fork-account-groups--active ~ .app-view__accounts-list-border {
+  padding-top: 0;
+  border-top-width: 0;
+}
+
+.fork-account-off-budget {
+  margin-left: 0.3em;
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
+.settings__group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5em;
+}
+
+.settings__group-button {
+  margin-left: 0.25em;
+  padding: 0 0.4em;
+}

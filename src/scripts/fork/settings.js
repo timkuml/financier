@@ -1,5 +1,5 @@
 // Settings page, reachable via the gear menu in the sidebar.
-// Flag names are stored in the budget record, so they travel with backups.
+// Flag names and account groups are stored in the budget record, so they travel with backups.
 // Display options are per device (see displayPrefs.js).
 
 import settingsHtml from "./settings.html?raw";
@@ -15,19 +15,45 @@ angular
   })
   .controller(
     "settingsCtrl",
-    function ($timeout, budgetRecord, flags, flagNames, displayPrefs) {
+    function (
+      $timeout,
+      budgetRecord,
+      flags,
+      flagNames,
+      displayPrefs,
+      accountGroups,
+    ) {
       this.flags = flags;
+      this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
       this.flagNames = flagNames.get(budgetRecord);
       this.display = displayPrefs.get();
       this.saved = false;
 
       let hideSaved;
 
+      this.addGroup = () => {
+        this.accountGroups.push(accountGroups.newGroup());
+      };
+
+      this.moveGroup = (index, delta) => {
+        const list = this.accountGroups;
+        const [group] = list.splice(index, 1);
+        list.splice(index + delta, 0, group);
+      };
+
+      this.removeGroup = (index) => {
+        this.accountGroups.splice(index, 1);
+      };
+
       this.save = () => {
         displayPrefs.save(this.display);
 
+        // Only writes into the record, flagNames.save() below saves it once.
+        accountGroups.applyGroups(budgetRecord, this.accountGroups);
+
         return flagNames.save(budgetRecord, this.flagNames).then(() => {
           this.flagNames = flagNames.get(budgetRecord);
+          this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
           this.saved = true;
 
           $timeout.cancel(hideSaved);
