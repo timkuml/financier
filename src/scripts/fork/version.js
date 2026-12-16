@@ -22,7 +22,10 @@ angular
       buildLong: time.format("DD.MM.YY HH:mm"),
       changelog: changelog.map((entry) => ({
         ...entry,
-        date: moment(entry.date).format("DD.MM.YY"),
+        // "YYYY-MM-DD HH:mm"; older entries without a time show the date only.
+        date: moment(entry.date).format(
+          entry.date.length > 10 ? "DD.MM.YY HH:mm" : "DD.MM.YY",
+        ),
       })),
     };
   })
