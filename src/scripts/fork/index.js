@@ -19,4 +19,5 @@ import "./clearAll.js";
 import "./transactionMath.js";
 import "./numpad.js"; // after transactionMath (both decorate transactionValue)
 import "./transactionLink.js";
+import "./mobileMenu.js";
 import "./version.js";
