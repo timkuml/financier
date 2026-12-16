@@ -13,6 +13,13 @@ export default [
     ],
   },
   {
+    version: 21,
+    date: "2026-12-16",
+    changes: [
+      "Kontoansicht: Button „Filtern“ in der Mitte der Aktionsleiste. Er öffnet ein Fenster mit Suche (Empfänger, Notiz, Kategorie, Betrag), Zeitraum mit Schnellwahl, Kategorien, Betrag von/bis (auch nur Aus- oder Einzahlungen), Markierung und Status. Die Liste filtert sofort; unten stehen Anzahl, Summe und „Zurücksetzen“. Aktive Filter zeigt der Button als Zahl an.",
+    ],
+  },
+  {
     version: 20,
     date: "2026-12-16",
     changes: [
