@@ -8,12 +8,12 @@
     <div class="flag__example">
       <div class="account__flag"><div></div></div>
     </div>
-    <div class="flag__label">{{flag.label | translate}}</div>
+    <div class="flag__label">{{flag.color | flagName:dbCtrl.budgetRecord}}</div>
   </div>
   <div class="flag__option" ng-click="submit(null)">
     <div class="flag__example">
       <div class="account__flag"><div></div></div>
     </div>
-    <div class="flag__label">None</div>
+    <div class="flag__label">{{'NO_FLAG' | translate}}</div>
   </div>
 </div>

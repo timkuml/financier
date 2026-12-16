@@ -68,6 +68,7 @@ angular
           currencyDigits: this.currencyDigits,
           months: this.manager.months,
           budgetName: this.budgetRecord.name,
+          budgetRecord: this.budgetRecord,
         });
       };
 

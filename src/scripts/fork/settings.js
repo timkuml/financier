@@ -12,17 +12,25 @@ angular
       controller: "settingsCtrl as settingsCtrl",
     });
   })
-  .controller("settingsCtrl", function ($timeout) {
-    this.saved = false;
+  .controller(
+    "settingsCtrl",
+    function ($timeout, budgetRecord, flags, flagNames) {
+      this.flags = flags;
+      this.flagNames = flagNames.get(budgetRecord);
+      this.saved = false;
 
-    let hideSaved;
+      let hideSaved;
 
-    this.save = () => {
-      this.saved = true;
+      this.save = () => {
+        return flagNames.save(budgetRecord, this.flagNames).then(() => {
+          this.flagNames = flagNames.get(budgetRecord);
+          this.saved = true;
 
-      $timeout.cancel(hideSaved);
-      hideSaved = $timeout(() => {
-        this.saved = false;
-      }, 2000);
-    };
-  });
+          $timeout.cancel(hideSaved);
+          hideSaved = $timeout(() => {
+            this.saved = false;
+          }, 2000);
+        });
+      };
+    },
+  );

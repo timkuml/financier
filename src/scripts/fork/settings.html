@@ -2,6 +2,24 @@
   <h1 class="settings__title">{{'SETTINGS' | translate}}</h1>
 
   <form ng-submit="settingsCtrl.save()">
+    <section class="settings__section">
+      <h2 class="settings__heading">{{'FLAG_NAMES' | translate}}</h2>
+      <p class="settings__hint">{{'FLAG_NAMES_HINT' | translate}}</p>
+
+      <label class="settings__flag" ng-repeat="flag in settingsCtrl.flags">
+        <div class="settings__flag-ribbon" ng-style="{color: flag.color}">
+          <div></div>
+        </div>
+        <input
+          type="text"
+          class="form__textarea settings__flag-input"
+          maxlength="40"
+          ng-model="settingsCtrl.flagNames[flag.color]"
+          placeholder="{{flag.label | translate}}"
+        />
+      </label>
+    </section>
+
     <div class="settings__actions">
       <button type="submit" class="button button--primary">
         <i class="fa fa-check"></i> {{'SAVE' | translate}}
