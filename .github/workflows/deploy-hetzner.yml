@@ -1,0 +1,51 @@
+# Fork-only: builds the app and uploads dist/ to the Hetzner webhosting
+# (financier.example.com) via FTPS. Only changed files are transferred.
+#
+# Required repository secrets:
+#   FTP_SERVER      e.g. wwwXXX.your-server.de
+#   FTP_USERNAME    FTP user of the webhosting
+#   FTP_PASSWORD    FTP password
+#   FTP_SERVER_DIR  target folder on the server, must end with "/"
+
+name: Deploy to Hetzner
+
+on:
+  push:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hetzner
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26.12.1"
+          cache: pnpm
+      - name: Install packages
+        run: pnpm install --frozen-lockfile
+      - name: Build dist
+        run: pnpm build
+      - name: Check that .htaccess is in dist
+        run: test -f dist/.htaccess
+      - name: Upload changed files via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.DS_Store
