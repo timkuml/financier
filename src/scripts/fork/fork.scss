@@ -163,3 +163,24 @@ fork-clear-all {
     padding-left: 1.25em;
   }
 }
+
+// Settings page slides like the other views and counts as the last one:
+// it always comes in from the bottom while the open page leaves to the top,
+// and the other way round when leaving it. Keyframes come from
+// styles/viewTransition.scss (their names say left/right, they move up/down).
+.view-transition.state-user-app-manager-view-settings.ng-enter {
+  animation: slideInRight 0.5s both ease;
+}
+
+.view-transition.state-user-app-manager-view-settings
+  + .view-transition.ng-leave {
+  animation: slideOutLeft 0.5s both ease;
+}
+
+.view-transition.state-user-app-manager-view-settings.ng-leave {
+  animation: slideOutRight 0.5s both ease;
+}
+
+.view-transition.state-user-app-manager-view-settings-leave.ng-enter {
+  animation: slideInLeft 0.5s both ease;
+}

@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 10,
+    date: "2026-12-16",
+    changes: [
+      "Einstellungsseite gleitet wie die anderen Seiten: kommt immer von unten herein und verlässt den Bildschirm nach unten.",
+    ],
+  },
+  {
     version: 9,
     date: "2026-12-16",
     changes: [
