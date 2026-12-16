@@ -7,6 +7,15 @@
 
 export default [
   {
+    version: "1.27",
+    date: "2026-12-16",
+    changes: [
+      "iPhone: Betragsfelder (Ausgabe/Einnahme inkl. Aufteilungen, Budget-Zellen, Abgleich-Saldo, Anfangssaldo, Filter-Beträge) öffnen die Zahlentastatur mit Komma.",
+      "Dazu erscheint über der Tastatur eine schmale Leiste mit + − × ÷ ( ) zum Rechnen und ↵ (wie Enter: nächste Budget-Zelle bzw. Buchung speichern). Nur auf Touch-Geräten, am Mac bleibt alles wie bisher.",
+      "Rechnen in Ausgabe/Einnahme: Eine halb getippte Rechnung wie „3*“ leert das Feld nicht mehr.",
+    ],
+  },
+  {
     version: "1.26",
     date: "2026-12-16",
     changes: [

@@ -39,14 +39,29 @@ describe("fork: math in outflow/inflow inputs", () => {
     expect(scope.val.value).toBe(250);
   });
 
-  it("keeps plain numbers and unfinished expressions as before", () => {
+  it("keeps plain numbers as before", () => {
     const { scope, input } = setup("inflow-input");
     input.val("12.34").triggerHandler("input");
     scope.$digest();
     expect(scope.val.value).toBe(1234);
+  });
 
-    input.val("10+").triggerHandler("input");
+  it("uses the finished part of an unfinished expression and keeps the text", () => {
+    const { scope, input } = setup("outflow-input");
+    input.val("3").triggerHandler("input");
     scope.$digest();
-    expect(scope.val.value).toBe(0);
+    input.val("3*").triggerHandler("input");
+    scope.$digest();
+    expect(scope.val.value).toBe(-300);
+    expect(input.val()).toBe("3*");
+
+    input.val("(3*2+").triggerHandler("input");
+    scope.$digest();
+    expect(scope.val.value).toBe(-600);
+
+    input.val("3*4.5").triggerHandler("input");
+    scope.$digest();
+    expect(scope.val.value).toBe(-1350);
+    expect(input.val()).toBe("3*4.5");
   });
 });

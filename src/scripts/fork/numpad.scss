@@ -1,0 +1,46 @@
+// Operator bar above the iOS digit pad, see numpad.js.
+// Only shown on touch devices while a money field has the focus.
+.fork-numpad {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 100000;
+  display: none;
+  gap: 6px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: #d1d3d9;
+  border-top: 1px solid #b4b6bc;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.fork-numpad--open {
+  display: flex;
+}
+
+.fork-numpad__key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  color: #000;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0;
+  touch-action: manipulation;
+
+  &:active {
+    background: #b4b6bc;
+  }
+}
+
+.fork-numpad__key--enter {
+  flex-grow: 1.6;
+  background: #abb0bc;
+}
