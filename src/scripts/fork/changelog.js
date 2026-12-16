@@ -6,6 +6,13 @@
 
 export default [
   {
+    version: 20,
+    date: "2026-12-16",
+    changes: [
+      "Kontogruppen auch in den Konto-Auswahllisten: „Zu/Von Account übertragen“ im Zahlungsempfänger-Feld und Konto-Feld einer Buchung (Ansicht „Alle Konten“) zeigen die Konten nach Gruppen. Beim Anlegen eines Kontos lässt sich direkt die Gruppe wählen.",
+    ],
+  },
+  {
     version: 19,
     date: "2026-12-16",
     changes: [

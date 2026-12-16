@@ -1,0 +1,33 @@
+<!-- Fork copy of directives/account/accountSuggest.html: accounts are shown
+     in the custom account groups (accountPickers.js). -->
+<h3 class="dropdown__header">{{'MY_ACCOUNTS' | translate}}</h3>
+
+<div class="dropdown__scroll-container" scroll-container>
+  <div class="dropdown__empty" ng-if="!items.length">
+    {{'CREATE_ACCOUNT_BEFORE_TRANSACTION' | translate}}
+  </div>
+
+  <ul class="dropdown dropdown--padding">
+    <li ng-repeat="section in $parent._accountSections track by section.id">
+      <div
+        class="dropdown__header-item"
+        ng-if="section.name && filteredSection.length"
+      >
+        {{section.name}}
+      </div>
+      <ul
+        class="dropdown"
+        ng-repeat="account in section.accounts | filter : filterCustomFilterer as filteredSection"
+      >
+        <li
+          class="dropdown__item dropdown__item--indented"
+          ng-class="{'dropdown__item--selected': account === selected}"
+          ng-click="submit(account)"
+          scroll-into-view-if="account === selected"
+        >
+          <div class="dropdown__item-content">{{account.name}}</div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

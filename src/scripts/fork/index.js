@@ -7,6 +7,7 @@ import "./translations.js";
 import "./flagNames.js";
 import "./accountGroups.js";
 import "./budgetByAccount.js";
+import "./accountPickers.js";
 import "./hiddenCategories.js";
 import "./displayPrefs.js";
 import "./settings.js";

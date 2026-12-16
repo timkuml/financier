@@ -48,6 +48,7 @@ const en = {
     "Hidden categories are no longer offered for transactions and only appear in the budget in months with activity. Calculations stay unchanged.",
   HIDDEN_CATEGORIES_NONE:
     'No hidden categories. Hide one via its name in the budget › "Hide category".',
+  ACCOUNT_GROUP_NONE: "No group",
 };
 
 const de = {
@@ -97,6 +98,7 @@ const de = {
     "Ausgeblendete Kategorien werden bei Buchungen nicht mehr angeboten und erscheinen im Budget nur noch in Monaten mit Aktivität. Die Berechnung bleibt unverändert.",
   HIDDEN_CATEGORIES_NONE:
     "Keine ausgeblendeten Kategorien. Ausblenden über den Kategorienamen im Budget › „Kategorie ausblenden“.",
+  ACCOUNT_GROUP_NONE: "Keine Gruppe",
 };
 
 angular.module("financier").config(($translateProvider) => {
