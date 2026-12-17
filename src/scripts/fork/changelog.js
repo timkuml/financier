@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.41",
+    date: "2026-12-17 07:54",
+    changes: [
+      "Budget „nach Konten“: Kategorien lassen sich per Drag & Drop sortieren, mit eigener Reihenfolge nur für diese Ansicht (die Reihenfolge nach Kategorien bleibt unverändert). Ziehst du eine Kategorie zu einem anderen Konto, wird sie diesem Konto zugewiesen; nach „Ohne Konto“ gezogen, verliert sie die Zuweisung.",
+    ],
+  },
+  {
     version: "1.40",
     date: "2026-12-17 07:47",
     changes: [
