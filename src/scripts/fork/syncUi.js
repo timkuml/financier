@@ -38,21 +38,21 @@ angular
             <path
               ng-if="sync.showCheck()"
               class="fork-sync__check"
-              d="M37.5,48.5 L45.5,55.5 L61.5,40.5"
+              d="M37.5,51.9 L45.5,58.9 L61.5,43.9"
             />
 
             <text
               ng-if="sync.status.state === 'offline' && sync.status.pending"
               class="fork-sync__count"
-              x="49.5" y="53.5" text-anchor="middle"
+              x="49.4" y="56.9" text-anchor="middle"
             >{{sync.status.pending > 99 ? '99+' : sync.status.pending}}</text>
 
             <g ng-if="sync.status.state === 'error' || sync.status.state === 'needsKey'">
               <polygon
                 class="fork-sync__stop"
-                points="44.5,36 54.5,36 61.5,43 61.5,53 54.5,60 44.5,60 37.5,53 37.5,43"
+                points="44.4,39.4 54.4,39.4 61.4,46.4 61.4,56.4 54.4,63.4 44.4,63.4 37.4,56.4 37.4,46.4"
               />
-              <rect class="fork-sync__stop-bar" x="42.5" y="46" width="14" height="4" rx="1" />
+              <rect class="fork-sync__stop-bar" x="42.4" y="49.4" width="14" height="4" rx="1" />
             </g>
           </svg>
         </button>
