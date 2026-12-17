@@ -14,7 +14,7 @@ const OPTIONS = {
 // theme-color of index.html and its dark mode counterpart ($dark-green in
 // darkMode.scss).
 const LIGHT_THEME_COLOR = "#76b852";
-const DARK_THEME_COLOR = "#375727";
+const DARK_THEME_COLOR = "#131e0d";
 
 // Options that are off unless switched on.
 const OFF_BY_DEFAULT = { darkMode: true };
