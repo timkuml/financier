@@ -3,12 +3,14 @@
 // budget overview, where no budget is open. Default: everything hidden,
 // dark mode off.
 // Each option toggles a class on <html>; fork.scss hides elements by it,
-// darkMode.scss recolors the app by "fork-dark".
+// darkMode.scss recolors the app by "fork-dark", scrollbars.scss tints the
+// scroll bars by "fork-tinted-scrollbars".
 
 const OPTIONS = {
   hideCloudHints: "fork-hide-cloud-hints",
   hideFooter: "fork-hide-footer",
   darkMode: "fork-dark",
+  tintedScrollbars: "fork-tinted-scrollbars",
 };
 
 // theme-color of index.html and its dark mode counterpart ($dark-green in
@@ -17,7 +19,7 @@ const LIGHT_THEME_COLOR = "#76b852";
 const DARK_THEME_COLOR = "#1b2219";
 
 // Options that are off unless switched on.
-const OFF_BY_DEFAULT = { darkMode: true };
+const OFF_BY_DEFAULT = { darkMode: true, tintedScrollbars: true };
 
 const STORAGE_PREFIX = "forkDisplay.";
 

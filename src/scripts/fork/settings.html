@@ -36,6 +36,17 @@
           <label class="settings__check">
             <input
               type="checkbox"
+              ng-model="settingsCtrl.display.tintedScrollbars"
+            />
+            {{'TINTED_SCROLLBARS' | translate}}
+            <span class="settings__check-hint">
+              {{'TINTED_SCROLLBARS_HINT' | translate}}
+            </span>
+          </label>
+
+          <label class="settings__check">
+            <input
+              type="checkbox"
               ng-model="settingsCtrl.display.hideCloudHints"
             />
             {{'HIDE_CLOUD_HINTS' | translate}}

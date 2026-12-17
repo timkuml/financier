@@ -5,6 +5,7 @@ import "./fork.scss";
 import "./topEdge.js";
 import "./bottomSpace.scss";
 import "./darkMode.scss";
+import "./scrollbars.scss";
 import "./monthOverview.scss";
 
 import "./translations.js";

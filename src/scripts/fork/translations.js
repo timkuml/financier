@@ -18,6 +18,9 @@ const en = {
   HIDE_CLOUD_HINTS: "Hide financier.io cloud hints",
   HIDE_CLOUD_HINTS_HINT:
     "Upgrade and login links, offline warning, billing section on the start page.",
+  TINTED_SCROLLBARS: "Green scroll bars",
+  TINTED_SCROLLBARS_HINT:
+    "Scroll bars in the app green instead of gray, in light and dark mode.",
   DARK_MODE: "Dark mode",
   DARK_MODE_HINT:
     "Dark background, light text. Shown right away, kept after saving.",
@@ -189,6 +192,9 @@ const de = {
   HIDE_CLOUD_HINTS: "Financier-Cloud-Hinweise ausblenden",
   HIDE_CLOUD_HINTS_HINT:
     "Upgrade- und Anmelde-Links, Offline-Warnung, Abschnitt „Abrechnung“ auf der Startseite.",
+  TINTED_SCROLLBARS: "Grüne Scrollleisten",
+  TINTED_SCROLLBARS_HINT:
+    "Scrollleisten in der App grün statt grau, im hellen und im dunklen Design.",
   DARK_MODE: "Dunkles Design (Dark Mode)",
   DARK_MODE_HINT:
     "Dunkler Hintergrund, helle Schrift. Wirkt sofort beim Anklicken, bleibt nach „Speichern“.",
