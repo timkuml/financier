@@ -15,6 +15,9 @@ const en = {
   HIDE_CLOUD_HINTS: "Hide financier.io cloud hints",
   HIDE_CLOUD_HINTS_HINT:
     "Upgrade and login links, offline warning, billing section on the start page.",
+  DARK_MODE: "Dark mode",
+  DARK_MODE_HINT:
+    "Dark background, light text. Shown right away, kept after saving.",
   HIDE_FOOTER: "Hide footer",
   HIDE_FOOTER_HINT:
     "Link to financier.io and version at the bottom of the start page.",
@@ -143,6 +146,9 @@ const de = {
   HIDE_CLOUD_HINTS: "Financier-Cloud-Hinweise ausblenden",
   HIDE_CLOUD_HINTS_HINT:
     "Upgrade- und Anmelde-Links, Offline-Warnung, Abschnitt „Abrechnung“ auf der Startseite.",
+  DARK_MODE: "Dunkles Design (Dark Mode)",
+  DARK_MODE_HINT:
+    "Dunkler Hintergrund, helle Schrift. Wirkt sofort beim Anklicken, bleibt nach „Speichern“.",
   HIDE_FOOTER: "Footer ausblenden",
   HIDE_FOOTER_HINT:
     "Link zu financier.io und Version unten auf der Startseite.",

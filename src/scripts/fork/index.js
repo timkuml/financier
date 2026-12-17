@@ -4,6 +4,7 @@
 import "./fork.scss";
 import "./topEdge.js";
 import "./bottomSpace.scss";
+import "./darkMode.scss";
 
 import "./translations.js";
 import "./popoverViewport.js";

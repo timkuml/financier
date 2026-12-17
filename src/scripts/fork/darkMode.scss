@@ -1,0 +1,407 @@
+// Dark mode, switched on in Settings → View (displayPrefs.js puts
+// "fork-dark" on <html>). Colors follow the dark mockup: near-black
+// background, light text, the green bars stay. Only colors are changed here,
+// never sizes, so the light look stays exactly as upstream.
+@import "../../styles/core/variables";
+
+$dark-bg: #15181a;
+$dark-surface: #1f2326; // popovers, dialogs, panels
+$dark-raised: #2a2f33; // inputs on surfaces, buttons, master rows
+$dark-ink: #eef0f1;
+$dark-muted: #9aa3a8;
+$dark-line: #2f3539;
+$dark-zebra: #1b2219;
+$dark-hover: #232a2e;
+$dark-input: #101315;
+$dark-cell-header: #23281f;
+
+html.fork-dark {
+  color-scheme: dark;
+  background: $dark-bg;
+
+  &,
+  body {
+    background-color: $dark-bg;
+    color: $dark-ink;
+  }
+
+  // Form fields everywhere (transaction row, dialogs, settings, filter).
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="button"],
+    [type="submit"]
+  ),
+  textarea,
+  select {
+    background-color: $dark-input;
+    color: $dark-ink;
+    border-color: $dark-line;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: $dark-muted;
+  }
+
+  .form__textarea {
+    border-color: $dark-line;
+  }
+
+  .help {
+    border-bottom-color: $dark-muted;
+
+    .fa-question-circle {
+      color: $dark-muted;
+    }
+  }
+
+  .button {
+    background: $dark-raised;
+    color: $dark-ink;
+  }
+
+  .button--primary {
+    background-color: $primary;
+    color: $white;
+  }
+
+  .button--danger {
+    background-color: $danger;
+    color: $white;
+  }
+
+  .button--link,
+  .button--link-danger {
+    background: none;
+  }
+
+  .button--link {
+    color: lighten($blue-hover, 20%);
+  }
+
+  // ---- Start page (budget list) ----
+  .budgets__budget-close,
+  .budgets__budget-edit {
+    color: $dark-ink;
+  }
+
+  .budgets__budget-remove button {
+    background-color: $dark-surface;
+    color: $dark-ink;
+  }
+
+  .budgets-footer a:hover {
+    color: $dark-ink;
+  }
+
+  // ---- Account view ----
+  .account__tr--stripe {
+    background: $dark-zebra;
+  }
+
+  // Empty rows below the list keep the stripes (virtualList.scss).
+  .virtual-list {
+    .vs-repeat-before-content,
+    .vs-repeat-after-content {
+      background: repeating-linear-gradient(
+        to bottom,
+        $dark-bg,
+        $dark-bg 30px,
+        $dark-zebra 30px,
+        $dark-zebra 60px
+      );
+    }
+
+    &.odd-total .vs-repeat-after-content {
+      background: repeating-linear-gradient(
+        to bottom,
+        $dark-zebra,
+        $dark-zebra 30px,
+        $dark-bg 30px,
+        $dark-bg 60px
+      );
+    }
+  }
+
+  .account__th:not(:last-child) {
+    border-right-color: rgba(0, 0, 0, 0.35);
+  }
+
+  .account__tr--editing input,
+  .autosuggest__text {
+    color: $dark-ink;
+  }
+
+  .account__th,
+  .account__td {
+    input[type="text"] {
+      background-color: transparent;
+      border-color: transparent;
+
+      &:focus {
+        border-color: $primary-alt;
+      }
+
+      &:disabled {
+        background-color: $dark-raised;
+      }
+
+      &.ng-invalid {
+        border-color: $danger;
+      }
+    }
+  }
+
+  // Fields of the row being edited get a dark well, like the light white
+  // boxes on blue.
+  .account__tr--editing .account__td input[type="text"] {
+    background-color: $dark-input;
+  }
+
+  .account__flag {
+    color: #5a6166;
+  }
+
+  .cleared {
+    background-color: $dark-raised;
+    color: $dark-muted;
+  }
+
+  .cleared--true {
+    background-color: $primary;
+    color: $white;
+  }
+
+  // ---- Budget view ----
+  .month-body__row:hover {
+    background: $dark-hover;
+  }
+
+  .month-body__row--master {
+    &,
+    &:hover {
+      background-color: $dark-raised;
+    }
+  }
+
+  .month-overview__cell-head {
+    background-color: $dark-cell-header;
+  }
+
+  .month-overview__month-overview,
+  .month-body__month-body {
+    background-color: #2b2f31;
+  }
+
+  .month-overview__month-overview--old {
+    background-color: #3a3f42;
+  }
+
+  .budget__month-cell--display {
+    border-color: $dark-line;
+  }
+
+  .budget__month-cell--input input {
+    background: $dark-bg;
+    color: $dark-ink;
+    border-color: #3d5a2d;
+
+    &:hover,
+    &:focus {
+      border-color: $primary;
+    }
+  }
+
+  .budget__month-row--zero {
+    color: #5f676c;
+  }
+
+  .budget__month-row--none {
+    color: transparent;
+  }
+
+  i.budget__auto-suggest {
+    background: $dark-raised;
+
+    &:hover {
+      background: lighten($dark-raised, 8%);
+    }
+  }
+
+  .budget__categories-label {
+    color: $dark-muted;
+  }
+
+  // ---- Popovers (tether-drop) and dropdowns ----
+  .drop-element.drop-theme-arrows-bounce .drop-content {
+    background: $dark-surface;
+    color: $dark-ink;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  }
+
+  .drop-element.drop-theme-arrows-bounce {
+    &.drop-element-attached-top .drop-content::before {
+      border-bottom-color: $dark-surface;
+    }
+
+    &.drop-element-attached-bottom .drop-content::before {
+      border-top-color: $dark-surface;
+    }
+
+    &.drop-element-attached-right.drop-element-attached-middle
+      .drop-content::before {
+      border-left-color: $dark-surface;
+    }
+
+    &.drop-element-attached-left.drop-element-attached-middle
+      .drop-content::before {
+      border-right-color: $dark-surface;
+    }
+  }
+
+  .dropdown__item-aside {
+    color: $dark-muted;
+  }
+
+  .calendar__control {
+    color: $dark-muted;
+  }
+
+  // ---- Dialogs ----
+  .ngdialog.ngdialog-theme-default .ngdialog-content {
+    background-color: $dark-surface;
+    color: $dark-ink;
+  }
+
+  .ngdialog.ngdialog-theme-default .ngdialog-close::before {
+    color: $dark-muted;
+  }
+
+  .ngdialog-overlay {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .modal button {
+    background-color: $dark-raised;
+    border-color: $dark-line;
+    color: $dark-ink;
+
+    &:hover {
+      background-color: lighten($dark-raised, 6%);
+    }
+
+    &.primary {
+      background-color: $primary;
+      color: $white;
+    }
+
+    &.danger {
+      background-color: $danger;
+      color: $white;
+    }
+  }
+
+  .modal select {
+    border-color: $dark-line;
+  }
+
+  .reconcile-account__input {
+    border-color: $dark-line;
+  }
+
+  // ---- Fork: settings page ----
+  .settings__top {
+    background: $dark-bg;
+    border-bottom-color: $dark-line;
+  }
+
+  .settings__tab {
+    color: $dark-muted;
+
+    &:hover {
+      color: $light-primary;
+    }
+  }
+
+  .settings__tab--active {
+    background: $dark-bg;
+    border-color: $dark-line;
+    color: $light-primary;
+  }
+
+  .settings__hint,
+  .settings__check-hint,
+  .fork-changelog__info dt,
+  .fork-changelog__entry h3 small {
+    color: $dark-muted;
+  }
+
+  // ---- Fork: transaction filter ----
+  .fork-filter__panel {
+    background: $dark-surface;
+    color: $dark-ink;
+    border-color: $dark-line;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+
+    select,
+    button {
+      background: $dark-input;
+      color: $dark-ink;
+      border-color: $dark-line;
+    }
+  }
+
+  .fork-filter__categories,
+  .fork-filter__flag,
+  .fork-filter__footer {
+    border-color: $dark-line;
+  }
+
+  .fork-filter__flag--on {
+    border-color: $dark-muted;
+    background: darken($primary, 30%);
+  }
+
+  .fork-filter__footer button {
+    background: $dark-input;
+    color: $dark-ink;
+    border-color: $dark-line;
+  }
+
+  // ---- Fork: number pad bar (iPhone) ----
+  .fork-numpad__key {
+    background: $dark-raised;
+    color: $dark-ink;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  // ---- Reports ----
+  .report-sub select {
+    color: $dark-ink;
+  }
+
+  .heat-map text {
+    fill: $dark-muted;
+  }
+
+  // ---- iPhone transaction cards (mobileRows.scss) ----
+  @media (max-width: 600px) {
+    .account__tbody--striped .account__tr:not(.account__tr--editing) {
+      .account__cell-outflow {
+        color: $negative-number;
+      }
+
+      .account__cell-inflow {
+        color: $light-primary;
+      }
+
+      .account__td--large:not(.account__td--payee):not(.account__td--category),
+      .account__td--payee,
+      .account__cell-memo {
+        color: $dark-muted;
+      }
+    }
+  }
+}

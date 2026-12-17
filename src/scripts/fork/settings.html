@@ -26,6 +26,14 @@
           <p class="settings__hint">{{'DISPLAY_OPTIONS_HINT' | translate}}</p>
 
           <label class="settings__check">
+            <input type="checkbox" ng-model="settingsCtrl.display.darkMode" />
+            {{'DARK_MODE' | translate}}
+            <span class="settings__check-hint">
+              {{'DARK_MODE_HINT' | translate}}
+            </span>
+          </label>
+
+          <label class="settings__check">
             <input
               type="checkbox"
               ng-model="settingsCtrl.display.hideCloudHints"

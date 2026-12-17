@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.44",
+    date: "2026-12-17 08:39",
+    changes: [
+      "Dark Mode: unter Einstellungen → Ansicht lässt sich ein dunkles Design einschalten (gilt pro Gerät). Dunkler Hintergrund, helle Schrift, die grünen Leisten bleiben. Angepasst sind Konto- und Budgetansicht, die Kartenzeilen am iPhone, Popups, Dialoge, Filter und Einstellungen; Symbole wie das Schloss werden automatisch hell. Die Vorschau wirkt sofort beim Anklicken, gespeichert wird mit „Speichern“.",
+    ],
+  },
+  {
     version: "1.43",
     date: "2026-12-17 08:37",
     changes: [
