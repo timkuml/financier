@@ -14,6 +14,8 @@
 // Keep in sync with PHONE_QUERY and CARD_HEIGHT in mobileRows.js.
 $fork-phone-width: 600px;
 $fork-card-height: 52px;
+$fork-date-width: 56px;
+$fork-date-gap: 10px;
 
 @media (max-width: $fork-phone-width) {
   .account__thead {
@@ -52,15 +54,17 @@ $fork-card-height: 52px;
     }
 
     // Line 1
+    // Fixed width, so categories (and memos below them) form a column.
     .account__td--date {
       order: 1;
+      flex: 0 0 $fork-date-width;
       font-weight: 700;
     }
 
     .account__td--category {
       order: 2;
       flex: 1 1 0;
-      margin-left: 10px;
+      margin-left: $fork-date-gap;
       font-weight: 700;
     }
 
@@ -149,6 +153,21 @@ $fork-card-height: 52px;
       }
     }
 
+    // Not a transfer: line 2 starts below the category, so the dates stay a
+    // clean column. Transfers start below the date (account first).
+    &:not(:has(.fa-exchange:not(.ng-hide))) {
+      .account__td--payee,
+      .account__td--large:not(.account__td--payee):not(.account__td--category) {
+        margin-left: $fork-date-width + $fork-date-gap;
+      }
+
+      // "All accounts": the account name comes first and carries the indent.
+      .account__td--large:not(.account__td--payee):not(.account__td--category)
+        ~ .account__td--payee {
+        margin-left: 0;
+      }
+    }
+
     // No payee: the memo starts the line, so no separator dot in front.
     .account__td--payee:has(> span > span:empty) ~ .account__cell-memo {
       span span::before {
@@ -209,12 +228,14 @@ $fork-card-height: 52px;
     -webkit-overflow-scrolling: touch;
     padding: 12px 14px 14px;
     border-radius: 10px;
-    background-color: $blue-hover;
+    // Normal green; dark mode sets --fork-green (darkMode.scss).
+    background-color: var(--fork-green, #{$primary});
     color: $white;
     // dims the page behind the popup
     box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
 
-    .account__tr--editing {
+    // .account__tr twice: beats the blue of .account__tbody .account__tr--editing
+    .account__tr.account__tr--editing {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
       grid-template-areas:
@@ -395,6 +416,17 @@ $fork-card-height: 52px;
       padding: 0;
       background: none;
       white-space: normal;
+    }
+
+    // On the green popup a green save button would vanish: white instead.
+    .account__editing-button--save {
+      background-color: $white;
+      color: $dark-primary;
+      font-weight: 700;
+
+      &:hover {
+        background-color: rgba($white, 0.85);
+      }
     }
 
     .account__editing-button {
