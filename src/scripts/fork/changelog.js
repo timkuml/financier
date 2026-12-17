@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.48",
+    date: "2026-12-17 08:58",
+    changes: [
+      "iPhone: Tippen auf eine Buchung markiert jetzt die ganze Karte blau statt einzelner Felder.",
+      "iPhone: Bearbeiten und neue Transaktionen öffnen sich als Popup über der Liste. Alle Felder stehen beschriftet untereinander (Datum, Flagge, Abgleich, Zahlungsempfänger, Kategorie, Notiz, Aus-/Einzahlung), darunter große Knöpfe zum Speichern und Abbrechen.",
+    ],
+  },
+  {
     version: "1.47",
     date: "2026-12-17 08:47",
     changes: [

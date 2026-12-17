@@ -146,6 +146,23 @@ $fork-card-height: 52px;
       }
     }
 
+    // Selected (tapped) card: the whole card turns blue, not single cells.
+    &.st-selected {
+      background-color: $blue-hover;
+      color: $white;
+
+      .account__td {
+        background-color: transparent;
+        color: $white;
+      }
+
+      .account__td--large:not(.account__td--payee):not(.account__td--category),
+      .account__td--payee,
+      .account__cell-memo {
+        color: rgba($white, 0.85);
+      }
+    }
+
     // Flag as a stripe on the left edge (wider tap area than it looks).
     .account__td--flag {
       position: absolute;
@@ -166,6 +183,219 @@ $fork-card-height: 52px;
       div {
         display: none;
       }
+    }
+  }
+
+  // Transaction editor as a popup over the list, fields below each other
+  // with their name above (labels come from mobileRows.js).
+  .account__transaction-editor {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 8px);
+    left: 8px;
+    right: 8px;
+    z-index: 1000;
+    max-height: calc(100vh - 16px - env(safe-area-inset-top));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 14px;
+    border-radius: 10px;
+    background-color: $blue-hover;
+    color: $white;
+    // dims the page behind the popup
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
+
+    .account__tr--editing {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        "account account account account"
+        "date date flag cleared"
+        "check check check check"
+        "payee payee payee payee"
+        "category category category category"
+        "memo memo memo memo"
+        "outflow outflow inflow inflow";
+      gap: 8px 10px;
+      height: auto;
+      padding: 0;
+      background: none;
+
+      // splits and the "add split" row below the main row
+      & + .account__tr--editing {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba($white, 0.4);
+      }
+    }
+
+    .account__td {
+      width: auto;
+      max-width: none;
+      height: auto;
+      padding: 0;
+      line-height: 1.3;
+      background: none;
+      color: $white;
+
+      &:empty {
+        display: none;
+      }
+
+      &::before {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 0.8em;
+        opacity: 0.85;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        height: 40px;
+        margin: 0;
+        padding: 0 8px;
+        border-radius: 5px;
+        font-size: 16px; // 16px keeps iOS from zooming in on focus
+      }
+    }
+
+    // payee, category, account: the input lies above a hint text
+    .autosuggest {
+      height: 40px;
+      margin-top: 0;
+    }
+
+    .autosuggest__text {
+      top: 11px;
+      left: 9px;
+      font-size: 16px;
+    }
+
+    .account__td--select {
+      display: none;
+    }
+
+    .account__td:has(> account-suggest) {
+      grid-area: account;
+      &::before {
+        content: var(--fork-label-account);
+      }
+    }
+
+    .account__td--date {
+      grid-area: date;
+      &:has(input)::before {
+        content: var(--fork-label-date);
+      }
+    }
+
+    .account__td--check {
+      grid-area: check;
+      &:has(input)::before {
+        content: var(--fork-label-check);
+      }
+    }
+
+    .account__td:has(> payee-suggest) {
+      grid-area: payee;
+      &::before {
+        content: var(--fork-label-payee);
+      }
+    }
+
+    .account__td:has(> category-suggest) {
+      grid-area: category;
+      &::before {
+        content: var(--fork-label-category);
+      }
+    }
+
+    .account__cell-memo {
+      grid-area: memo;
+      &:has(input)::before {
+        content: var(--fork-label-memo);
+      }
+    }
+
+    .account__cell-outflow {
+      grid-area: outflow;
+      &:has(input)::before {
+        content: var(--fork-label-outflow);
+      }
+    }
+
+    .account__cell-inflow {
+      grid-area: inflow;
+      &:has(input)::before {
+        content: var(--fork-label-inflow);
+      }
+    }
+
+    .account__td--flag {
+      grid-area: flag;
+      align-self: end;
+      padding: 0 6px 10px;
+
+      .account__flag {
+        margin: 0;
+        transform: scale(1.8);
+        transform-origin: left center;
+      }
+    }
+
+    .account__cell-cleared {
+      grid-area: cleared;
+      align-self: end;
+      width: auto;
+      padding-bottom: 6px;
+
+      .cleared {
+        width: 32px;
+        height: 32px;
+        line-height: 32px;
+        margin: 0;
+      }
+    }
+
+    // split rows: remove button and "amount left"
+    .account__remove-split {
+      float: none;
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      border-color: $white;
+      color: $white;
+      line-height: 30px;
+    }
+
+    .account__add-split {
+      margin: 0;
+      padding: 6px 12px;
+      line-height: 1.2;
+    }
+
+    .account__amount-to-assign {
+      position: static;
+    }
+
+    .account__editing-buttons {
+      position: static;
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 0;
+      background: none;
+      white-space: normal;
+    }
+
+    .account__editing-button {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 6px 8px;
+      line-height: 1.2;
+      text-align: center;
     }
   }
 
