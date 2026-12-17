@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.66",
+    date: "2026-12-17 17:12",
+    changes: [
+      "iPhone-Karten: Bei Transfers steht Symbol und Konto fett in Zeile 1 (statt der Kategorie), die Notiz darunter. Karten ohne zweite Zeile sind jetzt wirklich vertikal zentriert.",
+      "iPhone-Bearbeiten-Popup: Flagge, C und Schloss so hoch wie das Datumsfeld, leere Flagge und C-Knopf weiß (abgehakt: dunkelgrün mit weißem C). Gleichmäßige Abstände zwischen den Feldern und zu den Knöpfen, oben so viel Rand wie an den Seiten. „Speichern“ dunkelgrün, „Abbrechen“ grün mit weißem Rahmen.",
+    ],
+  },
+  {
     version: "1.65",
     date: "2026-12-17 12:32",
     changes: [
