@@ -227,10 +227,75 @@
   color: $dark-primary;
 }
 
-// Sidebar: "+ Ein Konto hinzufügen" stays left, the gear sits flush right.
-.app-view__budget-options {
-  float: right;
-  margin: 0.35em 0.75em 0 0;
+// Sidebar bottom: add account, home, export/backup menu, settings.
+.fork-sidebar-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25em;
+  margin: 0.35em 0.5em 0;
+}
+
+.fork-sidebar-tools__button {
+  background: none;
+  border: 0;
+  padding: 0.3em 0.5em;
+  color: inherit;
+  font-size: 1.1em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.85;
+  border-radius: 4px;
+
+  &:hover,
+  &.drop-enabled {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Start page: "Deine Budgets" with the tiles centered in the free space,
+// with some room to the screen edge on the iPhone.
+.budgets {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1.25em;
+  box-sizing: border-box;
+}
+
+.budgets__title {
+  text-align: center;
+}
+
+.budgets__budgets {
+  justify-content: center;
+}
+
+// Sync cloud in the start page header: last sync on hover.
+.fork-sync-link {
+  position: relative;
+}
+
+.fork-sync-link__tip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  margin-top: -0.6em;
+  padding: 0.3em 0.7em;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: $white;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fork-sync-link:hover .fork-sync-link__tip {
+  display: block;
 }
 
 // Financier cloud hints and the start page footer. Hidden by default, can
@@ -921,8 +986,8 @@ fork-budget-view-switch {
   overflow-y: auto;
 }
 
-// The "F" left of the budget name leads back to the budget overview, like
-// the name itself (src/views/appView.html).
+// The "F" left of the budget name leads back to the budget overview (the
+// name itself no longer does, src/views/appView.html).
 .fork-home-link {
   cursor: pointer;
 }

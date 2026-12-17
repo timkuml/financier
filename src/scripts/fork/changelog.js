@@ -8,6 +8,16 @@
 
 export default [
   {
+    version: "1.61",
+    date: "2026-12-17 12:10",
+    changes: [
+      "Budget-Seitenleiste unten: Symbole statt „+ Konto“: + (Konto anlegen), Haus (zur Startseite), Export (CSV-Export und Backup) und Zahnrad, das direkt zu den Einstellungen führt.",
+      "Ein Klick auf den Budgetnamen führt nicht mehr zur Startseite, das geht nur noch über das „F“ oder das Haus.",
+      "Startseite: „Deine Budgets“ samt Kacheln steht zentriert in der Seitenmitte, am iPhone mit etwas Abstand zum Rand.",
+      "Startseite: Fährt man mit der Maus über die Sync-Wolke, erscheinen Datum und Uhrzeit des letzten Syncs.",
+    ],
+  },
+  {
     version: "1.60",
     date: "2026-12-17 12:03",
     changes: [

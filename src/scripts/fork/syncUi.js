@@ -130,8 +130,22 @@ angular
   .directive("forkSyncLink", (forkSync, ngDialog, $rootScope, $timeout) => ({
     restrict: "A",
     scope: {},
-    // Symbol only; "Sync" is the tooltip (title in budgets.html).
-    template: `<fork-sync-cloud></fork-sync-cloud>`,
+    // Symbol only; on hover a small label shows the last sync.
+    template: `<fork-sync-cloud></fork-sync-cloud><span class="fork-sync-link__tip">{{link.tip()}}</span>`,
+    controllerAs: "link",
+    controller: function ($filter, $translate) {
+      const status = forkSync.status;
+
+      this.tip = () => {
+        if (!status.configured) {
+          return $translate.instant("FORK_SYNC_SETUP_HINT");
+        }
+        if (!status.lastSync) {
+          return $translate.instant("FORK_SYNC_NEVER");
+        }
+        return `${$translate.instant("FORK_SYNC_LAST_LABEL")}: ${$filter("date")(status.lastSync, "dd.MM.yy HH:mm")}`;
+      };
+    },
     link(scope, element) {
       element.addClass("fork-sync-link");
 

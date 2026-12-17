@@ -5,7 +5,7 @@
 
     <h1 class="app-view__title">
       <span class="fork-home-link" ui-sref="user.budget">F</span>
-      <a ui-sref="user.budget">{{dbCtrl.budgetRecord.name}}</a>
+      <a>{{dbCtrl.budgetRecord.name}}</a>
       <span ng-click="sidebarOpen = !sidebarOpen"
         ><i class="fa fa-bars"></i
       ></span>
@@ -22,7 +22,7 @@
     >
       <h1 class="app-view__title">
         <span class="fork-home-link" ui-sref="user.budget">F</span>
-        <a ui-sref="user.budget">{{dbCtrl.budgetRecord.name}}</a>
+        <a>{{dbCtrl.budgetRecord.name}}</a>
       </h1>
 
       <div class="app-view__sidebar-main">
@@ -209,19 +209,42 @@
             </ul>
           </div>
 
-          <button
-            class="app-view__add-account"
-            ng-click="dbCtrl.createAccount()"
-          >
-            {{'FORK_ADD_ACCOUNT' | translate}}
-          </button>
-
-          <i
-            class="fa fa-cog app-view__budget-options"
-            budget-options
-            on-export="dbCtrl.export()"
-            on-backup="dbCtrl.backup()"
-          ></i>
+          <div class="fork-sidebar-tools">
+            <button
+              type="button"
+              class="fork-sidebar-tools__button"
+              ng-click="dbCtrl.createAccount()"
+              title="{{'FORK_ADD_ACCOUNT_TITLE' | translate}}"
+            >
+              <i class="fa fa-plus"></i>
+            </button>
+            <button
+              type="button"
+              class="fork-sidebar-tools__button"
+              ui-sref="user.budget"
+              title="{{'FORK_HOME' | translate}}"
+            >
+              <i class="fa fa-home"></i>
+            </button>
+            <button
+              type="button"
+              class="fork-sidebar-tools__button"
+              budget-options
+              on-export="dbCtrl.export()"
+              on-backup="dbCtrl.backup()"
+              title="{{'FORK_EXPORT_MENU' | translate}}"
+            >
+              <i class="fa fa-share-square-o"></i>
+            </button>
+            <button
+              type="button"
+              class="fork-sidebar-tools__button"
+              ui-sref="user.app.manager.view.settings"
+              title="{{'SETTINGS' | translate}}"
+            >
+              <i class="fa fa-cog"></i>
+            </button>
+          </div>
         </div>
       </div>
 
