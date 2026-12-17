@@ -1,0 +1,103 @@
+// Account header in one line, see accountHeader.js.
+
+@import "../../styles/core/variables";
+
+.account .account__tr--overview.fork-header {
+  flex-wrap: nowrap;
+  align-items: center;
+
+  .account__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+
+  .account__name--all-accounts {
+    width: auto;
+    text-align: left;
+  }
+
+  // centered between name and button
+  .account__stats {
+    order: 0;
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+
+  .account__reconcile {
+    flex: 0 0 auto;
+    margin-left: 0;
+    margin-right: 1em;
+  }
+
+  fork-balance-toggle {
+    display: none;
+    flex: 1 0 auto;
+    text-align: center;
+  }
+
+  // Level 1: only the working balance, the others on demand below.
+  &.fork-header--level-1 {
+    fork-balance-toggle {
+      display: block;
+    }
+
+    .account__stats {
+      display: none;
+    }
+
+    &.fork-header--expanded {
+      flex-wrap: wrap;
+    }
+
+    &.fork-header--expanded .account__stats {
+      display: flex;
+      order: 3;
+      flex: 0 0 100%;
+      justify-content: space-around;
+      padding: 0.3em 0 0.6em;
+      font-size: 0.8em;
+      background-color: rgba($white, 0.06);
+
+      .account__balance {
+        margin: 0 0.3em;
+      }
+
+      .account__balance-title {
+        white-space: normal;
+      }
+    }
+  }
+
+  // Level 2: reconcile button as its check mark only (text hidden).
+  &.fork-header--level-2 .account__reconcile button {
+    font-size: 0;
+    padding: 0.3rem 0.6rem;
+
+    .fa {
+      font-size: 1rem;
+    }
+  }
+}
+
+.fork-balance-toggle {
+  padding: 0.3em 0.5em;
+  border: 0;
+  background: none;
+  color: $white;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fork-balance-toggle__title {
+  display: block;
+  font-size: 0.75em;
+  font-weight: 300;
+}
+
+.fork-balance-toggle__value {
+  display: block;
+  color: $primary;
+  font-size: 1.3em;
+}

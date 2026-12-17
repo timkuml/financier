@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.55",
+    date: "2026-12-17 09:35",
+    changes: [
+      "Kontokopf in einer Zeile: Kontoname links, „✓ Abgleichen“ rechts, die Stände mittig dazwischen. Reicht der Platz nicht (iPhone hochkant), steht nur „derzeitiger Stand ▾“ da; ein Tipp klappt alle drei Stände darunter auf. Wird es noch enger, zeigt der Button nur den Haken, zuletzt wird der Kontoname mit „…“ gekürzt.",
+    ],
+  },
+  {
     version: "1.54",
     date: "2026-12-17 09:30",
     changes: [

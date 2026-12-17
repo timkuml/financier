@@ -15,6 +15,7 @@
       <div ng-if="accountCtrl.accountId" class="account__name">
         {{accountCtrl.account.name}}
       </div>
+      <fork-balance-toggle></fork-balance-toggle>
       <div class="account__stats">
         <div>
           <div class="account__balance">
@@ -73,7 +74,7 @@
           reconcile-amount="accountCtrl.reconcileAmount"
           account-balance="accountCtrl.account.cache.clearedBalance"
         >
-          {{'RECONCILE_ACCOUNT' | translate}}
+          <i class="fa fa-check"></i> {{'FORK_RECONCILE' | translate}}
         </button>
       </div>
     </div>
