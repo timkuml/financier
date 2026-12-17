@@ -15,15 +15,16 @@ $dark-hover: #232a2e;
 $dark-input: #101315;
 $dark-cell-header: #23281f;
 
-// Green bars: as dark as the active entry in the light sidebar; active
+// Green bars: as dark as the active entry of the first dark version; active
 // entries and the "F" get darker still (black overlays in appView.scss).
 // Keep $dark-green in sync with DARK_THEME_COLOR in displayPrefs.js.
-$dark-green: #4f7c37;
-$dark-green-bottom: #3f6629;
-$dark-green-active: #375727;
+$dark-green: #375727;
+$dark-green-bottom: #2d4920;
+$dark-green-active: #24391a;
 
 html.fork-dark {
   color-scheme: dark;
+  --fork-green: #{$dark-green}; // iPhone edit popup (mobileRows.scss)
   background: $dark-bg;
 
   &,
@@ -299,12 +300,15 @@ html.fork-dark {
   }
 
   .drop-element.drop-theme-arrows-bounce {
-    &.drop-element-attached-top .drop-content::before {
-      border-bottom-color: $dark-surface;
+    // Arrow in the popover color, one rule per tether-drop position.
+    &.drop-element-attached-bottom.drop-element-attached-center
+      .drop-content::before {
+      border-top-color: $dark-surface;
     }
 
-    &.drop-element-attached-bottom .drop-content::before {
-      border-top-color: $dark-surface;
+    &.drop-element-attached-top.drop-element-attached-center
+      .drop-content::before {
+      border-bottom-color: $dark-surface;
     }
 
     &.drop-element-attached-right.drop-element-attached-middle
@@ -313,6 +317,46 @@ html.fork-dark {
     }
 
     &.drop-element-attached-left.drop-element-attached-middle
+      .drop-content::before {
+      border-right-color: $dark-surface;
+    }
+
+    &.drop-element-attached-top.drop-element-attached-left.drop-target-attached-bottom
+      .drop-content::before {
+      border-bottom-color: $dark-surface;
+    }
+
+    &.drop-element-attached-top.drop-element-attached-right.drop-target-attached-bottom
+      .drop-content::before {
+      border-bottom-color: $dark-surface;
+    }
+
+    &.drop-element-attached-bottom.drop-element-attached-left.drop-target-attached-top
+      .drop-content::before {
+      border-top-color: $dark-surface;
+    }
+
+    &.drop-element-attached-bottom.drop-element-attached-right.drop-target-attached-top
+      .drop-content::before {
+      border-top-color: $dark-surface;
+    }
+
+    &.drop-element-attached-top.drop-element-attached-right.drop-target-attached-left
+      .drop-content::before {
+      border-left-color: $dark-surface;
+    }
+
+    &.drop-element-attached-top.drop-element-attached-left.drop-target-attached-right
+      .drop-content::before {
+      border-right-color: $dark-surface;
+    }
+
+    &.drop-element-attached-bottom.drop-element-attached-right.drop-target-attached-left
+      .drop-content::before {
+      border-left-color: $dark-surface;
+    }
+
+    &.drop-element-attached-bottom.drop-element-attached-left.drop-target-attached-right
       .drop-content::before {
       border-right-color: $dark-surface;
     }

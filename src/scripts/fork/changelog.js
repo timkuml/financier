@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.53",
+    date: "2026-12-17 09:27",
+    changes: [
+      "Dark Mode: Das Grün der Leisten ist nochmal dunkler (so dunkel wie vorher der aktive Eintrag), Aktives, gewählter Monat und „F“ entsprechend noch dunkler. Das Bearbeiten-Popup am iPhone nimmt im Dark Mode dasselbe dunkle Grün.",
+      "Dark Mode: Der kleine Pfeil an Popups (z. B. Flaggen-Auswahl am iPhone) ist jetzt in jeder Lage dunkel statt weiß.",
+    ],
+  },
+  {
     version: "1.52",
     date: "2026-12-17 09:23",
     changes: [
