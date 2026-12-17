@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.57",
+    date: "2026-12-17 09:53",
+    changes: [
+      "Startseite: Reihenfolge im Header ist jetzt Sync, Einstellungen (Zahnrad), Version.",
+    ],
+  },
+  {
     version: "1.56",
     date: "2026-12-17 09:52",
     changes: [
