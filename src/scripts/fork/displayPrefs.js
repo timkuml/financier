@@ -11,6 +11,11 @@ const OPTIONS = {
   darkMode: "fork-dark",
 };
 
+// theme-color of index.html and its dark mode counterpart ($dark-green in
+// darkMode.scss).
+const LIGHT_THEME_COLOR = "#76b852";
+const DARK_THEME_COLOR = "#4f7c37";
+
 // Options that are off unless switched on.
 const OFF_BY_DEFAULT = { darkMode: true };
 
@@ -33,6 +38,15 @@ angular
       Object.keys(OPTIONS).forEach((key) => {
         document.documentElement.classList.toggle(OPTIONS[key], values[key]);
       });
+
+      // Window and status bar color (Mac app title bar, Safari, iPhone).
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.setAttribute(
+          "content",
+          values.darkMode ? DARK_THEME_COLOR : LIGHT_THEME_COLOR,
+        );
+      }
     }
 
     return {

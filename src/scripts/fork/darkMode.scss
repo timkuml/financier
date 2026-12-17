@@ -15,6 +15,13 @@ $dark-hover: #232a2e;
 $dark-input: #101315;
 $dark-cell-header: #23281f;
 
+// Green bars: as dark as the active entry in the light sidebar; active
+// entries and the "F" get darker still (black overlays in appView.scss).
+// Keep $dark-green in sync with DARK_THEME_COLOR in displayPrefs.js.
+$dark-green: #4f7c37;
+$dark-green-bottom: #3f6629;
+$dark-green-active: #375727;
+
 html.fork-dark {
   color-scheme: dark;
   background: $dark-bg;
@@ -23,6 +30,56 @@ html.fork-dark {
   body {
     background-color: $dark-bg;
     color: $dark-ink;
+  }
+
+  // ---- Green bars ----
+  .app-view__sidebar {
+    background: linear-gradient($dark-green, $dark-green-bottom);
+  }
+
+  .app-view__title {
+    background: $dark-green;
+
+    span {
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .app-view__sidebar-footer-button {
+    background-color: darken($dark-green, 5%);
+  }
+
+  .budgets-header,
+  .account__th,
+  .month-select__control,
+  .month-select__month {
+    background-color: $dark-green;
+  }
+
+  .month-select__control,
+  .month-select__month {
+    &:hover {
+      background-color: lighten($dark-green, 5%);
+    }
+  }
+
+  .month-select__month--selected {
+    &,
+    &:hover {
+      background-color: $dark-green-active;
+    }
+  }
+
+  .month-select__year {
+    background-color: darken($dark-green, 15%);
+  }
+
+  .ngdialog.ngdialog-theme-default .ngdialog-content {
+    border-color: $dark-green;
+  }
+
+  .fork-top-edge {
+    background-color: $dark-green;
   }
 
   // Form fields everywhere (transaction row, dialogs, settings, filter).
