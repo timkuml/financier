@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.43",
+    date: "2026-12-17 08:37",
+    changes: [
+      "Startseite: Die Versionsanzeige hat jetzt einen Bindestrich zwischen Datum und Uhrzeit (17.12.26 - 08:45). Neben „Sync“ steht statt des drehenden Symbols dieselbe Wolke wie über dem Kategorien/Konten-Umschalter (mit Punkten, Haken, Zahl oder Stopp-Zeichen).",
+      "Ein Klick auf das „F“ links neben dem Budgetnamen führt wie der Name zurück zur Budget-Übersicht.",
+      "Seitenleiste: „+ Ein Konto hinzufügen“ heißt jetzt kurz „+ Konto“.",
+    ],
+  },
+  {
     version: "1.42",
     date: "2026-12-17 08:32",
     changes: [

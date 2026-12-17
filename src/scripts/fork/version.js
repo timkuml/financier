@@ -1,4 +1,4 @@
-// Version label ("v1.23 · 16.12.26 18:20") in the header of the budget
+// Version label ("v1.23 · 16.12.26 - 18:20") in the header of the budget
 // overview (start screen). Clicking it opens the fork changelog, so it is easy
 // to see whether the latest deploy is running or the PWA needs a restart.
 //
@@ -18,7 +18,7 @@ angular
       number: changelog[0].version,
       upstream: VERSION.number,
       hash: FORK_BUILD.hash,
-      buildShort: time.format("DD.MM.YY HH:mm"),
+      buildShort: time.format("DD.MM.YY - HH:mm"),
       buildLong: time.format("DD.MM.YY - HH:mm"),
       changelog: changelog.map((entry) => ({
         ...entry,

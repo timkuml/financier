@@ -2,7 +2,8 @@
 // - <fork-sync-status>: the gray cloud in the free field above the
 //   Kategorien/Konten switch in the budget view, with the last sync time below
 // - <fork-sync-settings>: the "Sync" section on the settings page
-// - fork-sync-link: "Sync" in the header of the budget overview, opens the
+// - <fork-sync-cloud>: the cloud symbol, shared by the two above
+// - fork-sync-link: "Sync" (with the cloud) in the header of the budget overview, opens the
 //   same settings in a dialog (a new device has no budget yet, so it can't
 //   reach the settings page of a budget)
 
@@ -21,40 +22,7 @@ angular
           ng-click="sync.click()"
           title="{{sync.title()}}"
         >
-          <svg viewBox="10 20 80 56" aria-hidden="true">
-            <!-- cloud outline, empty inside -->
-            <path
-              class="fork-sync__cloud"
-              d="M29,72 H71 A15,15 0 0 0 74,42.5 A21,21 0 0 0 34,36 A18,18 0 0 0 29,72 Z"
-            />
-
-            <!-- while syncing: three dots from the left (25, 50, 75 %), then the check -->
-            <g ng-if="sync.status.state === 'syncing' && sync.status.progress < 1">
-              <circle ng-if="sync.status.progress >= 0.25" class="fork-sync__dot" cx="38" cy="58" r="4.5" />
-              <circle ng-if="sync.status.progress >= 0.5" class="fork-sync__dot" cx="51" cy="58" r="4.5" />
-              <circle ng-if="sync.status.progress >= 0.75" class="fork-sync__dot" cx="64" cy="58" r="4.5" />
-            </g>
-
-            <path
-              ng-if="sync.showCheck()"
-              class="fork-sync__check"
-              d="M37.5,51.9 L45.5,58.9 L61.5,43.9"
-            />
-
-            <text
-              ng-if="sync.status.state === 'offline' && sync.status.pending"
-              class="fork-sync__count"
-              x="49.4" y="56.9" text-anchor="middle"
-            >{{sync.status.pending > 99 ? '99+' : sync.status.pending}}</text>
-
-            <g ng-if="sync.status.state === 'error' || sync.status.state === 'needsKey'">
-              <polygon
-                class="fork-sync__stop"
-                points="44.4,39.4 54.4,39.4 61.4,46.4 61.4,56.4 54.4,63.4 44.4,63.4 37.4,56.4 37.4,46.4"
-              />
-              <rect class="fork-sync__stop-bar" x="42.4" y="49.4" width="14" height="4" rx="1" />
-            </g>
-          </svg>
+          <fork-sync-cloud></fork-sync-cloud>
         </button>
         <div class="fork-sync__text" ng-class="{'fork-sync__text--problem': sync.problem()}">
           <div>{{sync.line1()}}</div>
@@ -65,13 +33,6 @@ angular
     controllerAs: "sync",
     controller: function ($filter, $translate) {
       this.status = forkSync.status;
-
-      const syncing = () => this.status.state === "syncing";
-
-      this.showCheck = () =>
-        this.status.state === "synced" ||
-        this.status.state === "idle" ||
-        (syncing() && this.status.progress >= 1);
 
       this.problem = () =>
         ["error", "needsKey", "offline"].indexOf(this.status.state) !== -1;
@@ -109,22 +70,69 @@ angular
       };
     },
   }))
+  // The sync cloud itself (outline, progress dots, check, pending count,
+  // stop sign). Used in <fork-sync-status> and in fork-sync-link.
+  .directive("forkSyncCloud", (forkSync) => ({
+    restrict: "E",
+    scope: {},
+    template: `
+      <svg
+        class="fork-sync-cloud fork-sync-cloud--{{cloud.status.state}}"
+        viewBox="10 20 80 56"
+        aria-hidden="true"
+      >
+        <!-- cloud outline, empty inside -->
+        <path
+          class="fork-sync__cloud"
+          d="M29,72 H71 A15,15 0 0 0 74,42.5 A21,21 0 0 0 34,36 A18,18 0 0 0 29,72 Z"
+        />
+
+        <!-- while syncing: three dots from the left (25, 50, 75 %), then the check -->
+        <g ng-if="cloud.status.state === 'syncing' && cloud.status.progress < 1">
+          <circle ng-if="cloud.status.progress >= 0.25" class="fork-sync__dot" cx="38" cy="58" r="4.5" />
+          <circle ng-if="cloud.status.progress >= 0.5" class="fork-sync__dot" cx="51" cy="58" r="4.5" />
+          <circle ng-if="cloud.status.progress >= 0.75" class="fork-sync__dot" cx="64" cy="58" r="4.5" />
+        </g>
+
+        <path
+          ng-if="cloud.showCheck()"
+          class="fork-sync__check"
+          d="M37.5,51.9 L45.5,58.9 L61.5,43.9"
+        />
+
+        <text
+          ng-if="cloud.status.state === 'offline' && cloud.status.pending"
+          class="fork-sync__count"
+          x="49.4" y="56.9" text-anchor="middle"
+        >{{cloud.status.pending > 99 ? '99+' : cloud.status.pending}}</text>
+
+        <g ng-if="cloud.status.state === 'error' || cloud.status.state === 'needsKey'">
+          <polygon
+            class="fork-sync__stop"
+            points="44.4,39.4 54.4,39.4 61.4,46.4 61.4,56.4 54.4,63.4 44.4,63.4 37.4,56.4 37.4,46.4"
+          />
+          <rect class="fork-sync__stop-bar" x="42.4" y="49.4" width="14" height="4" rx="1" />
+        </g>
+      </svg>
+    `,
+    controllerAs: "cloud",
+    controller: function () {
+      this.status = forkSync.status;
+
+      // Not set up yet: the empty cloud only.
+      this.showCheck = () =>
+        !!this.status.configured &&
+        (this.status.state === "synced" ||
+          this.status.state === "idle" ||
+          (this.status.state === "syncing" && this.status.progress >= 1));
+    },
+  }))
   .directive("forkSyncLink", (forkSync, ngDialog, $rootScope, $timeout) => ({
     restrict: "A",
     scope: {},
-    template: `<i class="fa" ng-class="icon()"></i> {{'FORK_SYNC' | translate}}`,
+    template: `<fork-sync-cloud></fork-sync-cloud> {{'FORK_SYNC' | translate}}`,
     link(scope, element) {
       element.addClass("fork-sync-link");
-      const icons = {
-        syncing: "fa-refresh fa-spin",
-        offline: "fa-cloud",
-        error: "fa-exclamation-circle",
-        needsKey: "fa-lock",
-      };
-      scope.icon = () =>
-        forkSync.status.configured
-          ? icons[forkSync.status.state] || "fa-check-circle-o"
-          : "fa-cloud-upload";
 
       element.on("click", (event) => {
         event.stopPropagation();
