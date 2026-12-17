@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.51",
+    date: "2026-12-17 09:10",
+    changes: [
+      "iPhone: Notizen erscheinen in den Karten jetzt immer in der zweiten Zeile, auch bei Buchungen ohne Zahlungsempfänger (bisher fehlten sie dort).",
+    ],
+  },
+  {
     version: "1.50",
     date: "2026-12-17 09:04",
     changes: [
