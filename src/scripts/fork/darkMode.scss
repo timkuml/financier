@@ -15,12 +15,12 @@ $dark-hover: #232a2e;
 $dark-input: #101315;
 $dark-cell-header: #23281f;
 
-// Green bars: very dark green (Tim's pick #131e0d); active
-// entries and the "F" get darker still (black overlays in appView.scss).
+// Green bars: the dark green of the striped rows; active entries, the
+// chosen month and the "F" only slightly lighter.
 // Keep $dark-green in sync with DARK_THEME_COLOR in displayPrefs.js.
-$dark-green: #131e0d;
-$dark-green-bottom: #0f180a;
-$dark-green-active: #070b05;
+$dark-green: #1b2219; // same as $dark-zebra (striped rows)
+$dark-green-bottom: #1b2219;
+$dark-green-active: #273123; // only slightly lighter
 
 html.fork-dark {
   color-scheme: dark;
@@ -65,7 +65,7 @@ html.fork-dark {
   .month-select__control,
   .month-select__month {
     &:hover {
-      background-color: lighten($dark-green, 5%);
+      background-color: lighten($dark-green, 3%);
     }
   }
 
