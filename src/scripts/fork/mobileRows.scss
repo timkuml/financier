@@ -124,6 +124,9 @@ $fork-card-height: 52px;
     .account__td--payee {
       order: 12;
       flex: 0 1 auto;
+      // Never 0 wide, even without a payee: then it can't sit next to the
+      // line break (::after, 100%) and always starts line 2.
+      min-width: 1px;
 
       > span > span {
         flex: 0 1 auto;
@@ -143,6 +146,13 @@ $fork-card-height: 52px;
 
       span span:not(:empty)::before {
         content: "\00a0· ";
+      }
+    }
+
+    // No payee: the memo starts the line, so no separator dot in front.
+    .account__td--payee:has(> span > span:empty) ~ .account__cell-memo {
+      span span::before {
+        content: none;
       }
     }
 
