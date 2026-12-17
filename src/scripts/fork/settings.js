@@ -51,6 +51,14 @@ angular
       this.display = displayPrefs.get();
       this.saved = false;
 
+      // Dark mode shows right away while ticking the box; leaving the page
+      // without saving goes back to the saved look.
+      $scope.$watch(
+        () => this.display.darkMode,
+        () => displayPrefs.preview(this.display),
+      );
+      $scope.$on("$destroy", () => displayPrefs.apply());
+
       // Hidden categories that still exist, in budget order. "Einblenden"
       // only removes them from this list, "Speichern" applies it.
       const loadHidden = () => {
