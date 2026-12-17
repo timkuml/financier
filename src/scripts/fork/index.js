@@ -30,3 +30,4 @@ import "./accountHeader.js";
 import "./longPress.js";
 import "./mobileMenu.js";
 import "./version.js";
+import "./reports/reports.js";

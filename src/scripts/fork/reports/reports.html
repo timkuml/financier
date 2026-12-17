@@ -1,0 +1,184 @@
+<div class="fork-rep" ng-switch="rep.kind">
+  <div class="fork-rep__controls">
+    <select
+      ng-if="rep.kind !== 'yearTable'"
+      ng-model="rep.selectedMonth"
+      ng-options="m as m.label for m in rep.months"
+      ng-change="rep.refresh()"
+    ></select>
+    <select
+      ng-if="rep.kind === 'compare' || rep.kind === 'inOut'"
+      ng-model="rep.period"
+      ng-options="p as ('FORK_REP_MONTHS' | translate:{n: p}) for p in rep.periods"
+      ng-change="rep.refresh()"
+    ></select>
+    <select
+      ng-if="rep.kind === 'yearTable'"
+      ng-model="rep.year"
+      ng-options="y.value as (y.label || ('LAST_12_MONTHS' | translate)) for y in rep.years"
+      ng-change="rep.refresh()"
+    ></select>
+  </div>
+
+  <!-- 1 month comparison -->
+  <div class="fork-rep__card" ng-switch-when="compare">
+    <p class="fork-rep__hint">{{'FORK_REP_COMPARE_HINT' | translate}}</p>
+    <div class="fork-rep__chips">
+      <span
+        class="fork-rep__chip"
+        ng-repeat="c in rep.selected"
+        ng-style="{'background-color': c.color}"
+        ng-click="rep.removeCategory(c.id)"
+        title="{{c.name}}"
+        >{{c.name}} · {{'FORK_REP_AVERAGE' | translate}} {{rep.money(c.avg)}}
+        <i class="fa fa-times"></i
+      ></span>
+      <select
+        class="fork-rep__add"
+        ng-model="rep.toAdd"
+        ng-options="c.id as c.name for c in rep.addable"
+        ng-change="rep.addCategory(rep.toAdd)"
+      >
+        <option value="">{{'FORK_REP_ADD_CATEGORY' | translate}}</option>
+      </select>
+    </div>
+    <fork-bar-chart chart="rep.chart"></fork-bar-chart>
+  </div>
+
+  <!-- 2 spending by category -->
+  <div class="fork-rep__card" ng-switch-when="byCategory">
+    <p class="fork-rep__empty" ng-if="!rep.rows.length">
+      {{'FORK_REP_NO_DATA' | translate}}
+    </p>
+    <div class="fork-rep__row" ng-repeat="r in rep.rows">
+      <span class="fork-rep__name">{{r.name}}</span>
+      <span class="fork-rep__bar"
+        ><b ng-style="{width: r.width + '%'}"></b
+      ></span>
+      <span class="fork-rep__num">{{rep.money(r.value)}}</span>
+      <span
+        class="fork-rep__delta"
+        ng-class="{'fork-rep__delta--up': r.delta > 0, 'fork-rep__delta--down': r.delta < 0}"
+        title="{{'FORK_REP_PREV_MONTH' | translate}}"
+        >{{r.delta === null ? '' : (r.delta > 0 ? '▲ ' : r.delta < 0 ? '▼ ' : '±
+        ') + (r.delta < 0 ? -r.delta : r.delta) + ' %'}}</span
+      >
+    </div>
+    <div class="fork-rep__row fork-rep__row--total" ng-if="rep.rows.length">
+      <span class="fork-rep__name">{{'FORK_REP_TOTAL' | translate}}</span>
+      <span></span>
+      <span class="fork-rep__num">{{rep.money(rep.total)}}</span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- 3 budget vs. actual -->
+  <div class="fork-rep__card" ng-switch-when="budgetActual">
+    <p class="fork-rep__empty" ng-if="!rep.groups.length">
+      {{'FORK_REP_NO_DATA' | translate}}
+    </p>
+    <div class="fork-rep__row fork-rep__row--head" ng-if="rep.groups.length">
+      <span class="fork-rep__name">{{'FORK_REP_CATEGORY' | translate}}</span>
+      <span></span>
+      <span class="fork-rep__num"
+        >{{'FORK_REP_SPENT' | translate}} / {{'FORK_REP_BUDGETED' |
+        translate}}</span
+      >
+    </div>
+    <div ng-repeat="g in rep.groups">
+      <div class="fork-rep__master">{{g.name}}</div>
+      <div class="fork-rep__row" ng-repeat="r in g.rows">
+        <span class="fork-rep__name">{{r.name}}</span>
+        <span class="fork-rep__bar"
+          ><b
+            ng-class="{'fork-rep__bar--over': r.over}"
+            ng-style="{width: r.width + '%'}"
+          ></b
+        ></span>
+        <span class="fork-rep__num" ng-class="{'fork-rep__over': r.over}"
+          >{{rep.money(r.value)}} / {{rep.money(r.budget)}}</span
+        >
+      </div>
+    </div>
+    <div class="fork-rep__row fork-rep__row--total" ng-if="rep.groups.length">
+      <span class="fork-rep__name">{{'FORK_REP_TOTAL' | translate}}</span>
+      <span></span>
+      <span class="fork-rep__num"
+        >{{rep.money(rep.total)}} / {{rep.money(rep.totalBudget)}}</span
+      >
+    </div>
+  </div>
+
+  <!-- 4 income vs. expenses -->
+  <div class="fork-rep__card" ng-switch-when="inOut">
+    <div class="fork-rep__kpis">
+      <div>
+        {{'FORK_REP_INCOME' | translate}} {{'FORK_REP_AVERAGE' | translate}}
+        <b>{{rep.money(rep.kpi.income)}}</b>
+      </div>
+      <div>
+        {{'FORK_REP_EXPENSES' | translate}} {{'FORK_REP_AVERAGE' | translate}}
+        <b>{{rep.money(rep.kpi.out)}}</b>
+      </div>
+      <div>
+        {{'FORK_REP_SAVED' | translate}}
+        <b ng-class="rep.kpi.saved < 0 ? 'fork-rep__over' : 'fork-rep__good'"
+          >{{rep.money(rep.kpi.saved)}}</b
+        >
+      </div>
+      <div>
+        {{'FORK_REP_SAVING_RATE' | translate}}
+        <b>{{rep.kpi.rate === null ? '–' : rep.kpi.rate + ' %'}}</b>
+      </div>
+    </div>
+    <fork-bar-chart chart="rep.chart"></fork-bar-chart>
+    <p class="fork-rep__legend">
+      <i style="background: #8cc9a3"></i>{{'FORK_REP_INCOME' | translate}}
+      <i style="background: #e0928f"></i>{{'FORK_REP_EXPENSES' | translate}}
+      <i style="background: #2f8f5b"></i>{{'FORK_REP_SAVING_RATE' | translate}}
+    </p>
+    <p class="fork-rep__hint">{{'FORK_REP_IN_OUT_HINT' | translate}}</p>
+  </div>
+
+  <!-- 5 year table -->
+  <div class="fork-rep__card" ng-switch-when="yearTable">
+    <p class="fork-rep__empty" ng-if="!rep.groups.length">
+      {{'FORK_REP_NO_DATA' | translate}}
+    </p>
+    <div class="fork-rep__scroll" ng-if="rep.groups.length">
+      <table class="fork-rep__table">
+        <tr>
+          <th>{{'FORK_REP_CATEGORY' | translate}}</th>
+          <th ng-repeat="m in rep.columns">{{m.short}}</th>
+          <th>{{'FORK_REP_TOTAL' | translate}}</th>
+          <th>{{'FORK_REP_AVERAGE' | translate}}</th>
+        </tr>
+        <tbody ng-repeat="g in rep.groups">
+          <tr class="fork-rep__table-master">
+            <td>{{g.name}}</td>
+            <td ng-repeat="v in g.cells track by $index">{{rep.money(v)}}</td>
+            <td>{{rep.money(g.sum)}}</td>
+            <td>{{rep.money(g.sum / rep.columns.length)}}</td>
+          </tr>
+          <tr ng-repeat="r in g.rows">
+            <td>{{r.name}}</td>
+            <td
+              ng-repeat="c in r.cells track by $index"
+              ng-style="{'background-color': 'rgba(47, 143, 91, ' + c.alpha + ')'}"
+            >
+              {{c.v ? rep.money(c.v) : ''}}
+            </td>
+            <td><b>{{rep.money(r.sum)}}</b></td>
+            <td>{{rep.money(r.avg)}}</td>
+          </tr>
+        </tbody>
+        <tr class="fork-rep__table-total">
+          <td>{{'FORK_REP_TOTAL' | translate}}</td>
+          <td ng-repeat="v in rep.totals track by $index">{{rep.money(v)}}</td>
+          <td>{{rep.money(rep.totalSum)}}</td>
+          <td>{{rep.money(rep.totalSum / rep.columns.length)}}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
