@@ -38,7 +38,14 @@
             month="month"
             months="dbCtrl.allMonths"
           ></i>
-          <div class="month-overview__month-text">
+          <div
+            class="month-overview__month-text fork-month-toggle"
+            ng-click="dbCtrl.collapsed.monthOverview = !dbCtrl.collapsed.monthOverview"
+          >
+            <i
+              class="fa fa-angle-down fork-month-toggle__arrow"
+              ng-class="{'fork-month-toggle__arrow--closed': dbCtrl.collapsed.monthOverview}"
+            ></i>
             {{month.date | date: 'MMMM yyyy'}}
           </div>
           <div collapse="dbCtrl.collapsed.monthOverview">
@@ -109,7 +116,10 @@
             dbCtrl.currencyDigits | currency : dbCtrl.currencySymbol :
             dbCtrl.currencyDigits}}
           </div>
-          <div class="month-overview__month-total-subtext">
+          <div
+            class="month-overview__month-total-subtext"
+            ng-if="!dbCtrl.collapsed.monthOverview"
+          >
             <span ng-if="month.cache.totalAvailable >= 0"
               >{{'AVAILABLE_TO_BUDGET' | translate}}</span
             >

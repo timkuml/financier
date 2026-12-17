@@ -1,0 +1,27 @@
+// Month boxes at the top of the budget: an arrow before the month name
+// (like category groups) folds the four detail lines and the text below the
+// green amount. Upstream already stores the state per device
+// (localStorage "monthOverviewCollapsed") and applies it to all months.
+
+.fork-month-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+i.fork-month-toggle__arrow {
+  display: inline-block;
+  width: 0.8em;
+  font-size: 0.9em;
+  text-align: center;
+  opacity: 0.7;
+  transition: 250ms ease transform;
+}
+
+.fork-month-toggle__arrow--closed {
+  transform: rotate(-90deg);
+}
+
+// Folded, the amount is the last line: keep a little room below it.
+.month-overview__month-total:last-child {
+  margin-bottom: 0.4em;
+}
