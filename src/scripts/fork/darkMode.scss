@@ -15,12 +15,12 @@ $dark-hover: #232a2e;
 $dark-input: #101315;
 $dark-cell-header: #23281f;
 
-// Green bars: as dark as the active entry of the first dark version; active
+// Green bars: very dark green (Tim's pick #131e0d); active
 // entries and the "F" get darker still (black overlays in appView.scss).
 // Keep $dark-green in sync with DARK_THEME_COLOR in displayPrefs.js.
-$dark-green: #375727;
-$dark-green-bottom: #2d4920;
-$dark-green-active: #24391a;
+$dark-green: #131e0d;
+$dark-green-bottom: #0f180a;
+$dark-green-active: #070b05;
 
 html.fork-dark {
   color-scheme: dark;
@@ -42,8 +42,13 @@ html.fork-dark {
     background: $dark-green;
 
     span {
-      background-color: rgba(0, 0, 0, 0.3);
+      background-color: $dark-green-active;
     }
+  }
+
+  .app-view__link--active,
+  .app-view__account--active {
+    background-color: $dark-green-active;
   }
 
   .app-view__sidebar-footer-button {
@@ -72,7 +77,7 @@ html.fork-dark {
   }
 
   .month-select__year {
-    background-color: darken($dark-green, 15%);
+    background-color: $dark-green-active;
   }
 
   .ngdialog.ngdialog-theme-default .ngdialog-content {

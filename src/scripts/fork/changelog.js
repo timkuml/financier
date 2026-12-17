@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.56",
+    date: "2026-12-17 09:52",
+    changes: [
+      "Dark Mode: Die grünen Leisten sind jetzt sehr dunkel (#131e0d), aktive Einträge, gewählter Monat und das „F“ noch dunkler. Gilt auch für das Bearbeiten-Popup am iPhone und die Fensterzeile.",
+    ],
+  },
+  {
     version: "1.55",
     date: "2026-12-17 09:35",
     changes: [
