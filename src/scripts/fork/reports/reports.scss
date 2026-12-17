@@ -1,0 +1,325 @@
+// Fork reports (fork/reports/reports.js). Dark mode rules at the bottom.
+
+.fork-rep {
+  flex: 1;
+  overflow: auto;
+  padding: 0.75em 1em 2em;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fork-rep__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+  margin-bottom: 0.75em;
+
+  select {
+    font-size: 0.9em;
+    padding: 0.2em 0.4em;
+  }
+}
+
+.fork-rep__card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.9em 1em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.fork-rep__hint,
+.fork-rep__empty,
+.fork-rep__legend {
+  margin: 0 0 0.6em;
+  font-size: 0.85em;
+  color: #778;
+}
+
+.fork-rep__legend {
+  margin-top: 0.4em;
+
+  i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin: 0 0.3em 0 0.9em;
+    vertical-align: -1px;
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+.fork-rep__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-bottom: 0.6em;
+}
+
+.fork-rep__chip {
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.15em 0.7em;
+  font-size: 0.85em;
+  cursor: pointer;
+  white-space: nowrap;
+
+  i {
+    margin-left: 0.3em;
+    opacity: 0.8;
+  }
+}
+
+.fork-rep__add {
+  font-size: 0.85em;
+}
+
+// ---- chart ----
+
+fork-bar-chart {
+  display: block;
+  width: 100%;
+}
+
+.fork-chart__svg {
+  display: block;
+}
+
+.fork-chart__grid {
+  stroke: #e6e6e6;
+}
+
+.fork-chart__axis {
+  font-size: 11px;
+  fill: #889;
+}
+
+.fork-chart__pct {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+// ---- rows with bars (by category, budget vs. actual) ----
+
+.fork-rep__row {
+  display: grid;
+  grid-template-columns: minmax(7em, 12em) 1fr auto 5em;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.25em 0;
+  font-size: 0.9em;
+}
+
+.fork-rep__row--head {
+  color: #778;
+  font-size: 0.8em;
+}
+
+.fork-rep__row--total {
+  border-top: 1px solid #ddd;
+  margin-top: 0.3em;
+  font-weight: 600;
+}
+
+.fork-rep__master {
+  margin-top: 0.6em;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #778;
+}
+
+.fork-rep__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fork-rep__num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fork-rep__bar {
+  height: 12px;
+  background: #eef0ee;
+  border-radius: 6px;
+  overflow: hidden;
+
+  b {
+    display: block;
+    height: 100%;
+    background: #2f8f5b;
+    border-radius: 6px;
+  }
+}
+
+.fork-rep__bar--over {
+  background: #d9534f !important;
+}
+
+.fork-rep__over,
+.fork-rep__delta--up {
+  color: #d9534f;
+}
+
+.fork-rep__good,
+.fork-rep__delta--down {
+  color: #2f8f5b;
+}
+
+.fork-rep__delta {
+  font-size: 0.85em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+// ---- key figures ----
+
+.fork-rep__kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-bottom: 0.8em;
+
+  div {
+    flex: 1;
+    min-width: 8em;
+    background: #eef5ef;
+    border-radius: 6px;
+    padding: 0.4em 0.7em;
+    font-size: 0.85em;
+    color: #667;
+  }
+
+  b {
+    display: block;
+    font-size: 1.25em;
+    color: #222;
+  }
+}
+
+// ---- year table ----
+
+.fork-rep__scroll {
+  overflow-x: auto;
+}
+
+.fork-rep__table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8em;
+
+  th,
+  td {
+    padding: 0.3em 0.5em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    background: #fff;
+  }
+
+  th {
+    color: #778;
+    font-weight: 500;
+  }
+
+  td {
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+.fork-rep__table-master td {
+  font-weight: 600;
+  padding-top: 0.8em;
+  color: #556;
+}
+
+.fork-rep__table-total td {
+  font-weight: 700;
+  border-top: 2px solid #ccc;
+}
+
+// ---- iPhone ----
+
+@media (max-width: 600px) {
+  // seven reports do not fit next to each other: scroll the row sideways
+  .report-select {
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .report-select__item {
+    flex: 0 0 auto;
+    max-width: none;
+    margin-right: 0;
+  }
+
+  .fork-rep {
+    padding: 0.5em 0.5em 2em;
+  }
+
+  .fork-rep__card {
+    padding: 0.7em;
+  }
+
+  .fork-rep__row {
+    grid-template-columns: 7em 1fr auto;
+  }
+
+  .fork-rep__delta {
+    display: none;
+  }
+}
+
+// ---- dark mode ----
+
+html.fork-dark {
+  .fork-rep__card,
+  .fork-rep__table th:first-child,
+  .fork-rep__table td:first-child {
+    background: #1e1f1e;
+    color: #ddd;
+  }
+
+  .fork-rep__kpis div {
+    background: #1b2219;
+    color: #aaa;
+
+    b {
+      color: #eee;
+    }
+  }
+
+  .fork-rep__bar {
+    background: #2c2e2c;
+  }
+
+  .fork-chart__grid {
+    stroke: #333;
+  }
+
+  .fork-chart__axis {
+    fill: #999;
+  }
+
+  .fork-rep__table td {
+    border-top-color: #2c2c2c;
+  }
+
+  .fork-rep__table-master td {
+    color: #bbb;
+  }
+}

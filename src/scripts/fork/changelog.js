@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.64",
+    date: "2026-12-17 12:40",
+    changes: [
+      "Neue Berichte: Monatsvergleich (ausgewählte Kategorien über 3 bis 24 Monate mit Durchschnittslinie), Budget vs. Ist, Ausgaben nach Kategorie (mit Veränderung zum Vormonat), Einnahmen / Ausgaben (mit Sparquote) und eine Jahrestabelle (Kategorien × Monate, Summe, Ø). Die Heat Map steht jetzt am Ende. Am iPhone lässt sich die Berichtsleiste seitlich wischen.",
+    ],
+  },
+  {
     version: "1.63",
     date: "2026-12-17 12:25",
     changes: [
