@@ -27,6 +27,7 @@ const en = {
   // Short labels for the action row of the account view.
   FORK_ADD_TRANSACTION: "Transaction",
   FORK_MAKE_TRANSFER: "Transfer",
+  FORK_ADD_ACCOUNT: "Account",
   FORK_CHANGELOG: "Changelog",
   FORK_VERSION: "Version",
   FORK_BASED_ON: "based on",
@@ -153,6 +154,7 @@ const de = {
   UNCLEAR_ALL_TRANSACTIONS: "Abgleich aufheben",
   FORK_ADD_TRANSACTION: "Transaktion",
   FORK_MAKE_TRANSFER: "Transfer",
+  FORK_ADD_ACCOUNT: "Konto",
   FORK_CHANGELOG: "Änderungsprotokoll",
   FORK_VERSION: "Version",
   FORK_BASED_ON: "basiert auf",

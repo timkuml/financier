@@ -702,6 +702,10 @@ fork-budget-view-switch {
   outline: none;
   transition: color 0.2s;
 
+  fork-sync-cloud {
+    display: block;
+  }
+
   svg {
     width: 100%;
     height: auto;
@@ -721,7 +725,7 @@ fork-budget-view-switch {
   stroke-linejoin: round;
 }
 
-.fork-sync__circle--offline .fork-sync__cloud {
+.fork-sync-cloud--offline .fork-sync__cloud {
   stroke-dasharray: 6 5;
 }
 
@@ -826,6 +830,24 @@ fork-budget-view-switch {
 
 .fork-sync-link {
   cursor: pointer;
+
+  // Same cloud as above the Kategorien/Konten switch, in the header color.
+  fork-sync-cloud {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 0;
+  }
+
+  .fork-sync-cloud {
+    width: 1.9em;
+    height: auto;
+    margin-top: -0.2em;
+    overflow: visible;
+  }
+
+  .fork-sync__stop-bar {
+    fill: $primary;
+  }
 }
 
 .ngdialog.ngdialog-theme-default.fork-sync-dialog .ngdialog-content {
@@ -833,4 +855,10 @@ fork-budget-view-switch {
   max-width: 95vw;
   max-height: 90vh;
   overflow-y: auto;
+}
+
+// The "F" left of the budget name leads back to the budget overview, like
+// the name itself (src/views/appView.html).
+.fork-home-link {
+  cursor: pointer;
 }

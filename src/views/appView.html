@@ -4,7 +4,7 @@
     <apply-update></apply-update>
 
     <h1 class="app-view__title">
-      <span>F</span>
+      <span class="fork-home-link" ui-sref="user.budget">F</span>
       <a ui-sref="user.budget">{{dbCtrl.budgetRecord.name}}</a>
       <span ng-click="sidebarOpen = !sidebarOpen"
         ><i class="fa fa-bars"></i
@@ -21,7 +21,7 @@
       r-width="dbCtrl.sidebarInitialWidth"
     >
       <h1 class="app-view__title">
-        <span>F</span>
+        <span class="fork-home-link" ui-sref="user.budget">F</span>
         <a ui-sref="user.budget">{{dbCtrl.budgetRecord.name}}</a>
       </h1>
 
@@ -213,7 +213,7 @@
             class="app-view__add-account"
             ng-click="dbCtrl.createAccount()"
           >
-            {{'ADD_AN_ACCOUNT' | translate}}
+            {{'FORK_ADD_ACCOUNT' | translate}}
           </button>
 
           <i
