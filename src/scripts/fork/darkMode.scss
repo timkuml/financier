@@ -24,7 +24,7 @@ $dark-green-active: #273123; // only slightly lighter
 
 html.fork-dark {
   color-scheme: dark;
-  --fork-green: #{$dark-green}; // iPhone edit popup (mobileRows.scss)
+  --fork-green: #{$dark-green-active}; // iPhone edit popup (mobileRows.scss)
   background: $dark-bg;
 
   &,

@@ -8,6 +8,17 @@
 
 export default [
   {
+    version: "1.60",
+    date: "2026-12-17 12:03",
+    changes: [
+      "iPhone-Karten: Datum, Betrag und Schloss stehen immer mittig. Kategorie oben, darunter Empfänger/Transfer-Konto und Notiz in der Kategorie-Spalte (auch bei Transfers). Ohne zweite Zeile steht alles in einer mittigen Zeile.",
+      "iPhone: Der zweite Tipp auf eine Buchung öffnet das Bearbeiten-Popup, ohne schon in ein Feld zu springen. Im Popup sitzen Flagge und C auf Höhe des Datumsfelds, die Flagge mittig dazwischen; Aus- und Einzahlung sind so breit wie die Knöpfe. Im Dark Mode hat das Popup das Grün des aktiven Kontos.",
+      "Kontokopf: Button heißt „✓ Abgleich“, „derzeitiger Stand“ und Betrag sind als ein Block mittig.",
+      "Aktionsleiste: Transfer-Button entfernt (eine Transaktion wird zum Transfer, wenn du ein Konto als Empfänger wählst). „Alle abgleichen“ ist immer da und ausgegraut, wenn es nichts abzugleichen gibt; am iPhone ganz rechts. Am Mac steht das „+“ über den Kästchen der Zeilen.",
+      "Die Buchungsliste im Popup der Budgetansicht ist am iPhone wieder richtig. Flaggen-Menü: mehr Abstand zwischen Flagge und Name. iPhone: langes Drücken auf ein Konto in der Seitenleiste öffnet das Bearbeiten-Menü (wie Rechtsklick am Mac). Budgetansicht am iPhone mit etwas Abstand zum rechten Rand.",
+    ],
+  },
+  {
     version: "1.59",
     date: "2026-12-17 10:00",
     changes: [
