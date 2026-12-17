@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.50",
+    date: "2026-12-17 09:04",
+    changes: [
+      "Kontoansicht: Die Aktionsleiste (Transaktion, Transfer, Filter, Alle abgleichen) hat oben und unten etwas mehr Abstand und wirkt weniger gequetscht. Die Schrift bleibt gleich groß.",
+    ],
+  },
+  {
     version: "1.49",
     date: "2026-12-17 09:08",
     changes: [

@@ -862,3 +862,9 @@ fork-budget-view-switch {
 .fork-home-link {
   cursor: pointer;
 }
+
+// Account view: a little more room above and below the action row
+// (Transaktion, Transfer, Filter, Alle abgleichen), same font size.
+.account__tr:has(> .account__add-button) {
+  padding: 6px 0;
+}
