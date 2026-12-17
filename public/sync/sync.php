@@ -96,6 +96,7 @@ function fs_schema(PDO $pdo, bool $isMysql): void
 {
     try {
         $pdo->query('SELECT seq FROM fs_counter WHERE id = 1')->fetch();
+        fs_migrate($pdo, $isMysql);
         return;
     } catch (PDOException $e) {
         // Tabellen fehlen noch: beim ersten Aufruf anlegen.
@@ -128,7 +129,7 @@ function fs_schema(PDO $pdo, bool $isMysql): void
         last BIGINT NOT NULL
     )$suffix");
     $pdo->exec("CREATE TABLE IF NOT EXISTS fs_snapshots (
-        day CHAR(10) NOT NULL PRIMARY KEY,
+        day VARCHAR(32) NOT NULL PRIMARY KEY,
         created BIGINT NOT NULL,
         docs INT NOT NULL,
         data $text
@@ -144,6 +145,27 @@ function fs_schema(PDO $pdo, bool $isMysql): void
     $meta->execute(['encrypted', '0']);
     $meta->execute(['salt', '']);
     $meta->execute(['verifier', '']);
+    $meta->execute(['schema', '2']);
+}
+
+// Spätere Änderungen an bestehenden Tabellen
+function fs_migrate(PDO $pdo, bool $isMysql): void
+{
+    $stmt = $pdo->query("SELECT v FROM fs_meta WHERE k = 'schema'");
+    $version = (int)($stmt->fetchColumn() ?: 1);
+    if ($version < 2) {
+        // v2: Sicherungen auch mit Uhrzeit (Sicherung vor einer Wiederherstellung)
+        if ($isMysql) {
+            $pdo->exec('ALTER TABLE fs_snapshots MODIFY day VARCHAR(32) NOT NULL');
+        }
+        fs_meta_set($pdo, 'schema', '2');
+    }
+}
+
+function fs_meta_set(PDO $pdo, string $k, string $v): void
+{
+    $pdo->prepare('DELETE FROM fs_meta WHERE k = ?')->execute([$k]);
+    $pdo->prepare('INSERT INTO fs_meta (k, v) VALUES (?, ?)')->execute([$k, $v]);
 }
 
 fs_schema($pdo, $isMysql);
@@ -185,7 +207,11 @@ function fs_meta(PDO $pdo): array
     $seq = (int)$pdo->query('SELECT seq FROM fs_counter WHERE id = 1')->fetchColumn();
     $docs = (int)$pdo->query('SELECT COUNT(*) FROM fs_docs')->fetchColumn();
 
+    $last = $pdo->query('SELECT MAX(created) FROM fs_snapshots')->fetchColumn();
+
     return [
+        'last_snapshot' => $last ? (int)$last : null,
+        'keep' => fs_keep($pdo),
         'epoch' => $meta['epoch'] ?? '',
         'encrypted' => ($meta['encrypted'] ?? '0') === '1',
         'salt' => $meta['salt'] ?? '',
@@ -193,6 +219,18 @@ function fs_meta(PDO $pdo): array
         'seq' => $seq,
         'docs' => $docs,
     ];
+}
+
+// Wie viele Sicherungen bleiben: Einstellung aus der App, sonst config.php, sonst 30
+function fs_keep(PDO $pdo): int
+{
+    global $config;
+    $stmt = $pdo->query("SELECT v FROM fs_meta WHERE k = 'snapshots_keep'");
+    $value = (int)($stmt->fetchColumn() ?: 0);
+    if ($value < 1) {
+        $value = (int)($config['snapshots'] ?? 30);
+    }
+    return max(1, min(365, $value));
 }
 
 function fs_lock(PDO $pdo): int
@@ -218,13 +256,14 @@ function fs_newer(string $a, string $b): bool
     return strcmp($a, $b) > 0;
 }
 
-function fs_snapshot(PDO $pdo, array $config, bool $force): void
+// Tägliche Sicherung (Schlüssel = Datum) oder sofortige (Schlüssel = Datum + Uhrzeit)
+function fs_snapshot(PDO $pdo, array $config, bool $force, bool $manual = false): ?string
 {
-    $day = date('Y-m-d');
+    $day = $manual ? date('Y-m-d H:i:s') : date('Y-m-d');
     $exists = $pdo->prepare('SELECT COUNT(*) FROM fs_snapshots WHERE day = ?');
     $exists->execute([$day]);
     if (!$force && (int)$exists->fetchColumn() > 0) {
-        return;
+        return null;
     }
 
     $docs = [];
@@ -232,7 +271,7 @@ function fs_snapshot(PDO $pdo, array $config, bool $force): void
         $docs[] = [$r['id'], $r['rev'], (int)$r['deleted'], $r['data']];
     }
     if (!$docs) {
-        return;
+        return null;
     }
 
     $meta = fs_meta($pdo);
@@ -243,8 +282,14 @@ function fs_snapshot(PDO $pdo, array $config, bool $force): void
     $pdo->prepare('INSERT INTO fs_snapshots (day, created, docs, data) VALUES (?, ?, ?, ?)')
         ->execute([$day, time(), count($docs), $data]);
 
-    $keep = max(1, (int)($config['snapshots'] ?? 30));
-    $days = $pdo->query('SELECT day FROM fs_snapshots ORDER BY day DESC')->fetchAll(PDO::FETCH_COLUMN);
+    fs_prune($pdo);
+    return $day;
+}
+
+function fs_prune(PDO $pdo): void
+{
+    $keep = fs_keep($pdo);
+    $days = $pdo->query('SELECT day FROM fs_snapshots ORDER BY created DESC, day DESC')->fetchAll(PDO::FETCH_COLUMN);
     $drop = $pdo->prepare('DELETE FROM fs_snapshots WHERE day = ?');
     foreach (array_slice($days, $keep) as $old) {
         $drop->execute([$old]);
@@ -384,6 +429,45 @@ switch ($input['action']) {
         $set->execute([$encrypted ? $verifier : '', 'verifier']);
         $pdo->commit();
 
+        fs_reply(200, ['ok' => true, 'meta' => fs_meta($pdo)]);
+
+    case 'snapshots':
+        $list = $pdo->query('SELECT day, created, docs FROM fs_snapshots ORDER BY created DESC, day DESC')->fetchAll();
+        fs_reply(200, [
+            'ok' => true,
+            'snapshots' => array_map(function ($r) {
+                return ['key' => $r['day'], 'created' => (int)$r['created'], 'docs' => (int)$r['docs']];
+            }, $list),
+            'meta' => fs_meta($pdo),
+        ]);
+
+    case 'snapshot_get':
+        $stmt = $pdo->prepare('SELECT data FROM fs_snapshots WHERE day = ?');
+        $stmt->execute([(string)($input['key'] ?? '')]);
+        $data = $stmt->fetchColumn();
+        if ($data === false) {
+            fs_fail(404, 'not_found', 'Sicherung nicht gefunden.');
+        }
+        if (strpos($data, 'gz:') === 0) {
+            $data = gzdecode(base64_decode(substr($data, 3)));
+        }
+        $snapshot = json_decode($data, true);
+        fs_reply(200, ['ok' => true, 'snapshot' => $snapshot]);
+
+    case 'snapshot_now':
+        $pdo->beginTransaction();
+        fs_lock($pdo);
+        $key = fs_snapshot($pdo, $config, true, true);
+        $pdo->commit();
+        fs_reply(200, ['ok' => true, 'key' => $key, 'meta' => fs_meta($pdo)]);
+
+    case 'settings':
+        $keep = (int)($input['keep'] ?? 0);
+        if ($keep < 1 || $keep > 365) {
+            fs_fail(400, 'bad_request', 'Anzahl zwischen 1 und 365.');
+        }
+        fs_meta_set($pdo, 'snapshots_keep', (string)$keep);
+        fs_prune($pdo);
         fs_reply(200, ['ok' => true, 'meta' => fs_meta($pdo)]);
 
     default:

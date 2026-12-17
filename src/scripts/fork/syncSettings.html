@@ -55,6 +55,11 @@
   </form>
 
   <p class="settings__hint" ng-if="syncSettings.status.configured">
+    {{'FORK_BACKUP_LAST_SERVER' | translate}}:
+    {{syncSettings.status.lastSnapshot ? (syncSettings.status.lastSnapshot |
+    date: 'dd.MM.yy - HH:mm') : '–'}}
+  </p>
+  <p class="settings__hint" ng-if="syncSettings.status.configured">
     {{'FORK_SYNC_LAST_LABEL' | translate}}: {{syncSettings.lastSync()}}
     <span
       class="fork-sync-settings__problem"

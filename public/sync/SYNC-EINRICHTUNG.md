@@ -57,7 +57,7 @@ Wichtig: Dieses Passwort gut aufheben. Ohne es sind die Daten auf dem Server unb
 - Nur HTTPS, Passwortvergleich in konstanter Zeit, nach 5 Fehlversuchen 15 Minuten Sperre pro IP.
 - Datenbankzugriff nur über vorbereitete Abfragen (kein SQL-Injection-Risiko).
 - Der Server legt täglich eine Sicherung an (Tabelle `fs_snapshots`, die letzten 30 Tage).
-  Wiederherstellen geht bei Bedarf mit meiner Hilfe.
+  Ansehen, herunterladen und wiederherstellen kannst du sie in der App unter Einstellungen → Backup.
 
 ## Wenn etwas hakt
 

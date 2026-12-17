@@ -127,43 +127,48 @@ angular
           (this.status.state === "syncing" && this.status.progress >= 1));
     },
   }))
-  .directive("forkSyncLink", (forkSync, ngDialog, $rootScope, $timeout) => ({
-    restrict: "A",
-    scope: {},
-    // Symbol only; on hover a small label shows the last sync.
-    template: `<fork-sync-cloud></fork-sync-cloud><span class="fork-sync-link__tip">{{link.tip()}}</span>`,
-    controllerAs: "link",
-    controller: function ($filter, $translate) {
-      const status = forkSync.status;
+  .directive(
+    "forkSyncLink",
+    (forkSync, forkExportReminder, ngDialog, $rootScope, $timeout) => ({
+      restrict: "A",
+      scope: {},
+      // Symbol only; on hover a small label shows the last sync.
+      template: `<fork-sync-cloud></fork-sync-cloud><span class="fork-sync-link__tip">{{link.tip()}}</span><span class="fork-sync-link__due" ng-if="link.due()">{{'FORK_BACKUP_DUE' | translate}}</span>`,
+      controllerAs: "link",
+      controller: function ($filter, $translate) {
+        const status = forkSync.status;
 
-      this.tip = () => {
-        if (!status.configured) {
-          return $translate.instant("FORK_SYNC_SETUP_HINT");
-        }
-        if (!status.lastSync) {
-          return $translate.instant("FORK_SYNC_NEVER");
-        }
-        return `${$translate.instant("FORK_SYNC_LAST_LABEL")}: ${$filter("date")(status.lastSync, "dd.MM.yy HH:mm")}`;
-      };
-    },
-    link(scope, element) {
-      element.addClass("fork-sync-link");
+        this.due = () => forkExportReminder.due();
 
-      element.on("click", (event) => {
-        event.stopPropagation();
-        $timeout(() => {
-          const dialogScope = $rootScope.$new();
-          ngDialog.open({
-            template: "<fork-sync-settings></fork-sync-settings>",
-            plain: true,
-            scope: dialogScope,
-            className: "ngdialog-theme-default modal fork-sync-dialog",
-            preCloseCallback: () => dialogScope.$destroy(),
+        this.tip = () => {
+          if (!status.configured) {
+            return $translate.instant("FORK_SYNC_SETUP_HINT");
+          }
+          if (!status.lastSync) {
+            return $translate.instant("FORK_SYNC_NEVER");
+          }
+          return `${$translate.instant("FORK_SYNC_LAST_LABEL")}: ${$filter("date")(status.lastSync, "dd.MM.yy HH:mm")}`;
+        };
+      },
+      link(scope, element) {
+        element.addClass("fork-sync-link");
+
+        element.on("click", (event) => {
+          event.stopPropagation();
+          $timeout(() => {
+            const dialogScope = $rootScope.$new();
+            ngDialog.open({
+              template: "<fork-sync-settings></fork-sync-settings>",
+              plain: true,
+              scope: dialogScope,
+              className: "ngdialog-theme-default modal fork-sync-dialog",
+              preCloseCallback: () => dialogScope.$destroy(),
+            });
           });
         });
-      });
-    },
-  }))
+      },
+    }),
+  )
   .directive("forkSyncSettings", (forkSync) => ({
     restrict: "E",
     scope: {},
