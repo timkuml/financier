@@ -83,10 +83,10 @@ angular
       this.display = displayPrefs.get();
       this.saved = false;
 
-      // Dark mode shows right away while ticking the box; leaving the page
+      // Dark mode and tinted scroll bars show right away while ticking the box; leaving the page
       // without saving goes back to the saved look.
-      $scope.$watch(
-        () => this.display.darkMode,
+      $scope.$watchGroup(
+        [() => this.display.darkMode, () => this.display.tintedScrollbars],
         () => displayPrefs.preview(this.display),
       );
       $scope.$on("$destroy", () => displayPrefs.apply());

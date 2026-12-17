@@ -1,0 +1,47 @@
+// Optional green scroll bars, switched on in Settings → View
+// (displayPrefs.js puts "fork-tinted-scrollbars" on <html>).
+// Track in the bar green, thumb darker; in dark mode the dark green of
+// the bars (darkMode.scss) with a lighter thumb.
+// scrollbar-color for Chrome/Firefox/new Safari, ::-webkit-scrollbar for
+// older Safari (Chrome ignores it once scrollbar-color is set).
+@import "../../styles/core/variables";
+
+@mixin fork-scrollbars($track, $thumb, $thumb-hover) {
+  &,
+  * {
+    scrollbar-color: $thumb $track;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background: $track;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: $track;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border: 3px solid $track;
+    border-radius: 6px;
+
+    &:hover {
+      background: $thumb-hover;
+    }
+  }
+}
+
+html.fork-tinted-scrollbars {
+  @include fork-scrollbars(
+    $primary,
+    darken($primary, 18%),
+    darken($primary, 26%)
+  );
+}
+
+html.fork-tinted-scrollbars.fork-dark {
+  @include fork-scrollbars(#1b2219, #4a6340, #5a7a4e);
+}

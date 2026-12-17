@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.65",
+    date: "2026-12-17 12:32",
+    changes: [
+      "Einstellungen → Ansicht: neuer Schalter „Grüne Scrollleisten“ (aus, pro Gerät). Die Scrollleisten sind dann grün statt grau, im Dark Mode im dunklen Grün der Leisten. Wirkt sofort beim Anklicken, bleibt nach „Speichern“.",
+    ],
+  },
+  {
     version: "1.64",
     date: "2026-12-17 12:40",
     changes: [
