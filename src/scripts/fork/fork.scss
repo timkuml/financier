@@ -940,3 +940,43 @@ fork-budget-view-switch {
   padding-top: 6px;
   padding-bottom: 6px;
 }
+
+// "Alle abgleichen" without open transactions: shown, but grayed out.
+.fork-clear-all[disabled] {
+  opacity: 0.4;
+  cursor: default;
+  text-decoration: none;
+}
+
+// The action row spans the whole width (so "Alle abgleichen" can sit at the
+// right end on the iPhone too).
+.account__tbody:has(> .account__tr > .account__add-button) {
+  display: block;
+}
+
+// Mac: "+" of "+ Transaktion" right above the checkboxes of the rows
+// (checkbox column is 48px wide, the box about 13px).
+@media (min-width: 601px) {
+  .account__tr > .account__add-button:first-child {
+    padding-left: calc(24px - 0.5em);
+  }
+}
+
+// Flag menu: room between flag and name.
+.flag__example {
+  margin-right: 1em;
+}
+
+// iPhone budget view: a little room between the month block and the right
+// edge of the display.
+@media (max-width: 600px) {
+  .budget__table {
+    padding-right: 8px;
+  }
+}
+
+// No iOS callout (copy/share) on a long press on an account (longPress.js).
+[edit-account] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}

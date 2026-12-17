@@ -33,13 +33,15 @@
   fork-balance-toggle {
     display: none;
     flex: 1 0 auto;
-    text-align: center;
+    justify-content: center;
+    align-items: center;
+    line-height: 1; // title and amount centered as one block
   }
 
   // Level 1: only the working balance, the others on demand below.
   &.fork-header--level-1 {
     fork-balance-toggle {
-      display: block;
+      display: flex;
     }
 
     .account__stats {

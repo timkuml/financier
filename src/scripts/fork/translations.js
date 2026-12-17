@@ -168,7 +168,7 @@ const de = {
   FORK_ADD_TRANSACTION: "Transaktion",
   FORK_MAKE_TRANSFER: "Transfer",
   FORK_ADD_ACCOUNT: "Konto",
-  FORK_RECONCILE: "Abgleichen",
+  FORK_RECONCILE: "Abgleich",
   FORK_CHANGELOG: "Änderungsprotokoll",
   FORK_VERSION: "Version",
   FORK_BASED_ON: "basiert auf",

@@ -18,34 +18,42 @@ $fork-date-width: 56px;
 $fork-date-gap: 10px;
 
 @media (max-width: $fork-phone-width) {
-  .account__thead {
+  // Only the account view, not the transaction list in the outflow popover
+  // of the budget view (.outflow-tip uses the same classes).
+  .account:not(.outflow-tip) > .account__thead {
     display: none;
   }
 
-  .account__tbody--striped .account__tr:not(.account__tr--editing) {
+  // Grid per card:
+  //   date | category (account · payee · memo below) | amount | lock
+  // Date, amount and lock stay vertically centered; the second line only
+  // appears when there is something to show.
+  .account:not(.outflow-tip)
+    > .account__tbody--striped
+    .account__tr:not(.account__tr--editing) {
     position: relative;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns:
+      $fork-date-width $fork-date-gap auto auto minmax(0, 1fr)
+      auto auto 22px;
+    grid-template-rows: auto auto;
     align-content: center;
+    align-items: center;
     height: $fork-card-height;
     padding: 0 10px 0 16px;
     overflow: hidden;
-
-    // Line break between the two lines of the card.
-    &::after {
-      content: "";
-      order: 10;
-      flex-basis: 100%;
-      height: 0;
-    }
 
     .account__td {
       width: auto;
       max-width: none;
       height: auto;
       padding: 0;
-      overflow: hidden;
       line-height: 20px;
       white-space: nowrap;
+      overflow: hidden;
+      // Taps go to the card itself: the first tap selects it, the second
+      // opens the editor without jumping into a field.
+      pointer-events: none;
     }
 
     .account__td--select,
@@ -53,24 +61,28 @@ $fork-date-gap: 10px;
       display: none;
     }
 
-    // Line 1
-    // Fixed width, so categories (and memos below them) form a column.
     .account__td--date {
-      order: 1;
-      flex: 0 0 $fork-date-width;
+      grid-column: 1;
+      grid-row: 1 / span 2;
       font-weight: 700;
     }
 
     .account__td--category {
-      order: 2;
-      flex: 1 1 0;
-      margin-left: $fork-date-gap;
+      grid-column: 3 / span 3;
+      grid-row: 1;
       font-weight: 700;
+    }
+
+    // split arrow stays tappable
+    .account__split-arrow {
+      pointer-events: auto;
     }
 
     .account__cell-outflow,
     .account__cell-inflow {
+      grid-row: 1 / span 2;
       font-weight: 700;
+      text-align: right;
 
       span span:not(:empty) {
         margin-left: 8px;
@@ -78,7 +90,7 @@ $fork-date-gap: 10px;
     }
 
     .account__cell-outflow {
-      order: 3;
+      grid-column: 6;
       color: darken($negative-number, 10%);
 
       span span:not(:empty)::before {
@@ -87,7 +99,7 @@ $fork-date-gap: 10px;
     }
 
     .account__cell-inflow {
-      order: 4;
+      grid-column: 7;
       color: $dark-primary;
 
       span span:not(:empty)::before {
@@ -96,11 +108,12 @@ $fork-date-gap: 10px;
     }
 
     .account__cell-cleared {
-      order: 5;
-      width: 22px;
+      grid-column: 8;
+      grid-row: 1 / span 2;
       margin-left: 6px;
       overflow: visible;
       text-align: right;
+      pointer-events: auto;
 
       .cleared {
         width: 18px;
@@ -112,28 +125,28 @@ $fork-date-gap: 10px;
       }
     }
 
-    // Line 2: account (only in "all accounts"), payee/transfer, memo
+    // Line 2, in the category column: account (only in "all accounts"),
+    // payee or transfer account, memo. Empty ones are left out, so a card
+    // without them has one centered line.
     .account__td--large:not(.account__td--payee):not(.account__td--category),
     .account__td--payee,
     .account__cell-memo {
+      grid-row: 2;
       font-size: 0.85em;
       color: lighten($dark-gray, 30%);
     }
 
     .account__td--large:not(.account__td--payee):not(.account__td--category) {
-      order: 11;
+      grid-column: 3;
       margin-right: 6px;
     }
 
     .account__td--payee {
-      order: 12;
-      flex: 0 1 auto;
-      // Never 0 wide, even without a payee: then it can't sit next to the
-      // line break (::after, 100%) and always starts line 2.
-      min-width: 1px;
+      grid-column: 4;
+      max-width: 55vw;
 
-      > span > span {
-        flex: 0 1 auto;
+      &:has(> span > span:empty) {
+        display: none;
       }
 
       // Transfer symbol in front of the account name.
@@ -145,30 +158,18 @@ $fork-date-gap: 10px;
     }
 
     .account__cell-memo {
-      order: 13;
-      flex: 1 1 0;
+      grid-column: 5;
 
-      span span:not(:empty)::before {
+      &:has(> span > span:empty) {
+        display: none;
+      }
+
+      span span::before {
         content: "\00a0· ";
       }
     }
 
-    // Not a transfer: line 2 starts below the category, so the dates stay a
-    // clean column. Transfers start below the date (account first).
-    &:not(:has(.fa-exchange:not(.ng-hide))) {
-      .account__td--payee,
-      .account__td--large:not(.account__td--payee):not(.account__td--category) {
-        margin-left: $fork-date-width + $fork-date-gap;
-      }
-
-      // "All accounts": the account name comes first and carries the indent.
-      .account__td--large:not(.account__td--payee):not(.account__td--category)
-        ~ .account__td--payee {
-        margin-left: 0;
-      }
-    }
-
-    // No payee: the memo starts the line, so no separator dot in front.
+    // Memo first in line 2 (no payee): no separator dot.
     .account__td--payee:has(> span > span:empty) ~ .account__cell-memo {
       span span::before {
         content: none;
@@ -194,6 +195,7 @@ $fork-date-gap: 10px;
 
     // Flag as a stripe on the left edge (wider tap area than it looks).
     .account__td--flag {
+      pointer-events: auto;
       position: absolute;
       top: 0;
       bottom: 0;
@@ -237,16 +239,17 @@ $fork-date-gap: 10px;
     // .account__tr twice: beats the blue of .account__tbody .account__tr--editing
     .account__tr.account__tr--editing {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+      // four equal columns: amounts as wide as the buttons below
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-template-areas:
         "account account account account"
-        "date date flag cleared"
+        "date date flag flag"
         "check check check check"
         "payee payee payee payee"
         "category category category category"
         "memo memo memo memo"
         "outflow outflow inflow inflow";
-      gap: 8px 10px;
+      gap: 8px; // same as between the buttons
       height: auto;
       padding: 0;
       background: none;
@@ -362,22 +365,32 @@ $fork-date-gap: 10px;
     }
 
     .account__td--flag {
+      // Flag and C share the right half, at the height of the date input;
+      // the flag sits in the middle between the date and the C.
       grid-area: flag;
       align-self: end;
-      padding: 0 6px 10px;
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      margin-right: 40px; // room of the C (32px) + gap
+      padding: 0;
+      overflow: visible;
 
       .account__flag {
         margin: 0;
         transform: scale(1.8);
-        transform-origin: left center;
       }
     }
 
     .account__cell-cleared {
-      grid-area: cleared;
+      grid-area: flag;
       align-self: end;
+      justify-self: end;
+      display: flex;
+      align-items: center;
       width: auto;
-      padding-bottom: 6px;
+      height: 40px;
 
       .cleared {
         width: 32px;

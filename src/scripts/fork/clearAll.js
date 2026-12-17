@@ -1,6 +1,7 @@
 // "Alle abgleichen" toggle in the action row of the account view.
 // Marks every visible (search-filtered) transaction as cleared ("C").
 // When they already all are, a second click removes the mark again.
+// Always shown; grayed out and disabled when there is nothing to clear.
 // Reconciled (locked) transactions are skipped; the `cleared` setter of
 // Transaction ignores them anyway.
 //
@@ -14,7 +15,7 @@ angular.module("financier").directive("forkClearAll", () => ({
   template: `
     <button
       class="account__add-button fork-clear-all"
-      ng-if="clearAll.open().length"
+      ng-disabled="!clearAll.open().length"
       ng-click="dbCtrl.stopPropagation($event); clearAll.toggle()"
     >
       <i class="fa" ng-class="clearAll.allCleared() ? 'fa-square-o' : 'fa-check-square-o'"></i>
