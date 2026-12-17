@@ -54,111 +54,135 @@
         </section>
       </div>
 
-      <div
-        class="settings__panel settings__panel--columns"
+      <p
+        class="settings__locked-hint"
+        ng-if="!settingsCtrl.hasBudget"
         ng-show="settingsCtrl.tab === 'order'"
       >
-        <section class="settings__section">
-          <h2 class="settings__heading">{{'FLAG_NAMES' | translate}}</h2>
-          <p class="settings__hint">{{'FLAG_NAMES_HINT' | translate}}</p>
+        <i class="fa fa-lock"></i> {{'SETTINGS_ORDER_LOCKED' | translate}}
+      </p>
 
-          <label class="settings__flag" ng-repeat="flag in settingsCtrl.flags">
-            <div class="settings__flag-ribbon" ng-style="{color: flag.color}">
-              <div></div>
+      <fieldset
+        class="settings__fieldset"
+        ng-class="{'settings__fieldset--locked': !settingsCtrl.hasBudget}"
+        ng-disabled="!settingsCtrl.hasBudget"
+      >
+        <div
+          class="settings__panel settings__panel--columns"
+          ng-show="settingsCtrl.tab === 'order'"
+        >
+          <section class="settings__section">
+            <h2 class="settings__heading">{{'FLAG_NAMES' | translate}}</h2>
+            <p class="settings__hint">{{'FLAG_NAMES_HINT' | translate}}</p>
+
+            <label
+              class="settings__flag"
+              ng-repeat="flag in settingsCtrl.flags"
+            >
+              <div class="settings__flag-ribbon" ng-style="{color: flag.color}">
+                <div></div>
+              </div>
+              <input
+                type="text"
+                class="form__textarea settings__flag-input"
+                maxlength="40"
+                ng-model="settingsCtrl.flagNames[flag.color]"
+                placeholder="{{flag.label | translate}}"
+              />
+            </label>
+          </section>
+
+          <section class="settings__section">
+            <h2 class="settings__heading">{{'ACCOUNT_GROUPS' | translate}}</h2>
+            <p class="settings__hint">{{'ACCOUNT_GROUPS_HINT' | translate}}</p>
+
+            <div
+              class="settings__group"
+              ng-repeat="group in settingsCtrl.accountGroups track by group.id"
+            >
+              <input
+                type="text"
+                class="form__textarea settings__flag-input"
+                maxlength="40"
+                ng-model="group.name"
+                placeholder="{{'ACCOUNT_GROUP_NAME' | translate}}"
+              />
+              <button
+                type="button"
+                class="button button--link settings__group-button"
+                ng-disabled="$first"
+                ng-click="settingsCtrl.moveGroup($index, -1)"
+                title="{{'MOVE_UP' | translate}}"
+              >
+                <i class="fa fa-arrow-up"></i>
+              </button>
+              <button
+                type="button"
+                class="button button--link settings__group-button"
+                ng-disabled="$last"
+                ng-click="settingsCtrl.moveGroup($index, 1)"
+                title="{{'MOVE_DOWN' | translate}}"
+              >
+                <i class="fa fa-arrow-down"></i>
+              </button>
+              <button
+                type="button"
+                class="button button--link-danger settings__group-button"
+                ng-click="settingsCtrl.removeGroup($index)"
+                title="{{'FORK_DELETE' | translate}}"
+              >
+                <i class="fa fa-minus-circle"></i>
+              </button>
             </div>
-            <input
-              type="text"
-              class="form__textarea settings__flag-input"
-              maxlength="40"
-              ng-model="settingsCtrl.flagNames[flag.color]"
-              placeholder="{{flag.label | translate}}"
-            />
-          </label>
-        </section>
 
-        <section class="settings__section">
-          <h2 class="settings__heading">{{'ACCOUNT_GROUPS' | translate}}</h2>
-          <p class="settings__hint">{{'ACCOUNT_GROUPS_HINT' | translate}}</p>
-
-          <div
-            class="settings__group"
-            ng-repeat="group in settingsCtrl.accountGroups track by group.id"
-          >
-            <input
-              type="text"
-              class="form__textarea settings__flag-input"
-              maxlength="40"
-              ng-model="group.name"
-              placeholder="{{'ACCOUNT_GROUP_NAME' | translate}}"
-            />
             <button
               type="button"
-              class="button button--link settings__group-button"
-              ng-disabled="$first"
-              ng-click="settingsCtrl.moveGroup($index, -1)"
-              title="{{'MOVE_UP' | translate}}"
+              class="button button--link"
+              ng-click="settingsCtrl.addGroup()"
             >
-              <i class="fa fa-arrow-up"></i>
+              <i class="fa fa-plus"></i> {{'ADD_ACCOUNT_GROUP' | translate}}
             </button>
-            <button
-              type="button"
-              class="button button--link settings__group-button"
-              ng-disabled="$last"
-              ng-click="settingsCtrl.moveGroup($index, 1)"
-              title="{{'MOVE_DOWN' | translate}}"
+          </section>
+
+          <section class="settings__section">
+            <h2 class="settings__heading">
+              {{'HIDDEN_CATEGORIES' | translate}}
+            </h2>
+            <p class="settings__hint">
+              {{'HIDDEN_CATEGORIES_HINT' | translate}}
+            </p>
+
+            <p
+              class="settings__hint"
+              ng-if="!settingsCtrl.hiddenCategories.length"
             >
-              <i class="fa fa-arrow-down"></i>
-            </button>
-            <button
-              type="button"
-              class="button button--link-danger settings__group-button"
-              ng-click="settingsCtrl.removeGroup($index)"
-              title="{{'FORK_DELETE' | translate}}"
+              {{'HIDDEN_CATEGORIES_NONE' | translate}}
+            </p>
+
+            <div
+              class="settings__group"
+              ng-repeat="category in settingsCtrl.hiddenCategories track by category.id"
             >
-              <i class="fa fa-minus-circle"></i>
-            </button>
-          </div>
+              <span class="settings__hidden-category">
+                <i class="fa fa-eye-slash"></i> {{category.name}}
+                <span class="settings__check-hint">{{category.group}}</span>
+              </span>
+              <button
+                type="button"
+                class="button button--link settings__group-button"
+                ng-click="settingsCtrl.showCategory($index)"
+              >
+                <i class="fa fa-eye"></i> {{'SHOW_CATEGORY' | translate}}
+              </button>
+            </div>
+          </section>
+        </div>
+      </fieldset>
 
-          <button
-            type="button"
-            class="button button--link"
-            ng-click="settingsCtrl.addGroup()"
-          >
-            <i class="fa fa-plus"></i> {{'ADD_ACCOUNT_GROUP' | translate}}
-          </button>
-        </section>
-
-        <section class="settings__section">
-          <h2 class="settings__heading">{{'HIDDEN_CATEGORIES' | translate}}</h2>
-          <p class="settings__hint">{{'HIDDEN_CATEGORIES_HINT' | translate}}</p>
-
-          <p
-            class="settings__hint"
-            ng-if="!settingsCtrl.hiddenCategories.length"
-          >
-            {{'HIDDEN_CATEGORIES_NONE' | translate}}
-          </p>
-
-          <div
-            class="settings__group"
-            ng-repeat="category in settingsCtrl.hiddenCategories track by category.id"
-          >
-            <span class="settings__hidden-category">
-              <i class="fa fa-eye-slash"></i> {{category.name}}
-              <span class="settings__check-hint">{{category.group}}</span>
-            </span>
-            <button
-              type="button"
-              class="button button--link settings__group-button"
-              ng-click="settingsCtrl.showCategory($index)"
-            >
-              <i class="fa fa-eye"></i> {{'SHOW_CATEGORY' | translate}}
-            </button>
-          </div>
-        </section>
-      </div>
-
-      <div class="settings__actions">
+      <div
+        class="settings__actions"
+        ng-hide="!settingsCtrl.hasBudget && settingsCtrl.tab === 'order'"
+      >
         <button type="submit" class="button button--primary">
           <i class="fa fa-check"></i> {{'SAVE' | translate}}
         </button>

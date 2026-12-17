@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.54",
+    date: "2026-12-17 09:30",
+    changes: [
+      "Startseite: Oben im Header gibt es jetzt ein Zahnrad zu den Einstellungen. Ansicht (inkl. Dark Mode), Sync und Versionshistorie sind dort voll nutzbar.",
+      "„Ordnung“ (Flaggennamen, Kontogruppen, ausgeblendete Kategorien) gehört zum jeweiligen Budget: Von der Startseite aus ist der Tab ausgegraut mit kurzem Hinweis, bearbeiten geht nur über die Einstellungen im Budget.",
+      "iPhone: Damit Sync, Version und Zahnrad in eine Zeile passen, steht im Startseiten-Header nur die Versionsnummer (ohne Build-Zeit).",
+    ],
+  },
+  {
     version: "1.53",
     date: "2026-12-17 09:27",
     changes: [

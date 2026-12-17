@@ -1,8 +1,26 @@
-// Settings page, reachable via the gear menu in the sidebar.
+// Settings page, reachable via the gear menu in the sidebar of a budget and
+// via the gear in the header of the budget overview (start page).
 // Flag names, account groups and hidden categories are stored in the budget record, so they travel with backups.
 // Display options are per device (see displayPrefs.js).
+// On the start page there is no budget: "Ordnung" is shown grayed out there
+// and can only be edited from within a budget.
 
 import settingsHtml from "./settings.html?raw";
+
+// Start page version: header with a way back to the budgets, same tabs.
+const globalSettingsHtml = `
+<div class="budgets__wrapper fork-global-settings">
+  <div class="budgets-header">
+    <div class="budgets-header__container">
+      <a class="budgets-header__action fork-global-settings__back" ui-sref="user.budget">
+        <i class="fa fa-chevron-left"></i>{{'FORK_BUDGETS_BACK' | translate}}
+      </a>
+      <div class="budgets-header__title">Financier</div>
+    </div>
+  </div>
+  <div class="fork-global-settings__page">${settingsHtml}</div>
+</div>
+`;
 
 let lastTab = "view";
 
@@ -13,6 +31,16 @@ angular
       url: "/settings",
       template: settingsHtml,
       controller: "settingsCtrl as settingsCtrl",
+    });
+
+    // Two path segments, so it can't be mistaken for "/:budgetId".
+    $stateProvider.state("user.settings", {
+      url: "/settings/app",
+      template: globalSettingsHtml,
+      controller: "settingsCtrl as settingsCtrl",
+      resolve: {
+        budgetRecord: () => null,
+      },
     });
   })
   .controller(
@@ -44,6 +72,9 @@ angular
         },
       );
 
+      // false on the start page: "Ordnung" is read-only there.
+      this.hasBudget = !!budgetRecord;
+
       this.version = forkVersion;
       this.flags = flags;
       this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
@@ -63,6 +94,9 @@ angular
       // only removes them from this list, "Speichern" applies it.
       const loadHidden = () => {
         const dbCtrl = $scope.dbCtrl;
+        if (!budgetRecord || !dbCtrl) {
+          return [];
+        }
         const hidden = hiddenCategories.map(budgetRecord);
         const masters = Object.keys(dbCtrl.masterCategories)
           .map((id) => dbCtrl.masterCategories[id])
@@ -101,8 +135,23 @@ angular
         this.accountGroups.splice(index, 1);
       };
 
+      const showSaved = () => {
+        this.saved = true;
+
+        $timeout.cancel(hideSaved);
+        hideSaved = $timeout(() => {
+          this.saved = false;
+        }, 2000);
+      };
+
       this.save = () => {
         displayPrefs.save(this.display);
+
+        // Start page: only the display options belong to no budget.
+        if (!budgetRecord) {
+          showSaved();
+          return $q.when();
+        }
 
         // Only writes into the record, flagNames.save() below saves it once.
         accountGroups.applyGroups(budgetRecord, this.accountGroups);
@@ -121,12 +170,7 @@ angular
               accountGroups.groups(budgetRecord),
             );
             this.hiddenCategories = loadHidden();
-            this.saved = true;
-
-            $timeout.cancel(hideSaved);
-            hideSaved = $timeout(() => {
-              this.saved = false;
-            }, 2000);
+            showSaved();
           });
       };
     },
