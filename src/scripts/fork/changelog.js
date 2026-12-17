@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.59",
+    date: "2026-12-17 10:00",
+    changes: [
+      "Dark Mode: Alle grünen Leisten haben jetzt dasselbe dunkle Grün wie die gestreiften Tabellenzeilen (#1b2219). Aktive Einträge, gewählter Monat und das „F“ sind nur leicht heller, statt deutlich dunkler.",
+    ],
+  },
+  {
     version: "1.58",
     date: "2026-12-17 09:55",
     changes: [
