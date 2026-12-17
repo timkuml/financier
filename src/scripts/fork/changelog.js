@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.39",
+    date: "2026-12-17 07:47",
+    changes: [
+      "iPhone: „Einstellungen“ im Zahnrad-Menü der Seitenleiste lässt sich wieder antippen (der Tipp schloss bisher nur die Seitenleiste). Wechselst du über die Seitenleiste auf eine andere Seite (Konto, Budget, Einstellungen), schließt sie sich von selbst.",
+    ],
+  },
+  {
     version: "1.38",
     date: "2026-12-16 23:29",
     changes: [
