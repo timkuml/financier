@@ -8,6 +8,7 @@ import "./darkMode.scss";
 
 import "./translations.js";
 import "./popoverViewport.js";
+import "./touchDrops.js";
 import "./flagNames.js";
 import "./accountGroups.js";
 import "./budgetByAccount.js";
