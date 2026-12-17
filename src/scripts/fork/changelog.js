@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.58",
+    date: "2026-12-17 09:55",
+    changes: [
+      "Startseite: Im Header steht beim Sync nur noch das Wolken-Symbol, ohne den Text „Sync“ (der erscheint als Tooltip).",
+    ],
+  },
+  {
     version: "1.57",
     date: "2026-12-17 09:53",
     changes: [
