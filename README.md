@@ -1,3 +1,22 @@
+## About this fork
+
+This is a personal fork of [financier-io/financier](https://github.com/financier-io/financier), the web-based, offline-first budgeting app. I adapted it for my own use: it runs on ordinary web hosting and syncs through a small PHP + MySQL script instead of the financier.io backend. All credit for the app itself goes to the original project.
+
+**Built with AI assistance.** The changes in this fork were developed together with Claude (Anthropic), then reviewed and tested by me. It is a personal project, not a supported release.
+
+### What's different
+
+- **Self-hosting on plain web space**: the static build runs on Apache, no Node server needed. A GitHub Action deploys it.
+- **Own sync server**: a small PHP + MySQL script syncs all budgets between devices, works offline and catches up later. Optional end-to-end encryption in the browser. Setup guide (German): `public/sync/SYNC-EINRICHTUNG.md`.
+- **Better organization**: nameable flag colors, custom account groups, a budget view grouped by account, and hiding categories instead of deleting them.
+- **Filter and search** for transactions, plus math in amount fields (e.g. `12.50+3*2`).
+- **iPhone layout**: transactions as compact cards, editing in a popup, number keypad with calculator keys.
+- **Dark mode**, a settings page, and an in-app changelog (German).
+
+Fork-specific code lives mostly in `src/scripts/fork/` to keep merging upstream changes easy. Everything below is the original README.
+
+---
+
 <h1 align="center">financier</h1>
 
 <p align="center">
