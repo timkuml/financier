@@ -868,3 +868,11 @@ fork-budget-view-switch {
 .account__tr:has(> .account__add-button) {
   padding: 6px 0;
 }
+
+// Same extra room for the column headers below it (Datum, Zahlungsempfänger,
+// Kategorie, ...). border-box: the 2em stay for the text.
+.account__thead .account__th {
+  height: calc(2em + 12px);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}

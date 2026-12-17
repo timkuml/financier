@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.52",
+    date: "2026-12-17 09:23",
+    changes: [
+      "Kontoansicht: Die Spaltenköpfe (Datum, Zahlungsempfänger, Kategorie, …) haben denselben zusätzlichen Abstand oben und unten wie die Aktionsleiste.",
+      "iPhone: Bei normalen Buchungen beginnt die zweite Zeile (Empfänger, Notiz) unter der Kategorie, so bilden die Daten eine durchgehende Spalte. Transfers beginnen weiter unter dem Datum.",
+      "iPhone: Das Popup zum Anlegen und Bearbeiten ist grün statt blau, „Speichern“ ist ein weißer Knopf.",
+    ],
+  },
+  {
     version: "1.51",
     date: "2026-12-17 09:10",
     changes: [
