@@ -3,7 +3,7 @@
 //   Kategorien/Konten switch in the budget view, with the last sync time below
 // - <fork-sync-settings>: the "Sync" section on the settings page
 // - <fork-sync-cloud>: the cloud symbol, shared by the two above
-// - fork-sync-link: "Sync" (with the cloud) in the header of the budget overview, opens the
+// - fork-sync-link: the cloud (no text) in the header of the budget overview, opens the
 //   same settings in a dialog (a new device has no budget yet, so it can't
 //   reach the settings page of a budget)
 
@@ -130,7 +130,8 @@ angular
   .directive("forkSyncLink", (forkSync, ngDialog, $rootScope, $timeout) => ({
     restrict: "A",
     scope: {},
-    template: `<fork-sync-cloud></fork-sync-cloud> {{'FORK_SYNC' | translate}}`,
+    // Symbol only; "Sync" is the tooltip (title in budgets.html).
+    template: `<fork-sync-cloud></fork-sync-cloud>`,
     link(scope, element) {
       element.addClass("fork-sync-link");
 
