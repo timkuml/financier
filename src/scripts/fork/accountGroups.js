@@ -148,6 +148,35 @@ angular
           .filter((s) => s.accounts.length);
       },
 
+      // Order of the categories in the budget view "nach Konten".
+      accountViewSort(budgetRecord) {
+        return data(budgetRecord).accountViewSort || [];
+      },
+
+      // Saves order and account assignment of the budget view "nach Konten"
+      // in one write: [{ accountId (null = "Ohne Konto"), categoryIds }].
+      saveAccountView(budgetRecord, groups) {
+        const map = angular.copy(data(budgetRecord).categoryAccount || {});
+        const order = [];
+
+        groups.forEach(({ accountId, categoryIds }) => {
+          categoryIds.forEach((categoryId) => {
+            order.push(categoryId);
+
+            if (accountId) {
+              map[categoryId] = accountId;
+            } else {
+              delete map[categoryId];
+            }
+          });
+        });
+
+        budgetRecord.data.categoryAccount = map;
+        budgetRecord.data.accountViewSort = order;
+
+        return budgetRecord.emitChange();
+      },
+
       categoryAccount(budgetRecord, categoryId) {
         return (data(budgetRecord).categoryAccount || {})[categoryId] || null;
       },

@@ -12,7 +12,13 @@
 // like it does per category group. Accounts follow the sidebar order
 // (custom account groups first), categories keep their usual order.
 // Categories without (existing) account end up in "Ohne Konto".
-// Sorting, adding and renaming groups are disabled in account mode.
+//
+// Categories can be dragged in account mode too: the order is kept
+// separately as `accountViewSort: [<categoryId>, ...]` in the budget record
+// (the category order stays untouched), and dropping a category on another
+// account assigns it to that account ("Ohne Konto" removes the assignment).
+// Moving, adding and renaming the groups themselves is disabled in account
+// mode, their order follows the sidebar.
 
 const STORAGE_KEY = "forkBudgetView";
 const bySort = (a, b) => a.sort - b.sort;
@@ -21,7 +27,7 @@ angular
   .module("financier")
 
   // On the root element of budget.html, shares the budget view's scope.
-  .directive("forkBudgetView", (accountGroups, $translate) => ({
+  .directive("forkBudgetView", (accountGroups, $translate, $timeout) => ({
     restrict: "A",
     link: {
       pre(scope, element) {
@@ -39,10 +45,10 @@ angular
 
         scope.forkBudgetView = state;
 
-        // Dragging categories would move them into a virtual group, so the
-        // sortables are disabled in account mode. ng-sortable watches
-        // `disabled`, the touch handlers in the template still work.
-        ["categorySortable", "masterCategorySortable"].forEach((name) => {
+        // The (virtual) account groups cannot be dragged, so their sortable
+        // is disabled in account mode. ng-sortable watches `disabled`, the
+        // touch handlers in the template still work.
+        ["masterCategorySortable"].forEach((name) => {
           const options = scope[name];
           let disabled = !!options.disabled;
 
@@ -61,9 +67,33 @@ angular
           });
         });
 
+        // Dragging categories in account mode: own order and account
+        // assignment instead of upstream's category group and sort. Sortable
+        // fires onSort for both lists when moving between them, so the
+        // result is saved once, after the arrays are updated.
+        const upstreamOnSort = scope.categorySortable.onSort;
+        let pendingSave;
+
+        scope.categorySortable.onSort = (e) => {
+          if (!state.byAccount) {
+            return upstreamOnSort(e);
+          }
+
+          $timeout.cancel(pendingSave);
+          pendingSave = $timeout(() => {
+            accountGroups.saveAccountView(
+              scope.dbCtrl.budgetRecord,
+              state.groups.map((group) => ({
+                accountId: group.categories.forkAccountId,
+                categoryIds: group.categories.map((c) => c.id),
+              })),
+            );
+          });
+        };
+
         const cache = {};
 
-        function virtualGroup(id, name, categories) {
+        function virtualGroup(id, accountId, name, categories) {
           if (!cache[id]) {
             const key = `forkBudgetAccountCollapsed.${id}`;
 
@@ -78,6 +108,8 @@ angular
             };
           }
 
+          categories.forkAccountId = accountId;
+
           cache[id].name = name;
           cache[id].categories = categories;
 
@@ -89,9 +121,19 @@ angular
           const br = dbCtrl.budgetRecord;
           const byAccountId = {};
           const unassigned = [];
+          const viewSort = accountGroups.accountViewSort(br);
+          let position = 0;
+          const rank = {};
 
           scope.budgetCtrl.masterCategoriesArray.forEach((master) => {
             master.categories.forEach((category) => {
+              // own order first, unsorted categories keep their usual order
+              // behind them
+              const index = viewSort.indexOf(category.id);
+              rank[category.id] =
+                index === -1 ? viewSort.length + position : index;
+              position++;
+
               const accountId = accountGroups.categoryAccount(br, category.id);
 
               if (
@@ -107,6 +149,12 @@ angular
             });
           });
 
+          const byRank = (a, b) => rank[a.id] - rank[b.id];
+          Object.keys(byAccountId).forEach((id) =>
+            byAccountId[id].sort(byRank),
+          );
+          unassigned.sort(byRank);
+
           const ordered = accountGroups
             .sections(br, dbCtrl.accounts, $translate.instant)
             .reduce((list, section) => list.concat(section.accounts), [])
@@ -115,13 +163,19 @@ angular
           state.groups = ordered
             .filter((acc) => byAccountId[acc.id])
             .map((acc) =>
-              virtualGroup(`account-${acc.id}`, acc.name, byAccountId[acc.id]),
+              virtualGroup(
+                `account-${acc.id}`,
+                acc.id,
+                acc.name,
+                byAccountId[acc.id],
+              ),
             );
 
           if (unassigned.length) {
             state.groups.push(
               virtualGroup(
                 "account-none",
+                null,
                 $translate.instant("NO_ACCOUNT"),
                 unassigned,
               ),
@@ -149,6 +203,7 @@ angular
 
           parts.push(
             JSON.stringify(data.categoryAccount || {}),
+            JSON.stringify(data.accountViewSort || []),
             JSON.stringify(data.accountGroups || []),
             JSON.stringify(data.accountGroupOf || {}),
           );
