@@ -1,7 +1,15 @@
-// Mobile header (narrow screens): menu button on the left, where the
-// account sidebar slides in, and the "F" on the right. Only the order
-// changes, the upstream markup stays as it is. See mobileMenu.js.
-@media (max-width: 600px) {
+// Mobile header: menu button on the left, where the account sidebar slides
+// in, and the "F" on the right. Only the order changes, the upstream markup
+// stays as it is. See mobileMenu.js.
+//
+// Upstream switches to the sliding sidebar only below 601px width. A phone
+// turned sideways is wider than that and got the fixed desktop sidebar.
+// $phone-landscape repeats the upstream mobile sidebar rules (appView.scss)
+// for touch devices with a low window, so the sidebar can be hidden there
+// too and the page uses the full width.
+$phone-landscape: "(min-width: 601px) and (max-height: 500px) and (hover: none) and (pointer: coarse)";
+
+@mixin fork-header-order {
   .app-view__header .app-view__title > span:first-child {
     order: 3;
   }
@@ -9,5 +17,53 @@
   .app-view__header .app-view__title > span:last-child {
     order: -1;
     cursor: pointer;
+  }
+}
+
+@media (max-width: 600px) {
+  @include fork-header-order;
+}
+
+@media #{$phone-landscape} {
+  @include fork-header-order;
+
+  // Header with the menu button instead of the title in the sidebar.
+  .app-view__header .app-view__title {
+    display: flex;
+  }
+
+  .app-view__sidebar .app-view__title {
+    display: none;
+  }
+
+  .app-view__sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    transform: translateX(-250px);
+    transition: transform 250ms ease;
+
+    .app-view--sidebar-open & {
+      transform: translateX(0);
+    }
+  }
+
+  .app-view__body {
+    transition: transform 250ms ease;
+    transform: translateX(-250px);
+    min-width: 100%;
+
+    .app-view--sidebar-open & {
+      transform: translateX(0);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.5);
+      }
+    }
   }
 }

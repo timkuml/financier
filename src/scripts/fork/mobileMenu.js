@@ -13,6 +13,12 @@ import "./mobileMenu.scss";
 
 const OPEN_CLASS = "app-view--sidebar-open";
 
+// Where the sidebar slides in: narrow windows (upstream) and phones turned
+// sideways (mobileMenu.scss).
+const SLIDING_QUERY =
+  "(max-width: 600px), (max-height: 500px) and (hover: none) and (pointer: coarse)";
+const isSliding = () => window.matchMedia(SLIDING_QUERY).matches;
+
 const findToggle = () => {
   const icon = document.querySelector(
     ".app-view__header .app-view__title .fa-bars",
@@ -25,7 +31,7 @@ let swallowClickUntil = 0;
 const onDown = (event) => {
   const app = document.querySelector(`.${OPEN_CLASS}`);
   // The sidebar only slides in on narrow screens (appView.scss).
-  if (!app || !window.matchMedia("(max-width: 600px)").matches) {
+  if (!app || !isSliding()) {
     return;
   }
 
@@ -83,10 +89,7 @@ angular.module("financier").run([
   ($rootScope) => {
     $rootScope.$on("$stateChangeSuccess", () => {
       setTimeout(() => {
-        if (
-          document.querySelector(`.${OPEN_CLASS}`) &&
-          window.matchMedia("(max-width: 600px)").matches
-        ) {
+        if (document.querySelector(`.${OPEN_CLASS}`) && isSliding()) {
           const toggle = findToggle();
           if (toggle) {
             toggle.click();

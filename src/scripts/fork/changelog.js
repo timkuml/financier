@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.46",
+    date: "2026-12-17 08:46",
+    changes: [
+      "iPhone quer: Die Kontenspalte links ist jetzt auch im Querformat ausgeblendet und fährt wie im Hochformat über den Menü-Button links oben herein. So nutzt das Budget die ganze Breite (zwei Monate nebeneinander). Tippen daneben schließt sie wieder.",
+    ],
+  },
+  {
     version: "1.45",
     date: "2026-12-17 08:42",
     changes: [
