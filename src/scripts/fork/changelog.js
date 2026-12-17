@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.47",
+    date: "2026-12-17 08:47",
+    changes: [
+      "Budget: Die Monatskästen oben lassen sich einklappen. Ein Pfeil vor dem Monatsnamen (oder ein Klick auf den grünen Betrag) blendet die vier Detailzeilen und die Zeile „Für Budget verfügbar“ aus, dann stehen nur Monat und Betrag da. Das gilt für alle sichtbaren Monate gemeinsam und bleibt pro Gerät gespeichert.",
+    ],
+  },
+  {
     version: "1.46",
     date: "2026-12-17 08:46",
     changes: [
