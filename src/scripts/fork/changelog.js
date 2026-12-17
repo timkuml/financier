@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.45",
+    date: "2026-12-17 08:42",
+    changes: [
+      "iPhone: Popups mit Eingabefeld (z. B. die Notiz einer Kategorie) rücken über die Tastatur, statt von ihr verdeckt zu werden. Ist zu wenig Platz, scrollt der Inhalt des Popups.",
+      "iPhone: Popups ragen nicht mehr rechts aus dem Bildschirm, und Scrollen schließt ein offenes Popup nicht mehr. Nur ein kurzes Tippen daneben schließt es.",
+    ],
+  },
+  {
     version: "1.44",
     date: "2026-12-17 08:39",
     changes: [
