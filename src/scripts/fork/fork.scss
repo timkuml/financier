@@ -115,6 +115,70 @@
   margin-bottom: 0.25em;
 }
 
+// "Ordnung" on the start page (no budget): grayed out with a short hint.
+.settings__fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.settings__fieldset--locked {
+  opacity: 0.45;
+}
+
+.settings__locked-hint {
+  color: $dark-gray;
+  margin: 0 0 1.5em;
+
+  .fa {
+    margin-right: 0.3em;
+  }
+}
+
+// Settings opened from the start page: below the overview header,
+// centered like the budget list.
+.fork-global-settings__page {
+  flex: 1;
+  min-height: 0;
+
+  .settings__top,
+  .settings__body {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+
+.fork-global-settings__back {
+  color: inherit;
+  text-decoration: none;
+
+  .fa {
+    font-size: 1em;
+    padding-right: 0.4em;
+  }
+}
+
+// Gear in the header of the start page: icon only.
+.fork-settings-gear .fa {
+  padding-right: 0;
+}
+
+// iPhone: Sync, version and gear fit next to the title in one line.
+@media (max-width: 500px) {
+  .budgets-header__title {
+    margin: 0 0.6em;
+  }
+
+  .budgets-header__action {
+    padding: 0 0.6em;
+  }
+
+  .budgets-header .fork-version__build {
+    display: none;
+  }
+}
+
 .settings__hint {
   color: $dark-gray;
   font-size: 0.9em;

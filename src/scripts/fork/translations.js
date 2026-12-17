@@ -11,6 +11,9 @@ const en = {
   SETTINGS_TAB_ORDER: "Organization",
   SETTINGS_TAB_SYNC: "Sync",
   SETTINGS_TAB_HISTORY: "Version history",
+  SETTINGS_ORDER_LOCKED:
+    "Flag names, account groups and hidden categories belong to a budget. You can only edit them in the settings inside a budget.",
+  FORK_BUDGETS_BACK: "Budgets",
   DISPLAY_OPTIONS_HINT: "Applies to this device and browser.",
   HIDE_CLOUD_HINTS: "Hide financier.io cloud hints",
   HIDE_CLOUD_HINTS_HINT:
@@ -142,6 +145,9 @@ const de = {
   SETTINGS_TAB_ORDER: "Ordnung",
   SETTINGS_TAB_SYNC: "Sync",
   SETTINGS_TAB_HISTORY: "Versionshistorie",
+  SETTINGS_ORDER_LOCKED:
+    "Flaggennamen, Kontogruppen und ausgeblendete Kategorien gehören zum jeweiligen Budget. Bearbeiten kannst du sie nur in den Einstellungen innerhalb eines Budgets.",
+  FORK_BUDGETS_BACK: "Budgets",
   DISPLAY_OPTIONS_HINT: "Gilt für dieses Gerät und diesen Browser.",
   HIDE_CLOUD_HINTS: "Financier-Cloud-Hinweise ausblenden",
   HIDE_CLOUD_HINTS_HINT:
