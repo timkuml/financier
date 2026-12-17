@@ -93,12 +93,17 @@ angular
               return;
             }
 
+            // forkTransactionHeight (mobileRows.js) knows the taller
+            // iPhone cards; fall back to the original heights.
+            const height =
+              scope.forkTransactionHeight || scope.dbCtrl.getTransactionHeight;
+
             let offset = 0;
             for (let i = 0; i < index; i++) {
-              offset += scope.dbCtrl.getTransactionHeight(list[i]);
+              offset += height(list[i]);
             }
 
-            const rowHeight = scope.dbCtrl.getTransactionHeight(trans);
+            const rowHeight = height(trans);
 
             // Put the row in the middle of the list.
             listEl.scrollTop = Math.max(

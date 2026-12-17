@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.42",
+    date: "2026-12-17 08:32",
+    changes: [
+      "iPhone: Die Kontoansicht zeigt Buchungen als zweizeilige Karten statt als breite Tabelle. Oben fett Datum, Kategorie und Betrag (Ausgaben rot mit „−“, Einnahmen grün mit „+“) plus Schloss bzw. „C“, darunter klein Empfänger oder Transfer-Konto (mit Transfer-Symbol davor) und die Notiz. Die Flagge ist ein farbiger Streifen am linken Rand. Spaltenköpfe und Auswahl-Kästchen sind am iPhone ausgeblendet.",
+      "Kürzere Beschriftungen in der Aktionsleiste (auch am Mac): „Transaktion“, „Transfer“, „Filter“, „Alle abgleichen“ / „Abgleich aufheben“.",
+    ],
+  },
+  {
     version: "1.41",
     date: "2026-12-17 07:54",
     changes: [
