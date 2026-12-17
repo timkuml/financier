@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.49",
+    date: "2026-12-17 09:08",
+    changes: [
+      "Dark Mode: Alle grünen Leisten sind jetzt deutlich dunkler (Seitenleiste, Budgetname oben, Tabellenkopf im Konto, Monatsleiste im Budget, Startseite, Fensterzeile/Statusleiste). Aktive Einträge, der gewählte Monat und das „F“ sind noch dunkler, damit man sie erkennt.",
+    ],
+  },
+  {
     version: "1.48",
     date: "2026-12-17 08:58",
     changes: [
