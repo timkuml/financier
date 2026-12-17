@@ -1,0 +1,118 @@
+<section class="settings__section fork-backup">
+  <h2 class="settings__heading">{{'FORK_BACKUP_SERVER' | translate}}</h2>
+  <p class="settings__hint">{{'FORK_BACKUP_SERVER_HINT' | translate}}</p>
+
+  <p class="settings__hint" ng-if="!backup.status.configured">
+    {{'FORK_BACKUP_NEEDS_SYNC' | translate}}
+  </p>
+
+  <div ng-if="backup.status.configured">
+    <div class="fork-sync-settings__buttons">
+      <button
+        type="button"
+        class="button button--link"
+        ng-click="backup.load()"
+        ng-disabled="backup.busy"
+      >
+        <i class="fa fa-refresh"></i> {{'FORK_BACKUP_RELOAD' | translate}}
+      </button>
+      <button
+        type="button"
+        class="button button--link"
+        ng-click="backup.now()"
+        ng-disabled="backup.busy"
+      >
+        <i class="fa fa-plus-circle"></i> {{'FORK_BACKUP_NOW' | translate}}
+      </button>
+    </div>
+
+    <p
+      class="fork-sync-settings__message"
+      ng-class="{'fork-sync-settings__message--error': backup.error}"
+      ng-if="backup.message"
+    >
+      {{backup.message}}
+    </p>
+
+    <p class="settings__hint" ng-if="backup.list && !backup.list.length">
+      {{'FORK_BACKUP_NONE' | translate}}
+    </p>
+
+    <table class="fork-backup__table" ng-if="backup.list.length">
+      <tr ng-repeat="snap in backup.list track by snap.key">
+        <td class="fork-backup__date">
+          {{snap.created | date: 'dd.MM.yy - HH:mm'}}
+          <span class="settings__check-hint" ng-if="snap.extra"
+            >{{'FORK_BACKUP_EXTRA' | translate}}</span
+          >
+        </td>
+        <td class="fork-backup__count">
+          {{'FORK_BACKUP_DOCS' | translate: {count: snap.docs} }}
+        </td>
+        <td class="fork-backup__actions">
+          <button
+            type="button"
+            class="button button--link"
+            ng-click="backup.download(snap)"
+            ng-disabled="backup.busy"
+          >
+            <i class="fa fa-download"></i> {{'FORK_BACKUP_DOWNLOAD' |
+            translate}}
+          </button>
+          <button
+            type="button"
+            class="button button--link-danger"
+            ng-click="backup.restore(snap)"
+            ng-disabled="backup.busy"
+          >
+            <i class="fa fa-undo"></i> {{'FORK_BACKUP_RESTORE' | translate}}
+          </button>
+        </td>
+      </tr>
+    </table>
+
+    <form class="fork-backup__keep" ng-submit="backup.saveKeep()">
+      <label>
+        {{'FORK_BACKUP_KEEP' | translate}}
+        <input
+          type="number"
+          min="1"
+          max="365"
+          class="form__textarea"
+          ng-model="backup.keep"
+          required
+        />
+      </label>
+      <button
+        type="submit"
+        class="button button--link"
+        ng-disabled="backup.busy"
+      >
+        <i class="fa fa-check"></i> {{'SAVE' | translate}}
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="settings__section fork-backup">
+  <h2 class="settings__heading">{{'FORK_BACKUP_EXPORT' | translate}}</h2>
+  <p class="settings__hint">{{'FORK_BACKUP_EXPORT_HINT' | translate}}</p>
+  <p class="settings__hint">
+    {{'FORK_BACKUP_LAST_EXPORT' | translate}}:
+    <span ng-if="backup.reminder.lastExport()"
+      >{{backup.reminder.lastExport() | date: 'dd.MM.yy - HH:mm'}}</span
+    >
+    <span ng-if="!backup.reminder.lastExport()">–</span>
+  </p>
+  <label class="settings__check">
+    <input
+      type="checkbox"
+      ng-model="backup.remind"
+      ng-change="backup.reminder.setEnabled(backup.remind)"
+    />
+    {{'FORK_BACKUP_REMIND' | translate}}
+    <span class="settings__check-hint">
+      {{'FORK_BACKUP_REMIND_HINT' | translate}}
+    </span>
+  </label>
+</section>

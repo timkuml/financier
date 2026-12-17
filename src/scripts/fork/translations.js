@@ -139,6 +139,38 @@ const en = {
   FORK_SYNC_UNLOCK: "Unlock",
   FORK_SYNC_KEY_WRONG: "Wrong encryption password.",
   FORK_SYNC_KEY_OK: "Unlocked. Syncing now.",
+  SETTINGS_TAB_BACKUP: "Backup",
+  FORK_BACKUP_SERVER: "Server backups",
+  FORK_BACKUP_SERVER_HINT:
+    "The sync server backs up all budgets on the first sync of each day. Restoring resets everything to that state on all devices. The current state is backed up first, so a restore can be undone.",
+  FORK_BACKUP_NEEDS_SYNC:
+    "Server backups are available once sync is set up (Sync tab).",
+  FORK_BACKUP_RELOAD: "Refresh",
+  FORK_BACKUP_NOW: "Back up now",
+  FORK_BACKUP_NOW_DONE: "Backed up.",
+  FORK_BACKUP_NONE: "No backups yet.",
+  FORK_BACKUP_EXTRA: "extra",
+  FORK_BACKUP_DOCS: "{{count}} entries",
+  FORK_BACKUP_DOWNLOAD: "Download",
+  FORK_BACKUP_DOWNLOAD_DONE:
+    "{{count}} file(s) downloaded. Import via “Import budget” on the start page.",
+  FORK_BACKUP_RESTORE: "Restore",
+  FORK_BACKUP_RESTORE_CONFIRM:
+    "Reset all budgets to the state of {{date}}? The current state is backed up first. Other devices take it over on their next sync.",
+  FORK_BACKUP_RESTORE_DONE: "State of {{date}} restored. The app reloads now.",
+  FORK_BACKUP_KEEP: "Backups to keep (count)",
+  FORK_BACKUP_KEEP_DONE: "Saved.",
+  FORK_BACKUP_ERR_KEY:
+    "This backup was made with a different encryption password and can't be opened here.",
+  FORK_BACKUP_LAST_SERVER: "Last server backup",
+  FORK_BACKUP_EXPORT: "Own JSON export",
+  FORK_BACKUP_EXPORT_HINT:
+    "An independent copy outside the server, via “Export” in the sidebar. Recommended now and then, e.g. once a month.",
+  FORK_BACKUP_LAST_EXPORT: "Last export on this device",
+  FORK_BACKUP_REMIND: "Remind me to export",
+  FORK_BACKUP_REMIND_HINT:
+    "Shows a hint next to “Sync” on the start page when the last export is more than 30 days old.",
+  FORK_BACKUP_DUE: "Export due",
 };
 
 const de = {
@@ -279,6 +311,39 @@ const de = {
   FORK_SYNC_UNLOCK: "Entsperren",
   FORK_SYNC_KEY_WRONG: "Das Passwort für die Verschlüsselung ist falsch.",
   FORK_SYNC_KEY_OK: "Entsperrt. Der Abgleich läuft.",
+  SETTINGS_TAB_BACKUP: "Backup",
+  FORK_BACKUP_SERVER: "Server-Sicherungen",
+  FORK_BACKUP_SERVER_HINT:
+    "Der Sync-Server sichert beim ersten Abgleich jedes Tages alle Budgets. Wiederherstellen setzt alles auf diesen Stand zurück, auf allen Geräten. Vorher wird der aktuelle Stand gesichert, das lässt sich also rückgängig machen.",
+  FORK_BACKUP_NEEDS_SYNC:
+    "Server-Sicherungen gibt es, sobald der Sync eingerichtet ist (Reiter Sync).",
+  FORK_BACKUP_RELOAD: "Aktualisieren",
+  FORK_BACKUP_NOW: "Jetzt sichern",
+  FORK_BACKUP_NOW_DONE: "Gesichert.",
+  FORK_BACKUP_NONE: "Noch keine Sicherung vorhanden.",
+  FORK_BACKUP_EXTRA: "zusätzlich",
+  FORK_BACKUP_DOCS: "{{count}} Einträge",
+  FORK_BACKUP_DOWNLOAD: "Herunterladen",
+  FORK_BACKUP_DOWNLOAD_DONE:
+    "{{count}} Datei(en) heruntergeladen. Import über „Budget importieren“ auf der Startseite.",
+  FORK_BACKUP_RESTORE: "Wiederherstellen",
+  FORK_BACKUP_RESTORE_CONFIRM:
+    "Alle Budgets auf den Stand vom {{date}} zurücksetzen? Der aktuelle Stand wird vorher gesichert. Die anderen Geräte übernehmen es beim nächsten Abgleich.",
+  FORK_BACKUP_RESTORE_DONE:
+    "Stand vom {{date}} wiederhergestellt. Die App lädt jetzt neu.",
+  FORK_BACKUP_KEEP: "Sicherungen aufheben (Anzahl)",
+  FORK_BACKUP_KEEP_DONE: "Gespeichert.",
+  FORK_BACKUP_ERR_KEY:
+    "Diese Sicherung ist mit einem anderen Verschlüsselungs-Passwort gesichert und lässt sich hier nicht öffnen.",
+  FORK_BACKUP_LAST_SERVER: "Letzte Server-Sicherung",
+  FORK_BACKUP_EXPORT: "Eigener JSON-Export",
+  FORK_BACKUP_EXPORT_HINT:
+    "Eine unabhängige Kopie außerhalb des Servers, über „Exportieren“ in der Seitenleiste. Empfehlenswert ab und zu, z. B. einmal im Monat.",
+  FORK_BACKUP_LAST_EXPORT: "Letzter Export auf diesem Gerät",
+  FORK_BACKUP_REMIND: "An den Export erinnern",
+  FORK_BACKUP_REMIND_HINT:
+    "Zeigt auf der Startseite neben „Sync“ einen Hinweis, wenn der letzte Export länger als 30 Tage her ist.",
+  FORK_BACKUP_DUE: "Export fällig",
 };
 
 angular.module("financier").config(($translateProvider) => {

@@ -62,6 +62,7 @@ angular
         { id: "view", label: "SETTINGS_TAB_VIEW", icon: "fa-eye" },
         { id: "order", label: "SETTINGS_TAB_ORDER", icon: "fa-list" },
         { id: "sync", label: "SETTINGS_TAB_SYNC", icon: "fa-refresh" },
+        { id: "backup", label: "SETTINGS_TAB_BACKUP", icon: "fa-archive" },
         { id: "history", label: "SETTINGS_TAB_HISTORY", icon: "fa-history" },
       ];
       this.tab = lastTab;

@@ -16,6 +16,8 @@
 // Device settings (server, sync password, sync position, encryption key)
 // live in localStorage, never in the budget or the backup.
 
+import fileSaver from "file-saver";
+
 import syncCrypto from "./syncCrypto.js";
 
 const STORAGE_KEY = "forkSync";
@@ -37,7 +39,7 @@ class SyncError extends Error {
 
 angular
   .module("financier")
-  .factory("forkSync", ($rootScope, $timeout, $translate, db) => {
+  .factory("forkSync", ($rootScope, $timeout, $translate, $filter, db) => {
     const status = {
       configured: false,
       state: "idle", // idle | syncing | synced | offline | error | needsKey
@@ -174,6 +176,10 @@ angular
       serverEncrypted = meta.encrypted;
       apply(() => {
         status.serverEncrypted = meta.encrypted;
+        status.lastSnapshot = meta.last_snapshot
+          ? new Date(meta.last_snapshot * 1000)
+          : null;
+        status.keep = meta.keep;
       });
 
       if (!meta.encrypted) {
@@ -621,6 +627,133 @@ angular
       await syncNow();
     }
 
+    // ------------------------------------------------------------ backups
+
+    // Daily server snapshots (sync.php keeps the last N). Restoring writes the
+    // old state as new revisions, so every device takes it over; a snapshot of
+    // the current state is made first, so a restore can itself be undone.
+
+    async function readSnapshot(key) {
+      const res = await request("snapshot_get", { key });
+      const snap = res.snapshot || {};
+      const meta = snap.meta || {};
+      if (meta.encrypted) {
+        if (!cryptoKey || !settings.key || settings.key.salt !== meta.salt) {
+          throw new SyncError("snapshot_key", t("FORK_BACKUP_ERR_KEY"));
+        }
+      }
+      const docs = [];
+      for (const [id, , deleted, data] of snap.docs || []) {
+        if (deleted || !data) {
+          continue;
+        }
+        const text = meta.encrypted
+          ? await syncCrypto.decrypt(cryptoKey, data, id)
+          : data;
+        const doc = JSON.parse(text);
+        delete doc._rev;
+        delete doc._revisions;
+        docs.push(doc);
+      }
+      return docs;
+    }
+
+    function listSnapshots() {
+      return request("snapshots").then((res) => {
+        apply(() => {
+          status.keep = res.meta.keep;
+        });
+        return res.snapshots.map((s) => ({
+          key: s.key,
+          docs: s.docs,
+          created: new Date(s.created * 1000),
+          extra: s.key.length > 10,
+        }));
+      });
+    }
+
+    function snapshotNow() {
+      return request("snapshot_now").then((res) => {
+        apply(() => {
+          status.lastSnapshot = res.meta.last_snapshot
+            ? new Date(res.meta.last_snapshot * 1000)
+            : null;
+        });
+        return res.key;
+      });
+    }
+
+    function setKeep(keep) {
+      return request("settings", { keep }).then((res) => {
+        apply(() => {
+          status.keep = res.meta.keep;
+        });
+      });
+    }
+
+    // One JSON file per budget, in the format of the normal backup export
+    // (importable via "Budget importieren").
+    async function downloadSnapshot(key, created) {
+      const docs = await readSnapshot(key);
+      const stamp = $filter("date")(created, "yyyy-MM-dd HH-mm");
+      const budgets = docs.filter((d) => d._id.indexOf("budget_") === 0);
+      for (const budget of budgets) {
+        const id = budget._id.slice(7);
+        const own = docs.filter(
+          (d) =>
+            d._id === budget._id ||
+            d._id === `budget-opened_${id}` ||
+            d._id.indexOf(`b_${id}_`) === 0,
+        );
+        const list = [budget, ...own.filter((d) => d !== budget)];
+        const blob = new Blob([JSON.stringify(list, null, 2)], {
+          type: "text/plain;charset=utf-8",
+        });
+        fileSaver.saveAs(blob, `${budget.name} (Sicherung ${stamp}).json`);
+        await new Promise((r) => setTimeout(r, 400));
+      }
+      return budgets.length;
+    }
+
+    async function restoreSnapshot(key) {
+      await syncNow();
+      if (lastState !== "synced") {
+        throw new SyncError("not_synced", status.message);
+      }
+      const docs = await readSnapshot(key);
+      await snapshotNow();
+
+      const pouch = db._pouch;
+      const all = await pouch.allDocs({ include_docs: true });
+      const current = new Map(all.rows.map((r) => [r.id, r.doc]));
+      const wanted = new Map(docs.map((d) => [d._id, d]));
+      const strip = (d) => {
+        const copy = { ...d };
+        delete copy._rev;
+        return JSON.stringify(copy);
+      };
+
+      const writes = [];
+      for (const doc of docs) {
+        const cur = current.get(doc._id);
+        if (cur && strip(cur) === strip(doc)) {
+          continue;
+        }
+        writes.push(cur ? { ...doc, _rev: cur._rev } : doc);
+      }
+      for (const [id, cur] of current) {
+        if (!wanted.has(id) && id.indexOf("_design/") !== 0) {
+          writes.push({ _id: id, _rev: cur._rev, _deleted: true });
+        }
+      }
+
+      for (let i = 0; i < writes.length; i += 500) {
+        await pouch.bulkDocs(writes.slice(i, i + 500));
+      }
+      await syncNow();
+      return writes.length;
+    }
+
     function registerBudget(record) {
       if (record && record._id) {
         budgetRecords.set(record._id, record);
@@ -637,6 +770,11 @@ angular
       setEncryption,
       registerBudget,
       countPending,
+      listSnapshots,
+      snapshotNow,
+      setKeep,
+      downloadSnapshot,
+      restoreSnapshot,
       get settings() {
         return { url: settings.url || "", password: settings.password || "" };
       },

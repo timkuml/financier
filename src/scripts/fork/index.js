@@ -19,6 +19,7 @@ import "./displayPrefs.js";
 import "./settings.js";
 import "./sync.js";
 import "./syncUi.js";
+import "./backupUi.js";
 import "./transactionFilter.js";
 import "./clearAll.js";
 import "./transactionMath.js";

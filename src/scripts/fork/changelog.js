@@ -8,6 +8,22 @@
 
 export default [
   {
+    version: "1.63",
+    date: "2026-12-17 12:25",
+    changes: [
+      "Neuer Reiter „Backup“ in den Einstellungen: Liste der Server-Sicherungen mit Datum und Anzahl der Einträge, „Jetzt sichern“, „Herunterladen“ (JSON pro Budget, wie ein normales Backup importierbar) und „Wiederherstellen“ (setzt alle Geräte auf diesen Stand zurück, vorher wird der aktuelle Stand gesichert). Anzahl der aufbewahrten Sicherungen einstellbar.",
+      "Eigener JSON-Export: Zeitpunkt des letzten Exports und optionale Erinnerung nach 30 Tagen (Hinweis neben der Wolke auf der Startseite).",
+      "Im Reiter Sync steht zusätzlich „Letzte Server-Sicherung“.",
+    ],
+  },
+  {
+    version: "1.62",
+    date: "2026-12-17 12:35",
+    changes: [
+      "Neue Berichte: Monatsvergleich (ausgewählte Kategorien über 3 bis 24 Monate mit Durchschnittslinie), Budget vs. Ist, Ausgaben nach Kategorie (mit Veränderung zum Vormonat), Einnahmen / Ausgaben (mit Sparquote) und eine Jahrestabelle (Kategorien × Monate, Summe, Ø). Die Heat Map steht jetzt am Ende. Am iPhone lässt sich die Berichtsleiste seitlich wischen.",
+    ],
+  },
+  {
     version: "1.61",
     date: "2026-12-17 12:10",
     changes: [

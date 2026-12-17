@@ -1045,3 +1045,35 @@ fork-budget-view-switch {
   -webkit-touch-callout: none;
   user-select: none;
 }
+
+// Backup tab
+.fork-backup__table {
+  border-collapse: collapse;
+  margin: 0.5em 0 1em;
+
+  td {
+    padding: 0.3em 1em 0.3em 0;
+    vertical-align: middle;
+  }
+}
+
+.fork-backup__date {
+  white-space: nowrap;
+}
+
+.fork-backup__count {
+  color: #888;
+  white-space: nowrap;
+}
+
+.fork-backup__keep input {
+  width: 5em;
+  margin-left: 0.5em;
+}
+
+.fork-sync-link__due {
+  margin-left: 0.4em;
+  font-size: 0.75em;
+  color: #e8b04a;
+  white-space: nowrap;
+}
