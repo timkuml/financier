@@ -135,13 +135,13 @@
         class="account__add-button"
         ng-click="dbCtrl.stopPropagation($event); accountCtrl.createTransaction()"
       >
-        <i class="fa fa-plus"></i> {{'ADD_A_NEW_TRANSACTION' | translate}}
+        <i class="fa fa-plus"></i> {{'FORK_ADD_TRANSACTION' | translate}}
       </button>
       <button
         class="account__add-button"
         ng-click="dbCtrl.stopPropagation($event); accountCtrl.createTransaction()"
       >
-        <i class="fa fa-exchange"></i> {{'MAKE_A_TRANSFER' | translate}}
+        <i class="fa fa-exchange"></i> {{'FORK_MAKE_TRANSFER' | translate}}
       </button>
 
       <button
@@ -163,6 +163,7 @@
       <fork-transaction-filter></fork-transaction-filter>
       <fork-clear-all></fork-clear-all>
       <fork-focus-transaction></fork-focus-transaction>
+      <fork-mobile-rows></fork-mobile-rows>
     </div>
   </div>
   <div class="account__thead" ng-click="dbCtrl.stopPropagation($event)">
@@ -250,7 +251,7 @@
   <div
     class="account__tbody account__tbody--striped virtual-list"
     vs-repeat
-    vs-size="dbCtrl.getTransactionHeight(transaction)"
+    vs-size="forkTransactionHeight(transaction)"
     ng-class="{'odd-total': displayedTransactions.length % 2}"
   >
     <div

@@ -22,8 +22,11 @@ const en = {
   FLAG_NAMES_HINT:
     "Give each flag color its own meaning. Empty fields keep the color name.",
   NO_FLAG: "None",
-  CLEAR_ALL_TRANSACTIONS: "Mark all as cleared",
-  UNCLEAR_ALL_TRANSACTIONS: "Unmark all as cleared",
+  CLEAR_ALL_TRANSACTIONS: "Clear all",
+  UNCLEAR_ALL_TRANSACTIONS: "Unclear all",
+  // Short labels for the action row of the account view.
+  FORK_ADD_TRANSACTION: "Transaction",
+  FORK_MAKE_TRANSFER: "Transfer",
   FORK_CHANGELOG: "Changelog",
   FORK_VERSION: "Version",
   FORK_BASED_ON: "based on",
@@ -146,8 +149,10 @@ const de = {
   FLAG_NAMES_HINT:
     "Gib jeder Markierungsfarbe eine eigene Bedeutung. Leere Felder behalten den Farbnamen.",
   NO_FLAG: "Keine",
-  CLEAR_ALL_TRANSACTIONS: "Alle als abgeglichen markieren",
-  UNCLEAR_ALL_TRANSACTIONS: "Abgleich-Markierungen entfernen",
+  CLEAR_ALL_TRANSACTIONS: "Alle abgleichen",
+  UNCLEAR_ALL_TRANSACTIONS: "Abgleich aufheben",
+  FORK_ADD_TRANSACTION: "Transaktion",
+  FORK_MAKE_TRANSFER: "Transfer",
   FORK_CHANGELOG: "Änderungsprotokoll",
   FORK_VERSION: "Version",
   FORK_BASED_ON: "basiert auf",
@@ -179,7 +184,7 @@ const de = {
   HIDDEN_CATEGORIES_NONE:
     "Keine ausgeblendeten Kategorien. Ausblenden über den Kategorienamen im Budget › „Kategorie ausblenden“.",
   ACCOUNT_GROUP_NONE: "Keine Gruppe",
-  FORK_FILTER: "Filtern",
+  FORK_FILTER: "Filter",
   FORK_FILTER_SEARCH: "Suche in Empfänger, Notiz, Kategorie, Betrag …",
   FORK_FILTER_DATE: "Zeitraum",
   FORK_FILTER_THIS_MONTH: "Dieser Monat",

@@ -1,0 +1,176 @@
+// iPhone: transactions as two-line cards (see mobileRows.js).
+//
+//   ▌ 01.12.26  Lebensmittel          −29,70 €  🔒
+//   ▌ ⇄ Girokonto · Notiz
+//
+// Line 1 (bold): date, category, amount (outflow red with "−", inflow
+// green with "+"), cleared/lock. Line 2 (small): payee or transfer account
+// with its symbol in front, then the memo. The flag is a colored stripe on
+// the left. Column headers and checkboxes are hidden. The open editor
+// (.account__tr--editing) keeps the original layout.
+
+@import "../../styles/core/variables";
+
+// Keep in sync with PHONE_QUERY and CARD_HEIGHT in mobileRows.js.
+$fork-phone-width: 600px;
+$fork-card-height: 52px;
+
+@media (max-width: $fork-phone-width) {
+  .account__thead {
+    display: none;
+  }
+
+  .account__tbody--striped .account__tr:not(.account__tr--editing) {
+    position: relative;
+    flex-wrap: wrap;
+    align-content: center;
+    height: $fork-card-height;
+    padding: 0 10px 0 16px;
+    overflow: hidden;
+
+    // Line break between the two lines of the card.
+    &::after {
+      content: "";
+      order: 10;
+      flex-basis: 100%;
+      height: 0;
+    }
+
+    .account__td {
+      width: auto;
+      max-width: none;
+      height: auto;
+      padding: 0;
+      overflow: hidden;
+      line-height: 20px;
+      white-space: nowrap;
+    }
+
+    .account__td--select,
+    .account__td--check {
+      display: none;
+    }
+
+    // Line 1
+    .account__td--date {
+      order: 1;
+      font-weight: 700;
+    }
+
+    .account__td--category {
+      order: 2;
+      flex: 1 1 0;
+      margin-left: 10px;
+      font-weight: 700;
+    }
+
+    .account__cell-outflow,
+    .account__cell-inflow {
+      font-weight: 700;
+
+      span span:not(:empty) {
+        margin-left: 8px;
+      }
+    }
+
+    .account__cell-outflow {
+      order: 3;
+      color: darken($negative-number, 10%);
+
+      span span:not(:empty)::before {
+        content: "−";
+      }
+    }
+
+    .account__cell-inflow {
+      order: 4;
+      color: $dark-primary;
+
+      span span:not(:empty)::before {
+        content: "+";
+      }
+    }
+
+    .account__cell-cleared {
+      order: 5;
+      width: 22px;
+      margin-left: 6px;
+      overflow: visible;
+      text-align: right;
+
+      .cleared {
+        width: 18px;
+        height: 18px;
+        margin-top: 0;
+        line-height: 18px;
+        font-size: 0.85em;
+        vertical-align: middle;
+      }
+    }
+
+    // Line 2: account (only in "all accounts"), payee/transfer, memo
+    .account__td--large:not(.account__td--payee):not(.account__td--category),
+    .account__td--payee,
+    .account__cell-memo {
+      font-size: 0.85em;
+      color: lighten($dark-gray, 30%);
+    }
+
+    .account__td--large:not(.account__td--payee):not(.account__td--category) {
+      order: 11;
+      margin-right: 6px;
+    }
+
+    .account__td--payee {
+      order: 12;
+      flex: 0 1 auto;
+
+      > span > span {
+        flex: 0 1 auto;
+      }
+
+      // Transfer symbol in front of the account name.
+      .fa-exchange {
+        order: -1;
+        margin-right: 4px;
+        line-height: 20px;
+      }
+    }
+
+    .account__cell-memo {
+      order: 13;
+      flex: 1 1 0;
+
+      span span:not(:empty)::before {
+        content: "\00a0· ";
+      }
+    }
+
+    // Flag as a stripe on the left edge (wider tap area than it looks).
+    .account__td--flag {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 12px;
+    }
+
+    .account__flag {
+      width: 12px;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      color: transparent; // no flag: no stripe (ng-style sets the color)
+      background: linear-gradient(to right, currentColor 5px, transparent 5px);
+
+      div {
+        display: none;
+      }
+    }
+  }
+
+  // Slightly tighter buttons in the action row so they fit in one line.
+  .account__add-button {
+    padding: 3px 5px 4px;
+  }
+}
