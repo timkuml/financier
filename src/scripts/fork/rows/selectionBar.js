@@ -1,7 +1,9 @@
 // iPhone: as soon as a transaction card is marked, this bar slides in at the
 // bottom of the screen:
 //
-//   ✕  1 markiert  Weitere  Bestätigen  Löschen
+//   Löschen  1 markiert  Weitere  Bestätigen  ✕
+//
+// The ✕ is on the right, where the thumb is: it is needed most.
 //
 // "Weitere" (or a long press on a card, swipeRow.js) starts selecting
 // several: every tap then adds a card or takes it out again. Until then a
@@ -49,10 +51,8 @@ angular
         >
           <button
             type="button"
-            class="fork-selection__close"
-            ng-click="bar.clear()"
-            aria-label="{{'FORK_DESELECT' | translate}}"
-          ><i class="fa fa-times"></i></button>
+            ng-click="bar.remove($event)"
+          >{{'FORK_DELETE' | translate}}</button>
           <span
             class="fork-selection__count"
             translate="FORK_SELECTED"
@@ -70,8 +70,10 @@ angular
           >{{'FORK_CONFIRM' | translate}}</button>
           <button
             type="button"
-            ng-click="bar.remove($event)"
-          >{{'FORK_DELETE' | translate}}</button>
+            class="fork-selection__close"
+            ng-click="bar.clear()"
+            aria-label="{{'FORK_DESELECT' | translate}}"
+          ><i class="fa fa-times"></i></button>
         </div>
       `,
       link(scope, element) {

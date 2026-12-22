@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.83",
+    date: "2026-12-22 18:48",
+    changes: [
+      "iPhone: In der Leiste für markierte Buchungen sitzt das ✕ jetzt rechts beim Daumen und lässt sich bis zum Rand der Leiste treffen. „Löschen“ steht links.",
+    ],
+  },
+  {
     version: "1.82",
     date: "2026-12-22",
     changes: [

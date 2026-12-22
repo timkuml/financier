@@ -114,7 +114,7 @@ $selection-bottom: 25px;
     align-items: center;
     justify-content: space-between;
     height: $selection-height;
-    padding: 0 13px 0 14px;
+    padding: 0 0 0 13px;
     border-radius: 12px;
     // shade of the save button; stays green in dark mode to stand out
     background: mix($primary, black, 65%);
@@ -135,7 +135,7 @@ $selection-bottom: 25px;
     }
 
     .fork-selection__close {
-      padding: 0 10px;
+      padding: 0 24px 0 12px; // can be hit up to the edge of the bar
       font-size: 1.2em;
     }
   }
