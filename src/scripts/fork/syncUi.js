@@ -264,6 +264,16 @@ angular
         });
       };
 
+      // The server suddenly says "not encrypted" (see checkMeta in sync.js).
+      this.resumeEncryption = () =>
+        run(() => forkSync.resumeEncryption(), t("FORK_SYNC_ENCRYPT_ON_DONE"));
+
+      this.acceptPlain = () => {
+        if ($window.confirm(t("FORK_SYNC_DOWNGRADE_ACCEPT_CONFIRM"))) {
+          run(() => forkSync.acceptPlain());
+        }
+      };
+
       this.disableEncryption = () => {
         if (!$window.confirm(t("FORK_SYNC_DECRYPT_CONFIRM"))) {
           return;

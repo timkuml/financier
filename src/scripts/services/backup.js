@@ -1,13 +1,13 @@
-import fileSaver from "file-saver";
+import { isLockId } from "../fork/lock/lockId.js";
 
 angular
   .module("financier")
-  .factory("backup", (db, uuid, $filter, $translate, $q) => {
+  .factory("backup", (db, uuid, $filter, $translate, $q, forkBackupFile) => {
     const dateFilter = $filter("date");
 
     return {
       backup(budgetId) {
-        db._pouch
+        return db._pouch
           .allDocs({
             include_docs: true,
             startkey: `b_${budgetId}_`,
@@ -44,13 +44,7 @@ angular
               return [name, docs];
             });
           })
-          .then(([name, docs]) => {
-            const blob = new Blob([JSON.stringify(docs, null, 2)], {
-              type: "text/plain;charset=utf-8",
-            });
-
-            return fileSaver.saveAs(blob, `${name}.json`);
-          });
+          .then(([name, docs]) => forkBackupFile.save([{ name, docs }]));
       },
       restore(docs) {
         // Wrap to catch errors in promise
@@ -59,7 +53,12 @@ angular
 
           validate(budgetId, docs);
 
-          return db._pouch.bulkDocs(copyDocs(budgetId, docs));
+          return db._pouch.bulkDocs(
+            copyDocs(
+              budgetId,
+              docs.filter((doc) => !isLockId(doc._id)),
+            ),
+          );
         });
       },
     };

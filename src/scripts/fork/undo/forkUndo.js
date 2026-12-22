@@ -15,11 +15,10 @@
 
 import "./undo.scss";
 import "./undoTranslations.js";
+import { isLockId } from "../lock/lockId.js";
 import toast from "../toast.js";
 import { createSteps, same, toText } from "./undoSteps.js";
 
-// Documents undo never touches: the lock of the budget (fork/lock/).
-const LOCK_SUFFIX = "_forklock";
 const isTextField = (el) =>
   !!el &&
   (el.tagName === "TEXTAREA" ||
@@ -58,7 +57,7 @@ angular
 
       const isOurs = (id) =>
         id === `budget_${budgetId}` ||
-        (id.startsWith(`b_${budgetId}_`) && !id.endsWith(LOCK_SUFFIX));
+        (id.startsWith(`b_${budgetId}_`) && !isLockId(id));
 
       function update() {
         $rootScope.$evalAsync(() => {

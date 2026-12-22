@@ -38,38 +38,58 @@
       {{'FORK_BACKUP_NONE' | translate}}
     </p>
 
-    <table class="fork-backup__table" ng-if="backup.list.length">
-      <tr ng-repeat="snap in backup.list track by snap.key">
-        <td class="fork-backup__date">
+    <div class="fork-backup__plain" ng-if="backup.hasPlain()">
+      <p>
+        <i class="fa fa-exclamation-triangle"></i>
+        {{'FORK_BACKUP_PLAIN_HINT' | translate}}
+      </p>
+      <button
+        type="button"
+        class="button button--link-danger"
+        ng-click="backup.removePlain()"
+        ng-disabled="backup.busy"
+      >
+        <i class="fa fa-trash"></i> {{'FORK_BACKUP_PLAIN_REMOVE' | translate}}
+      </button>
+    </div>
+
+    <ul class="fork-backup__list" ng-if="backup.list.length">
+      <li
+        class="fork-backup__item"
+        ng-repeat="snap in backup.list track by snap.key"
+      >
+        <span class="fork-backup__date">
           {{snap.created | date: 'dd.MM.yy - HH:mm'}}
-          <span class="settings__check-hint" ng-if="snap.extra"
-            >{{'FORK_BACKUP_EXTRA' | translate}}</span
-          >
-        </td>
-        <td class="fork-backup__count">
+        </span>
+        <span class="fork-backup__count">
           {{'FORK_BACKUP_DOCS' | translate: {count: snap.docs} }}
-        </td>
-        <td class="fork-backup__actions">
-          <button
-            type="button"
-            class="button button--link"
-            ng-click="backup.download(snap)"
-            ng-disabled="backup.busy"
+        </span>
+        <span class="fork-backup__note">
+          <span ng-if="snap.extra">{{'FORK_BACKUP_EXTRA' | translate}}</span>
+          <span
+            class="fork-backup__note--plain"
+            ng-if="snap.plain && backup.status.serverEncrypted"
+            >{{'FORK_BACKUP_PLAIN' | translate}}</span
           >
-            <i class="fa fa-download"></i> {{'FORK_BACKUP_DOWNLOAD' |
-            translate}}
-          </button>
-          <button
-            type="button"
-            class="button button--link-danger"
-            ng-click="backup.restore(snap)"
-            ng-disabled="backup.busy"
-          >
-            <i class="fa fa-undo"></i> {{'FORK_BACKUP_RESTORE' | translate}}
-          </button>
-        </td>
-      </tr>
-    </table>
+        </span>
+        <button
+          type="button"
+          class="button button--link"
+          ng-click="backup.download(snap)"
+          ng-disabled="backup.busy"
+        >
+          <i class="fa fa-download"></i> {{'FORK_BACKUP_DOWNLOAD' | translate}}
+        </button>
+        <button
+          type="button"
+          class="button button--link-danger"
+          ng-click="backup.restore(snap)"
+          ng-disabled="backup.busy"
+        >
+          <i class="fa fa-undo"></i> {{'FORK_BACKUP_RESTORE' | translate}}
+        </button>
+      </li>
+    </ul>
 
     <form class="fork-backup__keep" ng-submit="backup.saveKeep()">
       <label>
@@ -97,6 +117,7 @@
 <section class="settings__section fork-backup">
   <h2 class="settings__heading">{{'FORK_BACKUP_EXPORT' | translate}}</h2>
   <p class="settings__hint">{{'FORK_BACKUP_EXPORT_HINT' | translate}}</p>
+  <p class="settings__hint">{{'FORK_BACKUP_IMPORT_HINT' | translate}}</p>
   <p class="settings__hint">
     {{'FORK_BACKUP_LAST_EXPORT' | translate}}:
     <span ng-if="backup.reminder.lastExport()"

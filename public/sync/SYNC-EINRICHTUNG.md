@@ -57,6 +57,10 @@ Wichtig: Dieses Passwort gut aufheben. Ohne es sind die Daten auf dem Server unb
 - Nur HTTPS, Passwortvergleich in konstanter Zeit, nach 5 Fehlversuchen 15 Minuten Sperre pro IP.
 - Datenbankzugriff nur über vorbereitete Abfragen (kein SQL-Injection-Risiko).
 - Der Server legt täglich eine Sicherung an (Tabelle `fs_snapshots`, die letzten 30 Tage).
+- Beim Einschalten der Verschlüsselung werden unverschlüsselte Sicherungen auf dem Server gelöscht. Sind
+  noch ältere da, zeigt **Einstellungen → Backup** einen Knopf zum Entfernen.
+- Meldet der Server plötzlich „unverschlüsselt“, sendet die App nichts mehr und fragt in den
+  Sync-Einstellungen nach.
   Ansehen, herunterladen und wiederherstellen kannst du sie in der App unter Einstellungen → Backup.
 
 ## Wenn etwas hakt

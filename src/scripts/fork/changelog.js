@@ -8,6 +8,17 @@
 
 export default [
   {
+    version: "1.73",
+    date: "2026-12-22 14:39",
+    changes: [
+      "JSON-Export und heruntergeladene Sicherungen sind verschlüsselt, automatisch mit deinem Passwort für die Verschlüsselung. Ohne verschlüsselten Sync fragt die App nach einem Passwort für die Datei. Alte, unverschlüsselte Dateien lassen sich weiter einlesen.",
+      "Meldet der Server plötzlich „unverschlüsselt“, sendet die App nichts mehr und fragt nach.",
+      "Beim Einschalten der Verschlüsselung verschwinden unverschlüsselte Sicherungen vom Server. Für ältere gibt es unter „Backup“ einen Knopf.",
+      "Backup-Seite am iPhone: eine Karte pro Sicherung, kein seitliches Scrollen. Neuer Hinweis, wo man eine Datei wieder einliest.",
+      "Fehler behoben: Die Einstellungen reagierten nicht richtig, sobald auf dem Gerät einmal exportiert worden war.",
+    ],
+  },
+  {
     version: "1.72",
     date: "2026-12-22 14:27",
     changes: [

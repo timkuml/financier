@@ -85,9 +85,40 @@
       {{'FORK_SYNC_ENCRYPTION' | translate}}
     </h3>
 
+    <!-- the server suddenly says "not encrypted": nothing is sent -->
+    <div
+      class="fork-sync-settings__downgrade"
+      ng-if="syncSettings.status.downgraded"
+    >
+      <p>
+        <i class="fa fa-exclamation-triangle"></i>
+        {{'FORK_SYNC_DOWNGRADE_HINT' | translate}}
+      </p>
+      <div class="fork-sync-settings__buttons">
+        <button
+          type="button"
+          class="button button--primary"
+          ng-if="syncSettings.status.hasKey"
+          ng-click="syncSettings.resumeEncryption()"
+          ng-disabled="syncSettings.busy"
+        >
+          <i class="fa fa-lock"></i> {{'FORK_SYNC_DOWNGRADE_RESUME' |
+          translate}}
+        </button>
+        <button
+          type="button"
+          class="button button--link-danger"
+          ng-click="syncSettings.acceptPlain()"
+          ng-disabled="syncSettings.busy"
+        >
+          {{'FORK_SYNC_DOWNGRADE_ACCEPT' | translate}}
+        </button>
+      </div>
+    </div>
+
     <!-- server encrypted, this device knows the key -->
     <div
-      ng-if="syncSettings.status.serverEncrypted && syncSettings.status.hasKey"
+      ng-if="!syncSettings.status.downgraded && syncSettings.status.serverEncrypted && syncSettings.status.hasKey"
     >
       <p class="settings__hint">
         <i class="fa fa-lock"></i> {{'FORK_SYNC_ENCRYPTED_OK' | translate}}
@@ -104,7 +135,7 @@
 
     <!-- server encrypted, this device needs the passphrase -->
     <form
-      ng-if="syncSettings.status.serverEncrypted && !syncSettings.status.hasKey"
+      ng-if="!syncSettings.status.downgraded && syncSettings.status.serverEncrypted && !syncSettings.status.hasKey"
       ng-submit="syncSettings.unlock()"
       autocomplete="off"
     >
@@ -131,7 +162,9 @@
     </form>
 
     <!-- server not encrypted -->
-    <div ng-if="!syncSettings.status.serverEncrypted">
+    <div
+      ng-if="!syncSettings.status.downgraded && !syncSettings.status.serverEncrypted"
+    >
       <label class="settings__check">
         <input type="checkbox" ng-model="syncSettings.encrypt.wanted" />
         {{'FORK_SYNC_ENCRYPT' | translate}}

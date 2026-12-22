@@ -16,8 +16,7 @@
 // Device settings (server, sync password, sync position, encryption key)
 // live in localStorage, never in the budget or the backup.
 
-import fileSaver from "file-saver";
-
+import { isLockId, lockBudgetId } from "./lock/lockId.js";
 import syncCrypto from "./syncCrypto.js";
 
 const STORAGE_KEY = "forkSync";
@@ -39,7 +38,7 @@ class SyncError extends Error {
 
 angular
   .module("financier")
-  .factory("forkSync", ($rootScope, $timeout, $translate, $filter, db) => {
+  .factory("forkSync", ($rootScope, $timeout, $translate, db) => {
     const status = {
       configured: false,
       state: "idle", // idle | syncing | synced | offline | error | needsKey
@@ -49,6 +48,7 @@ angular
       message: "",
       serverEncrypted: false,
       hasKey: false,
+      downgraded: false, // server suddenly says "not encrypted"
     };
 
     let settings = load();
@@ -162,6 +162,22 @@ angular
     // Checks epoch and encryption of the server. Returns false if this
     // device must not sync (encryption key missing or wrong).
     async function checkMeta(meta) {
+      // The server alone never decides that encryption is over: whoever has
+      // access to it could otherwise make the devices upload plain text. The
+      // user decides (resumeEncryption, acceptPlain).
+      const downgraded = !meta.encrypted && !!(settings.key || settings.e2e);
+      apply(() => {
+        status.downgraded = downgraded;
+      });
+      if (downgraded) {
+        serverEncrypted = true; // sends nothing in plain text meanwhile
+        throw new SyncError("downgrade", t("FORK_SYNC_ERR_DOWNGRADE"));
+      }
+      if (meta.encrypted && !settings.e2e) {
+        settings.e2e = true;
+        persist();
+      }
+
       if (meta.epoch !== settings.epoch) {
         // New server or server data was reset: start from zero. Pulling
         // everything and pushing everything is safe, the newer revision of
@@ -184,11 +200,6 @@ angular
 
       if (!meta.encrypted) {
         cryptoKey = null;
-        if (settings.key) {
-          delete settings.key;
-          persist();
-        }
-        apply(refreshStatus);
         return true;
       }
 
@@ -605,26 +616,77 @@ angular
         payload.verifier = await syncCrypto.makeVerifier(newKey);
       }
 
+      await resetServer(payload, newKey);
+    }
+
+    async function resetServer(payload, key) {
       const res = await request("reset", payload);
 
       settings.epoch = res.meta.epoch;
       settings.pullSeq = 0;
       settings.pushSeq = 0;
       knownRevs.clear();
-      if (newKey) {
+      settings.e2e = !!key;
+      if (key) {
         settings.key = {
           salt: payload.salt,
-          raw: await syncCrypto.exportKey(newKey),
+          raw: await syncCrypto.exportKey(key),
         };
       } else {
         delete settings.key;
       }
-      cryptoKey = newKey;
-      serverEncrypted = !!newKey;
+      cryptoKey = key;
+      serverEncrypted = !!key;
       persist();
       apply(refreshStatus);
 
       await syncNow();
+      // Everything is uploaded in encrypted form: the older backups in plain
+      // text (and the one made by the reset) must not stay behind.
+      if (key && lastState === "synced") {
+        await removePlainSnapshots();
+      }
+    }
+
+    // After a "downgrade": encrypt the server again with the known password.
+    // What lies there in plain text is not taken over, this device uploads
+    // its own state (other devices add theirs with their next sync).
+    async function resumeEncryption() {
+      const { meta } = await request("info");
+      if (meta.encrypted) {
+        return syncNow();
+      }
+      const key = await syncCrypto.importKey(settings.key.raw);
+      return resetServer(
+        {
+          epoch: meta.epoch,
+          encrypted: true,
+          salt: settings.key.salt,
+          verifier: await syncCrypto.makeVerifier(key),
+        },
+        key,
+      );
+    }
+
+    // After a "downgrade": the user has switched encryption off elsewhere.
+    function acceptPlain() {
+      delete settings.key;
+      delete settings.e2e;
+      cryptoKey = null;
+      persist();
+      apply(refreshStatus);
+      return syncNow();
+    }
+
+    // The key of this device, for files (backupFile.js) and as a way back
+    // into a locked budget (lock/). null without encryption.
+    async function encryptionKey() {
+      return settings.key
+        ? {
+            salt: settings.key.salt,
+            key: await syncCrypto.importKey(settings.key.raw),
+          }
+        : null;
     }
 
     // ------------------------------------------------------------ backups
@@ -668,8 +730,14 @@ angular
           docs: s.docs,
           created: new Date(s.created * 1000),
           extra: s.key.length > 10,
+          plain: s.encrypted === false,
         }));
       });
+    }
+
+    // Only backups the server can read; encrypted ones always stay.
+    function removePlainSnapshots() {
+      return request("snapshots_remove_plain").then((res) => res.removed);
     }
 
     function snapshotNow() {
@@ -691,13 +759,12 @@ angular
       });
     }
 
-    // One JSON file per budget, in the format of the normal backup export
-    // (importable via "Budget importieren").
-    async function downloadSnapshot(key, created) {
+    // The documents of a backup, one entry per budget, in the format of the
+    // normal backup export (importable via "Budget importieren").
+    async function snapshotBudgets(key) {
       const docs = await readSnapshot(key);
-      const stamp = $filter("date")(created, "yyyy-MM-dd HH-mm");
       const budgets = docs.filter((d) => d._id.indexOf("budget_") === 0);
-      for (const budget of budgets) {
+      return budgets.map((budget) => {
         const id = budget._id.slice(7);
         const own = docs.filter(
           (d) =>
@@ -705,14 +772,12 @@ angular
             d._id === `budget-opened_${id}` ||
             d._id.indexOf(`b_${id}_`) === 0,
         );
-        const list = [budget, ...own.filter((d) => d !== budget)];
-        const blob = new Blob([JSON.stringify(list, null, 2)], {
-          type: "text/plain;charset=utf-8",
-        });
-        fileSaver.saveAs(blob, `${budget.name} (Sicherung ${stamp}).json`);
-        await new Promise((r) => setTimeout(r, 400));
-      }
-      return budgets.length;
+        return {
+          id,
+          name: budget.name,
+          docs: [budget, ...own.filter((d) => d !== budget)],
+        };
+      });
     }
 
     async function restoreSnapshot(key) {
@@ -720,12 +785,18 @@ angular
       if (lastState !== "synced") {
         throw new SyncError("not_synced", status.message);
       }
-      const docs = await readSnapshot(key);
+      const saved = await readSnapshot(key);
       await snapshotNow();
 
       const pouch = db._pouch;
       const all = await pouch.allDocs({ include_docs: true });
       const current = new Map(all.rows.map((r) => [r.id, r.doc]));
+
+      // The lock of an existing budget stays as it is today: an old password
+      // must not come back, and restoring must not take the lock away.
+      const keepsLock = (id) =>
+        isLockId(id) && current.has(`budget_${lockBudgetId(id)}`);
+      const docs = saved.filter((d) => !keepsLock(d._id));
       const wanted = new Map(docs.map((d) => [d._id, d]));
       const strip = (d) => {
         const copy = { ...d };
@@ -742,7 +813,11 @@ angular
         writes.push(cur ? { ...doc, _rev: cur._rev } : doc);
       }
       for (const [id, cur] of current) {
-        if (!wanted.has(id) && id.indexOf("_design/") !== 0) {
+        if (
+          !wanted.has(id) &&
+          id.indexOf("_design/") !== 0 &&
+          !(keepsLock(id) && wanted.has(`budget_${lockBudgetId(id)}`))
+        ) {
           writes.push({ _id: id, _rev: cur._rev, _deleted: true });
         }
       }
@@ -773,7 +848,11 @@ angular
       listSnapshots,
       snapshotNow,
       setKeep,
-      downloadSnapshot,
+      removePlainSnapshots,
+      snapshotBudgets,
+      resumeEncryption,
+      acceptPlain,
+      encryptionKey,
       restoreSnapshot,
       get settings() {
         return { url: settings.url || "", password: settings.password || "" };

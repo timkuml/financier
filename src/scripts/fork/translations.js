@@ -134,7 +134,7 @@ const en = {
     "At least 8 characters, preferably much more. Keep it safe: without it the data on the server is useless. Data on your devices and your backups are not affected.",
   FORK_SYNC_ENCRYPT_ON: "Turn on encryption",
   FORK_SYNC_ENCRYPT_CONFIRM:
-    "Turn on encryption? This device syncs first, then uploads everything again, encrypted. Your other devices will ask for the password once.",
+    "Turn on encryption? This device syncs first, then uploads everything again, encrypted, and removes the unencrypted backups on the server. Your other devices will ask for the password once.",
   FORK_SYNC_ENCRYPT_ON_DONE: "Encryption is on.",
   FORK_SYNC_ENCRYPTED_OK: "Sync is encrypted. This device knows the password.",
   FORK_SYNC_ENCRYPT_OFF: "Turn off encryption",
@@ -159,8 +159,7 @@ const en = {
   FORK_BACKUP_EXTRA: "extra",
   FORK_BACKUP_DOCS: "{{count}} entries",
   FORK_BACKUP_DOWNLOAD: "Download",
-  FORK_BACKUP_DOWNLOAD_DONE:
-    "{{count}} file(s) downloaded. Import via “Import budget” on the start page.",
+  FORK_BACKUP_DOWNLOAD_DONE: "{{count}} file(s) downloaded.",
   FORK_BACKUP_RESTORE: "Restore",
   FORK_BACKUP_RESTORE_CONFIRM:
     "Reset all budgets to the state of {{date}}? The current state is backed up first. Other devices take it over on their next sync.",
@@ -173,6 +172,22 @@ const en = {
   FORK_BACKUP_EXPORT: "Own JSON export",
   FORK_BACKUP_EXPORT_HINT:
     "An independent copy outside the server, via “Export” in the sidebar. Recommended now and then, e.g. once a month.",
+  FORK_BACKUP_IMPORT_HINT:
+    "To read a file back in: start page → “+” tile → “Restore budget from file”. This always creates a new budget and never overwrites one.",
+  FORK_BACKUP_PLAIN: "not encrypted",
+  FORK_BACKUP_PLAIN_HINT:
+    "Some backups on the server are from before encryption and can be read there.",
+  FORK_BACKUP_PLAIN_REMOVE: "Remove unencrypted backups",
+  FORK_BACKUP_PLAIN_CONFIRM:
+    "Delete all unencrypted backups on the server? This can't be undone. Encrypted backups stay.",
+  FORK_BACKUP_PLAIN_DONE: "{{count}} unencrypted backup(s) removed.",
+  FORK_SYNC_ERR_DOWNGRADE: "Server says “not encrypted”, please check",
+  FORK_SYNC_DOWNGRADE_HINT:
+    "The server says that sync is not encrypted any more. Did you turn that off on another device? If not, someone else may have changed it. Until you decide, nothing is sent.",
+  FORK_SYNC_DOWNGRADE_RESUME: "Encrypt again",
+  FORK_SYNC_DOWNGRADE_ACCEPT: "Continue without encryption",
+  FORK_SYNC_DOWNGRADE_ACCEPT_CONFIRM:
+    "Continue without encryption? Your data is then readable on the server.",
   FORK_BACKUP_LAST_EXPORT: "Last export on this device",
   FORK_BACKUP_REMIND: "Remind me to export",
   FORK_BACKUP_REMIND_HINT:
@@ -339,7 +354,7 @@ const de = {
     "Mindestens 8 Zeichen, besser deutlich mehr. Gut aufheben: Ohne dieses Passwort sind die Daten auf dem Server unbrauchbar. Die Daten auf deinen Geräten und deine Backups betrifft das nicht.",
   FORK_SYNC_ENCRYPT_ON: "Verschlüsselung einschalten",
   FORK_SYNC_ENCRYPT_CONFIRM:
-    "Verschlüsselung einschalten? Erst wird abgeglichen, dann lädt dieses Gerät alles verschlüsselt neu hoch. Auf deinen anderen Geräten musst du danach einmal das Passwort eingeben.",
+    "Verschlüsselung einschalten? Erst wird abgeglichen, dann lädt dieses Gerät alles verschlüsselt neu hoch und entfernt die unverschlüsselten Sicherungen auf dem Server. Auf deinen anderen Geräten musst du danach einmal das Passwort eingeben.",
   FORK_SYNC_ENCRYPT_ON_DONE: "Verschlüsselung ist eingeschaltet.",
   FORK_SYNC_ENCRYPTED_OK:
     "Die Synchronisation ist verschlüsselt. Dieses Gerät kennt das Passwort.",
@@ -365,8 +380,7 @@ const de = {
   FORK_BACKUP_EXTRA: "zusätzlich",
   FORK_BACKUP_DOCS: "{{count}} Einträge",
   FORK_BACKUP_DOWNLOAD: "Herunterladen",
-  FORK_BACKUP_DOWNLOAD_DONE:
-    "{{count}} Datei(en) heruntergeladen. Import über „Budget importieren“ auf der Startseite.",
+  FORK_BACKUP_DOWNLOAD_DONE: "{{count}} Datei(en) heruntergeladen.",
   FORK_BACKUP_RESTORE: "Wiederherstellen",
   FORK_BACKUP_RESTORE_CONFIRM:
     "Alle Budgets auf den Stand vom {{date}} zurücksetzen? Der aktuelle Stand wird vorher gesichert. Die anderen Geräte übernehmen es beim nächsten Abgleich.",
@@ -380,6 +394,22 @@ const de = {
   FORK_BACKUP_EXPORT: "Eigener JSON-Export",
   FORK_BACKUP_EXPORT_HINT:
     "Eine unabhängige Kopie außerhalb des Servers, über „Exportieren“ in der Seitenleiste. Empfehlenswert ab und zu, z. B. einmal im Monat.",
+  FORK_BACKUP_IMPORT_HINT:
+    "Eine Datei wieder einlesen: Startseite → Kachel „+“ → „Budget aus einer Datei wiederherstellen“. Dabei entsteht immer ein neues Budget, es wird keins überschrieben.",
+  FORK_BACKUP_PLAIN: "unverschlüsselt",
+  FORK_BACKUP_PLAIN_HINT:
+    "Einige Sicherungen auf dem Server stammen aus der Zeit vor der Verschlüsselung und sind dort lesbar.",
+  FORK_BACKUP_PLAIN_REMOVE: "Unverschlüsselte Sicherungen entfernen",
+  FORK_BACKUP_PLAIN_CONFIRM:
+    "Alle unverschlüsselten Sicherungen auf dem Server löschen? Das lässt sich nicht rückgängig machen. Verschlüsselte Sicherungen bleiben.",
+  FORK_BACKUP_PLAIN_DONE: "{{count}} unverschlüsselte Sicherung(en) entfernt.",
+  FORK_SYNC_ERR_DOWNGRADE: "Server meldet „unverschlüsselt“, bitte prüfen",
+  FORK_SYNC_DOWNGRADE_HINT:
+    "Der Server meldet, dass die Synchronisation nicht mehr verschlüsselt ist. Hast du das auf einem anderen Gerät ausgeschaltet? Wenn nicht, hat es vielleicht jemand anderes geändert. Bis du entscheidest, wird nichts gesendet.",
+  FORK_SYNC_DOWNGRADE_RESUME: "Wieder verschlüsseln",
+  FORK_SYNC_DOWNGRADE_ACCEPT: "Ohne Verschlüsselung weitermachen",
+  FORK_SYNC_DOWNGRADE_ACCEPT_CONFIRM:
+    "Ohne Verschlüsselung weitermachen? Deine Daten sind dann auf dem Server lesbar.",
   FORK_BACKUP_LAST_EXPORT: "Letzter Export auf diesem Gerät",
   FORK_BACKUP_REMIND: "An den Export erinnern",
   FORK_BACKUP_REMIND_HINT:

@@ -296,6 +296,30 @@ function fs_prune(PDO $pdo): void
     }
 }
 
+function fs_snapshot_decode(string $data): ?array
+{
+    if (strpos($data, 'gz:') === 0) {
+        $data = (string)gzdecode((string)base64_decode(substr($data, 3)));
+    }
+    $snapshot = json_decode($data, true);
+    return is_array($snapshot) ? $snapshot : null;
+}
+
+// Ist die Sicherung verschlüsselt? Steht ganz am Anfang der Daten, darum
+// reichen die ersten Zeichen ($head). null = nicht erkennbar.
+function fs_snapshot_encrypted(string $head): ?bool
+{
+    if (strpos($head, 'gz:') === 0) {
+        $b64 = substr($head, 3);
+        $b64 = substr($b64, 0, strlen($b64) - strlen($b64) % 4);
+        $head = (string)@inflate_add(inflate_init(ZLIB_ENCODING_GZIP), (string)base64_decode($b64), ZLIB_SYNC_FLUSH);
+    }
+    if (preg_match('/^\{"meta":\{[^{}]*?"encrypted":(true|false)/', $head, $m) !== 1) {
+        return null;
+    }
+    return $m[1] === 'true';
+}
+
 function fs_valid_doc($doc): bool
 {
     return is_array($doc)
@@ -432,11 +456,12 @@ switch ($input['action']) {
         fs_reply(200, ['ok' => true, 'meta' => fs_meta($pdo)]);
 
     case 'snapshots':
-        $list = $pdo->query('SELECT day, created, docs FROM fs_snapshots ORDER BY created DESC, day DESC')->fetchAll();
+        $list = $pdo->query('SELECT day, created, docs, SUBSTR(data, 1, 4000) AS head FROM fs_snapshots ORDER BY created DESC, day DESC')->fetchAll();
         fs_reply(200, [
             'ok' => true,
             'snapshots' => array_map(function ($r) {
-                return ['key' => $r['day'], 'created' => (int)$r['created'], 'docs' => (int)$r['docs']];
+                return ['key' => $r['day'], 'created' => (int)$r['created'], 'docs' => (int)$r['docs'],
+                    'encrypted' => fs_snapshot_encrypted((string)$r['head'])];
             }, $list),
             'meta' => fs_meta($pdo),
         ]);
@@ -448,11 +473,27 @@ switch ($input['action']) {
         if ($data === false) {
             fs_fail(404, 'not_found', 'Sicherung nicht gefunden.');
         }
-        if (strpos($data, 'gz:') === 0) {
-            $data = gzdecode(base64_decode(substr($data, 3)));
+        fs_reply(200, ['ok' => true, 'snapshot' => fs_snapshot_decode($data)]);
+
+    case 'snapshots_remove_plain':
+        // Alte Sicherungen im Klartext entfernen, nachdem die Verschlüsselung an ist.
+        // Verschlüsselte und nicht eindeutig lesbare bleiben immer erhalten.
+        if (!fs_meta($pdo)['encrypted']) {
+            fs_fail(409, 'not_encrypted', 'Die Verschlüsselung ist nicht eingeschaltet.');
         }
-        $snapshot = json_decode($data, true);
-        fs_reply(200, ['ok' => true, 'snapshot' => $snapshot]);
+        $removed = 0;
+        $get = $pdo->prepare('SELECT data FROM fs_snapshots WHERE day = ?');
+        $drop = $pdo->prepare('DELETE FROM fs_snapshots WHERE day = ?');
+        foreach ($pdo->query('SELECT day FROM fs_snapshots')->fetchAll(PDO::FETCH_COLUMN) as $day) {
+            $get->execute([$day]);
+            $snapshot = fs_snapshot_decode((string)$get->fetchColumn());
+            $get->closeCursor();
+            if ($snapshot !== null && ($snapshot['meta']['encrypted'] ?? null) === false) {
+                $drop->execute([$day]);
+                $removed++;
+            }
+        }
+        fs_reply(200, ['ok' => true, 'removed' => $removed]);
 
     case 'snapshot_now':
         $pdo->beginTransaction();

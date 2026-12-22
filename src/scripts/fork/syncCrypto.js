@@ -39,7 +39,7 @@ function newSalt() {
   return toB64(crypto.getRandomValues(new Uint8Array(16)));
 }
 
-async function deriveKey(passphrase, saltB64) {
+async function deriveKey(passphrase, saltB64, iterations = ITERATIONS) {
   const base = await crypto.subtle.importKey(
     "raw",
     enc.encode(passphrase),
@@ -52,7 +52,7 @@ async function deriveKey(passphrase, saltB64) {
     {
       name: "PBKDF2",
       salt: fromB64(saltB64),
-      iterations: ITERATIONS,
+      iterations,
       hash: "SHA-256",
     },
     base,
@@ -116,6 +116,7 @@ async function checkVerifier(key, verifier) {
 }
 
 export default {
+  ITERATIONS,
   available,
   newSalt,
   deriveKey,
