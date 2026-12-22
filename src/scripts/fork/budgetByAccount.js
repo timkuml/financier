@@ -20,6 +20,8 @@
 // Moving, adding and renaming the groups themselves is disabled in account
 // mode, their order follows the sidebar.
 
+import "./renamePopup.scss";
+
 const STORAGE_KEY = "forkBudgetView";
 const bySort = (a, b) => a.sort - b.sort;
 

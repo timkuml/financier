@@ -13,15 +13,24 @@
     ></fork-category-account-select>
     <fork-category-done ng-if="forkCategory"></fork-category-done>
     <fork-category-hide ng-if="forkCategory"></fork-category-hide>
-    <button class="button button--primary" ng-disabled="!myNote">
-      <i class="fa fa-check"></i> {{'SAVE' | translate}}
-    </button>
-    <button
-      class="tooltip__delete button button--link-danger tooltip__delete--show"
-      type="button"
-      ng-click="remove()"
-    >
-      <i class="fa fa-minus-circle"></i> {{'DELETE_CATEGORY' | translate}}
-    </button>
+    <div class="fork-rename-buttons">
+      <button
+        class="button button--primary fork-rename-buttons__save"
+        ng-disabled="!myNote"
+      >
+        <i class="fa fa-check"></i> {{'SAVE' | translate}}
+      </button>
+      <button
+        class="button button--link-danger fork-rename-buttons__delete"
+        type="button"
+        ng-click="remove()"
+        title="{{'DELETE_CATEGORY' | translate}}"
+      >
+        <i class="fa fa-minus-circle"></i> {{'FORK_DELETE' | translate}}
+      </button>
+      <button class="button" type="button" ng-click="$broadcast('drop:close')">
+        {{'CLOSE' | translate}}
+      </button>
+    </div>
   </form>
 </div>

@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.91",
+    date: "2026-12-22 21:05",
+    changes: [
+      "Budget, Fenster beim Klick auf einen Kategorie- oder Gruppennamen: „Speichern“ geht über die ganze Breite, darunter „Löschen“ links und neu „Schließen“ rechts. Schließen verwirft den geänderten Namen und das geänderte Konto.",
+    ],
+  },
+  {
     version: "1.90",
     date: "2026-12-22 20:54",
     changes: [

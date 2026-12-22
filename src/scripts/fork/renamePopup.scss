@@ -1,0 +1,27 @@
+// Popup of a category name (directives/rename.html): "Speichern" over the
+// whole width, below it "Löschen" and "Schließen". Closing sits at the bottom
+// right, where one taps to get rid of the popup.
+.fork-rename-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 0.75em;
+
+  .button {
+    min-height: 34px;
+    white-space: nowrap;
+  }
+}
+
+.fork-rename-buttons__save {
+  grid-column: 1 / -1;
+}
+
+.fork-rename-buttons__delete {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+// darkMode.scss gives all buttons the light text color
+html.fork-dark .fork-rename-buttons .fork-rename-buttons__delete {
+  color: #ff6b63;
+}
