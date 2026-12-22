@@ -11,6 +11,7 @@
     <fork-category-account-select
       ng-if="forkCategory"
     ></fork-category-account-select>
+    <fork-category-done ng-if="forkCategory"></fork-category-done>
     <fork-category-hide ng-if="forkCategory"></fork-category-hide>
     <button class="button button--primary" ng-disabled="!myNote">
       <i class="fa fa-check"></i> {{'SAVE' | translate}}

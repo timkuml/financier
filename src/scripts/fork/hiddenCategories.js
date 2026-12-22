@@ -155,8 +155,9 @@ angular
   }))
 
   // On a group in budget.html: `fork-hidden-group="masterCategory"`.
-  // Not shown if it has categories and all of them are hidden and inactive.
-  .directive("forkHiddenGroup", (hiddenCategories) => ({
+  // Not shown if it has categories and all of them are hidden and inactive or
+  // done for this month (done/doneCategories.js).
+  .directive("forkHiddenGroup", (hiddenCategories, forkDone) => ({
     restrict: "A",
     link(scope, element, attrs) {
       scope.$watch(
@@ -172,7 +173,9 @@ angular
           const months = dbCtrl.months.slice(0, scope.budgetCtrl.showMonths);
 
           return group.categories.every(
-            (c) => !hiddenCategories.visible(br, c.id, months),
+            (c) =>
+              !hiddenCategories.visible(br, c.id, months) ||
+              forkDone.isGone(dbCtrl, c.id),
           );
         },
         (gone) => {

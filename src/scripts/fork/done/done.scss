@@ -1,0 +1,91 @@
+// "Erledigt für diesen Monat" in the budget view (doneCategories.js)
+@import "../../../styles/core/variables";
+
+.fork-category--gone-done {
+  display: none !important;
+}
+
+// Only gray text; the whole text is the button.
+.fork-done-toggle {
+  align-self: flex-start;
+  flex: none;
+  padding: 0.5em 8px;
+  border: 0;
+  background: none;
+  color: #999;
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.fork-category--done {
+  .budget__category-label,
+  .budget__month-cell--display,
+  .budget__month-cell--input {
+    opacity: 0.45;
+  }
+
+  .budget__category-name > span::before {
+    font-family: FontAwesome;
+    content: "\f00c"; // fa-check
+    margin-right: 0.4em;
+    font-size: 0.85em;
+  }
+}
+
+.fork-done-settings__add {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  // easier to hit
+  .fork-done-toggle {
+    padding-top: 0.8em;
+    padding-bottom: 0.8em;
+  }
+
+  // The swiped row leaves on the right.
+  .budget__tbody.overflowable {
+    overflow-x: hidden;
+  }
+
+  .fork-done-swipe {
+    position: relative;
+    transition: transform 180ms ease; // SLIDE in rows/swipeRow.js
+
+    &.fork-done-swipe--moving,
+    &.fork-done-swipe--moving .fork-done-swipe__button {
+      transition: none;
+    }
+  }
+
+  .fork-done-swipe__button {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    padding: 0;
+    border: 0;
+    background: $dark-primary;
+    color: $white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+    transition: width 180ms ease;
+
+    span {
+      display: block;
+      width: 104px; // BUTTON in rows/swipeRow.js
+      margin-left: auto;
+      padding: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
+
+  // Far enough: letting go acts at once.
+  .fork-done-swipe__button--full {
+    filter: brightness(0.8);
+  }
+}

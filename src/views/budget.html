@@ -177,6 +177,7 @@
         </div>
       </div>
     </div>
+    <fork-done-toggle></fork-done-toggle>
     <div
       class="budget__tbody overflowable"
       ng-sortable="masterCategorySortable"
@@ -257,6 +258,7 @@
             ng-repeat="category in masterCategory.categories track by category.id"
             ng-class="{'budget__month-row--last': $last}"
             fork-hidden-category="category.id"
+            fork-done-category="category"
           >
             <div
               class="budget__td budget__month-row budget__category-label"

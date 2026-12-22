@@ -14,12 +14,12 @@
 
 import { isPhone } from "../mobileRows.js";
 
-const START = 10; // px until a move counts as a swipe
-const EDGE = 16; // px; left edge of the screen belongs to the "back" gesture
-const BUTTON = 104; // px, width of the opened button (swipeRow.scss)
-const FULL = 0.6; // of the row width: act at once
+export const START = 10; // px until a move counts as a swipe
+export const EDGE = 16; // px; left edge of the screen belongs to the "back" gesture
+export const BUTTON = 104; // px, width of the opened button (swipeRow.scss)
+export const FULL = 0.6; // of the row width: act at once
 const LONG_PRESS = 500; // ms
-const SLIDE = 180; // ms, see swipeRow.scss
+export const SLIDE = 180; // ms, see swipeRow.scss
 
 // What the button does: CSS class -> label
 const LABELS = {

@@ -55,6 +55,7 @@ angular
       displayPrefs,
       accountGroups,
       hiddenCategories,
+      forkDone,
       forkVersion,
       $scope,
     ) {
@@ -120,6 +121,12 @@ angular
 
       this.hiddenCategories = loadHidden();
 
+      // Categories "Automatisch erledigt" (done/doneCategories.js)
+      const loadAutoDone = () =>
+        Object.keys((budgetRecord && budgetRecord.data.autoDone) || {});
+
+      this.autoDone = loadAutoDone();
+
       this.showCategory = (index) => {
         this.hiddenCategories.splice(index, 1);
       };
@@ -164,6 +171,7 @@ angular
           budgetRecord,
           this.hiddenCategories.map((c) => c.id),
         );
+        forkDone.applyAuto(budgetRecord, this.autoDone);
         $scope.$broadcast(SAVE_EVENT); // open import rule
 
         // The save is a native PouchDB promise: $q.when brings the result
@@ -177,6 +185,7 @@ angular
               accountGroups.groups(budgetRecord),
             );
             this.hiddenCategories = loadHidden();
+            this.autoDone = loadAutoDone();
             showSaved();
           });
       };

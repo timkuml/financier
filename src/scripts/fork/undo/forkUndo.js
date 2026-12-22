@@ -18,6 +18,7 @@ import "./undoTranslations.js";
 import { isLockId } from "../lock/lockId.js";
 import toast from "../toast.js";
 import { isPhone } from "../mobileRows.js";
+import { doneChange } from "../done/doneLogic.js";
 import { createSteps, same, toText } from "./undoSteps.js";
 
 const isTextField = (el) =>
@@ -164,7 +165,7 @@ angular
         writing.add(done);
       }
 
-      // "Gelöscht · Rückgängig" after deleting, swiping a flag and changing several
+      // "Gelöscht · Rückgängig" after deleting, marking a category as done, swiping a flag and changing several
       // transactions at once.
       let announcing = null;
       function announce(step) {
@@ -178,7 +179,8 @@ angular
             const { count, kind } = summary(step);
             if (
               steps.done[steps.done.length - 1] === step &&
-              (kind === "DELETED" ||
+              ((doneOf(step) || {}).kind === "DONE" ||
+                kind === "DELETED" ||
                 (isPhone() && kind.endsWith("FLAGGED")) ||
                 (count > 1 && kind !== "CREATED"))
             ) {
@@ -196,6 +198,14 @@ angular
       }
 
       // -------------------------------------------------------- wording
+
+      // Was only a category marked as done, brought back or automated?
+      function doneOf(step) {
+        const entry = step.docs.get(`budget_${budgetId}`);
+        return entry && step.docs.size === 1 && entry.before && entry.after
+          ? doneChange(JSON.parse(entry.before), JSON.parse(entry.after))
+          : null;
+      }
 
       // The transactions of a step; both sides of a transfer count once.
       function summary(step) {
@@ -293,6 +303,11 @@ angular
           return `${t("FORK_UNDO_AMOUNT", {
             name: category ? category.name : "",
           })} ${t("FORK_UNDO_CHANGED")}`;
+        }
+        const done = doneOf(step);
+        if (done && dbCtrl.categories[done.id]) {
+          const { name } = dbCtrl.categories[done.id];
+          return `${t("FORK_UNDO_CATEGORY", { name })} ${t(`FORK_UNDO_DONE_${done.kind}`)}`;
         }
         return `${t("FORK_UNDO_SETTINGS")} ${t("FORK_UNDO_CHANGED")}`;
       }

@@ -16,6 +16,7 @@ import "./accountGroups.js";
 import "./budgetByAccount.js";
 import "./accountPickers.js";
 import "./hiddenCategories.js";
+import "./done/doneCategories.js";
 import "./displayPrefs.js";
 import "./settings.js";
 import "./sync.js";

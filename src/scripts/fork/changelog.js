@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.86",
+    date: "2026-12-22 19:40",
+    changes: [
+      "Budget: Kategorien lassen sich für den laufenden Monat als erledigt ausblenden, am iPhone mit Wischen nach rechts, überall über den Kategorienamen. Oben blendet „6 erledigte einblenden“ sie grau mit Haken wieder ein. Im Minus kommen sie von selbst zurück, im neuen Monat sind alle wieder da. Summen bleiben gleich.",
+      "„Jeden Monat automatisch erledigt“ pro Kategorie (Kategoriename oder Einstellungen › Ordnung): erledigt, sobald im Monat etwas gebucht ist und genau 0 übrig sind.",
+    ],
+  },
+  {
     version: "1.85",
     date: "2026-12-22",
     changes: [

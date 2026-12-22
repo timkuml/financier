@@ -201,6 +201,18 @@
           </section>
 
           <section class="settings__section">
+            <h2 class="settings__heading">{{'FORK_DONE_AUTO' | translate}}</h2>
+            <p class="settings__hint">
+              {{'FORK_DONE_AUTO_SETTINGS_HINT' | translate}}
+            </p>
+
+            <fork-done-settings
+              ids="settingsCtrl.autoDone"
+              db-ctrl="dbCtrl"
+            ></fork-done-settings>
+          </section>
+
+          <section class="settings__section">
             <h2 class="settings__heading">{{'FORK_RULES' | translate}}</h2>
             <p class="settings__hint">{{'FORK_RULES_HINT' | translate}}</p>
 
