@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.84",
+    date: "2026-12-22 18:50",
+    changes: [
+      "iPhone: Die Reiter in den Einstellungen nutzen die ganze Breite und stehen in zwei statt drei Zeilen.",
+    ],
+  },
+  {
     version: "1.83",
     date: "2026-12-22 18:48",
     changes: [

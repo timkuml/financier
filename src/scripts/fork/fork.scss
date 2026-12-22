@@ -50,6 +50,28 @@
   font-weight: 500;
 }
 
+// iPhone: two rows of three over the whole width. The active one is a closed
+// box, because only the lower row touches the line below the tabs.
+@media (max-width: 600px) {
+  .settings__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto; // "Versionshistorie" is the longest
+    margin: 0 -1.2em 0.6em;
+  }
+
+  .settings__tab {
+    border-bottom: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.5em 0.4em;
+    font-size: clamp(12px, 3.9vw, 1em); // small iPhones
+    white-space: nowrap;
+  }
+
+  .settings__tab--active {
+    border-color: $light-gray;
+  }
+}
+
 .settings__body {
   padding: 1.5em 2em 2em;
 }
