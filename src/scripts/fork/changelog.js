@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.87",
+    date: "2026-12-22 20:15",
+    changes: [
+      "Budget: Die erledigten Kategorien blendet jetzt ein umrandeter Knopf „8 sind erledigt“ mit Pfeil ein und aus. Er sitzt unter „Kategorien / Konten“, die Wolke ist dafür nach oben gerückt, die leere Zeile über der Liste ist weg.",
+    ],
+  },
+  {
     version: "1.86",
     date: "2026-12-22 19:40",
     changes: [

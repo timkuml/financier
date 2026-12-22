@@ -5,17 +5,99 @@
   display: none !important;
 }
 
-// Only gray text; the whole text is the button.
+// The free field left of the months, from top to bottom: sync cloud, switch
+// Kategorien/Konten, button "6 sind erledigt". The switch and the button hang
+// on the bottom edge; the room of the button stays free when nothing is done,
+// so nothing jumps.
+$month-selector: 32px; // row with the months, its left cell is empty
+$button: 26px;
+$switch: 24px;
+$gap: 5px;
+$strip: 40px; // yellow column header strip, the cell that holds both
+
+.budget__categories-label {
+  top: auto;
+  right: 0;
+  bottom: $gap;
+  left: 0;
+  flex-wrap: wrap;
+  gap: $gap 0;
+  width: calc(100% - 16px);
+  max-width: 180px;
+  margin: 0 auto;
+
+  fork-budget-view-switch {
+    flex: 1 1 60%; // too wide for one line with the button, also without "+"
+    height: $switch;
+  }
+
+  .fork-budget-switch {
+    flex: 1;
+  }
+
+  .fork-budget-switch__label {
+    flex: 1;
+    text-align: center;
+  }
+
+  .budget__add-master-category {
+    margin-right: 0;
+  }
+
+  fork-done-toggle {
+    flex: 0 0 100%;
+    height: $button;
+  }
+}
+
+// The cloud: centered between the top edge and the switch.
+.budget__category-label fork-sync-status {
+  position: absolute;
+  top: -$month-selector;
+  right: 0;
+  bottom: $button + $switch + 2 * $gap - $strip;
+  left: 0;
+  height: auto;
+}
+
 .fork-done-toggle {
-  align-self: flex-start;
-  flex: none;
-  padding: 0.5em 8px;
-  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px;
+  border: 1px solid #bbb;
+  border-radius: $button * 0.5;
   background: none;
-  color: #999;
+  color: #888;
   font: inherit;
-  font-size: 0.8em;
   cursor: pointer;
+
+  &:hover {
+    border-color: #999;
+  }
+}
+
+.fork-done-toggle--open {
+  background: #efefef;
+
+  .fork-done-toggle__arrow {
+    transform: rotate(90deg);
+  }
+}
+
+.budget__category-label .fork-done-toggle__text {
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fork-done-toggle__arrow {
+  font-size: 1.4em;
+  transition: 250ms ease transform;
 }
 
 .fork-category--done {
@@ -38,12 +120,6 @@
 }
 
 @media (max-width: 600px) {
-  // easier to hit
-  .fork-done-toggle {
-    padding-top: 0.8em;
-    padding-bottom: 0.8em;
-  }
-
   // The swiped row leaves on the right.
   .budget__tbody.overflowable {
     overflow-x: hidden;
