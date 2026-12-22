@@ -42,6 +42,7 @@ import "./clearAll.js";
 import "./transactionMath.js";
 import "./numpad.js"; // after transactionMath (both decorate transactionValue)
 import "./transactionLink.js";
+import "./outflowColumns.js";
 import "./mobileRows.js";
 import "./rows/rowActions.js";
 import "./rows/selectionBar.js";

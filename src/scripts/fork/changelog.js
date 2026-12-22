@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.92",
+    date: "2026-12-22 21:07",
+    changes: [
+      "Ausgaben-Popup im Budget: Leere Spalten (Zahlungsempfänger oder Notiz) werden ausgeblendet. Datum, Konto und Betrag sind schmal, die Notiz bekommt den restlichen Platz.",
+      "iPhone: Das Ausgaben-Popup nutzt die volle Bildschirmbreite.",
+    ],
+  },
+  {
     version: "1.91",
     date: "2026-12-22 21:05",
     changes: [
