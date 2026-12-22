@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.67",
+    date: "2026-12-22 08:35",
+    changes: [
+      "Grüne Scrollleisten: Grün ist jetzt der Hintergrund der Leiste, der verschiebbare Balken bleibt grau.",
+    ],
+  },
+  {
     version: "1.66",
     date: "2026-12-17 17:12",
     changes: [

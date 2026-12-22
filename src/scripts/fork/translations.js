@@ -20,7 +20,7 @@ const en = {
     "Upgrade and login links, offline warning, billing section on the start page.",
   TINTED_SCROLLBARS: "Green scroll bars",
   TINTED_SCROLLBARS_HINT:
-    "Scroll bars in the app green instead of gray, in light and dark mode.",
+    "Green background of the scroll bars, in light and dark mode.",
   DARK_MODE: "Dark mode",
   DARK_MODE_HINT:
     "Dark background, light text. Shown right away, kept after saving.",
@@ -194,7 +194,7 @@ const de = {
     "Upgrade- und Anmelde-Links, Offline-Warnung, Abschnitt „Abrechnung“ auf der Startseite.",
   TINTED_SCROLLBARS: "Grüne Scrollleisten",
   TINTED_SCROLLBARS_HINT:
-    "Scrollleisten in der App grün statt grau, im hellen und im dunklen Design.",
+    "Hintergrund der Scrollleisten grün statt grau, im hellen und im dunklen Design.",
   DARK_MODE: "Dunkles Design (Dark Mode)",
   DARK_MODE_HINT:
     "Dunkler Hintergrund, helle Schrift. Wirkt sofort beim Anklicken, bleibt nach „Speichern“.",
