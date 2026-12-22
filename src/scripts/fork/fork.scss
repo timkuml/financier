@@ -553,29 +553,44 @@ fork-transaction-filter {
   height: 15em;
 }
 
-// Column widths (see outflowColumns.js): date and amount only as wide as
-// needed, the account name a short start, payee and memo share the rest.
-// Columns by position: date, account, payee, memo, amount.
+// Column widths (see outflowColumns.js). Columns by position: date,
+// account, payee, memo, amount. Header and rows use the same px widths (em
+// would differ: the header has a smaller font), so the titles stay above
+// their columns. Date, account and amount are fixed; the free space goes to
+// the memo, without a memo to the payee, without both to the account.
+$fork-outflow-date: 84px;
+$fork-outflow-account: 104px;
+$fork-outflow-amount: 96px;
+
 .outflow-tip .account__tr {
   display: flex;
+  width: 100%;
 
   > .account__th,
   > .account__td {
+    box-sizing: border-box;
     width: auto;
     min-width: 0;
-    flex: 1 1 0;
   }
 
   > :nth-child(1) {
-    flex: 0 0 6.5em;
+    flex: 0 0 $fork-outflow-date;
   }
 
   > :nth-child(2) {
-    flex: 0 0 7em;
+    flex: 0 0 $fork-outflow-account;
+  }
+
+  > :nth-child(3) {
+    flex: 1 1 0;
+  }
+
+  > :nth-child(4) {
+    flex: 2 1 0;
   }
 
   > :nth-child(5) {
-    flex: 0 0 7em;
+    flex: 0 0 $fork-outflow-amount;
     text-align: right;
   }
 }
@@ -583,6 +598,12 @@ fork-transaction-filter {
 .outflow-tip.fork-outflow--no-payee .account__tr > :nth-child(3),
 .outflow-tip.fork-outflow--no-memo .account__tr > :nth-child(4) {
   display: none;
+}
+
+.outflow-tip.fork-outflow--no-payee.fork-outflow--no-memo
+  .account__tr
+  > :nth-child(2) {
+  flex-grow: 1;
 }
 
 // iPhone: the popover takes the whole screen width (8 px gap on each side,
@@ -601,15 +622,15 @@ fork-transaction-filter {
     }
 
     > :nth-child(1) {
-      flex-basis: 5.2em;
+      flex-basis: 72px;
     }
 
     > :nth-child(2) {
-      flex-basis: 5em;
+      flex-basis: 72px;
     }
 
     > :nth-child(5) {
-      flex-basis: 6.4em;
+      flex-basis: 84px;
     }
   }
 }

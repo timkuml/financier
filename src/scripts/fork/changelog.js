@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.93",
+    date: "2026-12-22 21:14",
+    changes: [
+      "Ausgaben-Popup im Budget: Spaltentitel stehen genau über ihren Spalten, „Datum“ ist ausgeschrieben. Die Zeilen füllen immer die ganze Breite, der Betrag steht rechts am Rand. Freien Platz bekommt die Notiz, ohne Notiz der Zahlungsempfänger, ohne beides der Kontoname.",
+    ],
+  },
+  {
     version: "1.92",
     date: "2026-12-22 21:07",
     changes: [
