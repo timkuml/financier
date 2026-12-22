@@ -201,6 +201,18 @@
   max-width: 20em;
 }
 
+.settings__flag-toggle {
+  margin-left: 0.5em;
+}
+
+// Hidden flag: greyed out row, the eye stays fully visible to undo it.
+.settings__flag--hidden {
+  .settings__flag-ribbon,
+  .settings__flag-input {
+    opacity: 0.35;
+  }
+}
+
 .settings__check {
   display: block;
   margin-bottom: 0.75em;

@@ -83,6 +83,7 @@ angular
       this.flags = flags;
       this.accountGroups = angular.copy(accountGroups.groups(budgetRecord));
       this.flagNames = flagNames.get(budgetRecord);
+      this.hiddenFlags = flagNames.hidden(budgetRecord);
       this.display = displayPrefs.get();
       this.saved = false;
 
@@ -168,9 +169,10 @@ angular
         // The save is a native PouchDB promise: $q.when brings the result
         // back into the digest, otherwise "Gespeichert" never shows up.
         return $q
-          .when(flagNames.save(budgetRecord, this.flagNames))
+          .when(flagNames.save(budgetRecord, this.flagNames, this.hiddenFlags))
           .then(() => {
             this.flagNames = flagNames.get(budgetRecord);
+            this.hiddenFlags = flagNames.hidden(budgetRecord);
             this.accountGroups = angular.copy(
               accountGroups.groups(budgetRecord),
             );

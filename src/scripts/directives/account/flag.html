@@ -1,7 +1,7 @@
 <div class="flag__options">
   <div
     class="flag__option"
-    ng-repeat="flag in flagCtrl.flags"
+    ng-repeat="flag in flagCtrl.flags | visibleFlags:dbCtrl.budgetRecord:forkCurrentFlag()"
     ng-click="submit(flag.color)"
     ng-style="{color: flag.color}"
   >

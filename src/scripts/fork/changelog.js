@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.82",
+    date: "2026-12-22",
+    changes: [
+      "Einstellungen › Ordnung: Neben jeder Markierung ein Auge. Ausgeblendete Markierungen sind dort ausgegraut und werden beim Setzen nicht mehr angeboten (Markierungs-Popup und „Flagge hinzufügen“ beim Wischen am iPhone). Buchungen, die sie schon haben, zeigen sie weiter, und im Filter bleiben alle wählbar. Gespeichert im Budget, reist also mit Sync und Backup.",
+    ],
+  },
+  {
     version: "1.81",
     date: "2026-12-22 18:25",
     changes: [

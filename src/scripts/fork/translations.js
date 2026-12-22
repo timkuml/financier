@@ -29,7 +29,9 @@ const en = {
     "Link to financier.io and version at the bottom of the start page.",
   FLAG_NAMES: "Flag names",
   FLAG_NAMES_HINT:
-    "Give each flag color its own meaning. Empty fields keep the color name.",
+    "Give each flag color its own meaning. Empty fields keep the color name. The eye hides a flag when setting flags; transactions that have it keep it.",
+  FLAG_HIDE: "Hide when setting flags",
+  FLAG_SHOW: "Show again",
   NO_FLAG: "None",
   CLEAR_ALL_TRANSACTIONS: "Clear all",
   UNCLEAR_ALL_TRANSACTIONS: "Unclear all",
@@ -258,7 +260,9 @@ const de = {
     "Link zu financier.io und Version unten auf der Startseite.",
   FLAG_NAMES: "Namen der Markierungen",
   FLAG_NAMES_HINT:
-    "Gib jeder Markierungsfarbe eine eigene Bedeutung. Leere Felder behalten den Farbnamen.",
+    "Gib jeder Markierungsfarbe eine eigene Bedeutung. Leere Felder behalten den Farbnamen. Mit dem Auge blendest du eine Markierung beim Setzen aus, Buchungen mit ihr behalten sie.",
+  FLAG_HIDE: "Beim Setzen ausblenden",
+  FLAG_SHOW: "Wieder anzeigen",
   NO_FLAG: "Keine",
   CLEAR_ALL_TRANSACTIONS: "Alle abgleichen",
   UNCLEAR_ALL_TRANSACTIONS: "Abgleich aufheben",

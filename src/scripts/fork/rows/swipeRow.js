@@ -6,6 +6,7 @@
 //   - unconfirmed imports: "Bestätigen"
 //   - others with a flag: "Flagge entfernen", in the color of the flag
 //   - others without: "Flagge hinzufügen", opens a popup with the flags
+//     (nothing at all when every flag is hidden in the settings)
 // - long press: starts selecting several (selectionBar.js)
 //
 // Upstream hook: fork-swipe-row on the repeated element around each row in
@@ -76,7 +77,12 @@ angular
         if (forkRowActions.canConfirm(list())) {
           return "confirm";
         }
-        return list()[0].flag ? "unflag" : "flag";
+        if (list()[0].flag) {
+          return "unflag";
+        }
+        return forkRowActions.canFlag(scope.dbCtrl.budgetRecord)
+          ? "flag"
+          : null;
       };
 
       const act = (event) =>
@@ -219,7 +225,8 @@ angular
             if (
               Math.abs(dy) > Math.abs(dx) ||
               (!side && forkSelection.multiple) ||
-              (direction > 0 && startX < EDGE)
+              (direction > 0 && startX < EDGE) ||
+              (!side && !actionFor(direction))
             ) {
               mode = null; // scrolling, or nothing to do on this side
               return;

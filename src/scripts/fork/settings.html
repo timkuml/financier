@@ -89,6 +89,7 @@
             <label
               class="settings__flag"
               ng-repeat="flag in settingsCtrl.flags"
+              ng-class="{'settings__flag--hidden': settingsCtrl.hiddenFlags[flag.color]}"
             >
               <div class="settings__flag-ribbon" ng-style="{color: flag.color}">
                 <div></div>
@@ -100,6 +101,17 @@
                 ng-model="settingsCtrl.flagNames[flag.color]"
                 placeholder="{{flag.label | translate}}"
               />
+              <button
+                type="button"
+                class="button button--link settings__group-button settings__flag-toggle"
+                ng-click="settingsCtrl.hiddenFlags[flag.color] = !settingsCtrl.hiddenFlags[flag.color]"
+                title="{{(settingsCtrl.hiddenFlags[flag.color] ? 'FLAG_SHOW' : 'FLAG_HIDE') | translate}}"
+              >
+                <i
+                  class="fa"
+                  ng-class="settingsCtrl.hiddenFlags[flag.color] ? 'fa-eye-slash' : 'fa-eye'"
+                ></i>
+              </button>
             </label>
           </section>
 

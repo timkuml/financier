@@ -7,8 +7,11 @@ angular
   .module("financier")
   .factory(
     "forkRowActions",
-    ($controller, $rootScope, forkImport, flags, ngDialog) => ({
+    ($controller, $rootScope, forkImport, flagNames, ngDialog) => ({
       canConfirm: (list) => list.some(forkImport.isUnconfirmed),
+
+      // False when every flag is hidden in the settings.
+      canFlag: (budgetRecord) => flagNames.visible(budgetRecord).length > 0,
 
       confirm(list) {
         forkImport.confirm(list);
@@ -24,7 +27,7 @@ angular
       // Asks which one; a tap next to the popup changes nothing.
       flag(list, budgetRecord) {
         const scope = $rootScope.$new(true);
-        scope.flags = flags;
+        scope.flags = flagNames.visible(budgetRecord);
         scope.budgetRecord = budgetRecord;
         ngDialog
           .openConfirm({
