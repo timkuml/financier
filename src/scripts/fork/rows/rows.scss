@@ -66,13 +66,19 @@ $selection-bottom: 25px;
     background: #d9302c;
   }
 
-  .fork-swipe__button--confirm {
+  .fork-swipe__button--confirm,
+  .fork-swipe__button--unflag {
     left: 0;
     background: $dark-primary;
 
     span {
       margin-left: auto;
     }
+  }
+
+  .fork-swipe__button--unflag {
+    background: #66717a; // unlike green for confirming; flags have any color
+    line-height: 1.25; // two lines
   }
 
   // Far enough: letting go acts at once.

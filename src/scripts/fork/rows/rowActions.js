@@ -11,6 +11,14 @@ angular
       $rootScope.$broadcast("account:deselectTransactions");
     },
 
+    canUnflag: (list) => list.some((transaction) => transaction.flag),
+
+    unflag(list) {
+      list.forEach((transaction) => {
+        transaction.flag = null;
+      });
+    },
+
     // The upstream code behind "Bearbeiten → Löschen", including its
     // questions about reconciled transactions and split transfers.
     remove(list, dbCtrl, event) {

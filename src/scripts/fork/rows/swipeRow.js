@@ -2,7 +2,8 @@
 //
 // - left: a short swipe shows the red "Löschen" to tap on, a long one
 //   deletes at once
-// - right (only unconfirmed imports): the same with "Bestätigen"
+// - right, unconfirmed imports: the same with "Bestätigen"
+// - right, others with a flag: the same with "Flagge entfernen"
 // - long press: starts selecting several (selectionBar.js)
 //
 // Upstream hook: fork-swipe-row on the repeated element around each row in
@@ -16,6 +17,13 @@ const BUTTON = 104; // px, width of the opened button (swipeRow.scss)
 const FULL = 0.6; // of the row width: act at once
 const LONG_PRESS = 500; // ms
 const SLIDE = 180; // ms, see swipeRow.scss
+
+// What the button does: CSS class -> label
+const LABELS = {
+  delete: "FORK_DELETE",
+  confirm: "FORK_CONFIRM",
+  unflag: "FORK_UNFLAG",
+};
 
 // The row that shows its button; any other touch closes it.
 let opened = null;
@@ -41,6 +49,7 @@ angular
       let row = null; // the touched .account__tr
       let button = null;
       let side = 0; // -1: swiped to the left, 1: to the right
+      let action = null; // key of LABELS
       let offset = 0;
       let startX = 0;
       let startY = 0;
@@ -49,12 +58,23 @@ angular
       let pressTimer = null;
       let swallowClick = false;
 
+      // Confirming comes first; the next swipe then removes the flag.
+      const actionFor = (direction) => {
+        if (direction < 0) {
+          return "delete";
+        }
+        if (forkRowActions.canConfirm(list())) {
+          return "confirm";
+        }
+        return forkRowActions.canUnflag(list()) ? "unflag" : null;
+      };
+
       const act = (event) =>
         scope.$apply(() => {
-          if (side < 0) {
+          if (action === "delete") {
             forkRowActions.remove(list(), scope.dbCtrl, event);
           } else {
-            forkRowActions.confirm(list());
+            forkRowActions[action](list());
           }
         });
 
@@ -69,6 +89,7 @@ angular
         wrap.classList.remove("fork-swipe");
         row = button = null;
         offset = side = 0;
+        action = null;
         if (opened === wrap) {
           opened = null;
         }
@@ -104,17 +125,14 @@ angular
 
       function begin(direction) {
         side = direction;
+        action = actionFor(direction);
         wrap.classList.add("fork-swipe");
         row.classList.add("fork-swipe__row", "fork-swipe__row--moving");
         button = document.createElement("button");
         button.type = "button";
-        button.className = `fork-swipe__button fork-swipe__button--moving fork-swipe__button--${
-          side < 0 ? "delete" : "confirm"
-        }`;
+        button.className = `fork-swipe__button fork-swipe__button--moving fork-swipe__button--${action}`;
         const label = document.createElement("span");
-        label.textContent = $translate.instant(
-          side < 0 ? "FORK_DELETE" : "FORK_CONFIRM",
-        );
+        label.textContent = $translate.instant(LABELS[action]);
         button.appendChild(label);
         button.addEventListener("click", (event) => {
           event.stopPropagation();
@@ -185,7 +203,7 @@ angular
               Math.abs(dy) > Math.abs(dx) ||
               (!side && forkSelection.multiple) ||
               (direction > 0 &&
-                (startX < EDGE || !forkRowActions.canConfirm(list())))
+                (startX < EDGE || (!side && !actionFor(direction))))
             ) {
               mode = null; // scrolling, or nothing to do on this side
               return;

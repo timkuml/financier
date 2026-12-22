@@ -17,6 +17,7 @@ const en = {
   FORK_UNDO_DELETED: "deleted",
   FORK_UNDO_CHANGED: "changed",
   FORK_UNDO_CONFIRMED: "confirmed",
+  FORK_UNDO_UNFLAGGED: "without flag",
 };
 
 const de = {
@@ -38,6 +39,7 @@ const de = {
   FORK_UNDO_DELETED: "gelöscht",
   FORK_UNDO_CHANGED: "geändert",
   FORK_UNDO_CONFIRMED: "bestätigt",
+  FORK_UNDO_UNFLAGGED: "ohne Flagge",
 };
 
 angular.module("financier").config(($translateProvider) => {

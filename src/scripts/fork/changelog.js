@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.78",
+    date: "2026-12-22 17:20",
+    changes: [
+      "iPhone: Hat eine Buchung eine Flagge, entfernt Wischen nach rechts sie: kurz wischen zeigt den Knopf, weit wischen entfernt sie sofort, mit „Rückgängig“. Bei unbestätigten Importen wird zuerst bestätigt, beim nächsten Wischen geht die Flagge weg.",
+    ],
+  },
+  {
     version: "1.77",
     date: "2026-12-22 15:53",
     changes: [

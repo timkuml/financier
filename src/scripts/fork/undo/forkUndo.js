@@ -163,7 +163,7 @@ angular
         writing.add(done);
       }
 
-      // "Gelöscht · Rückgängig" after deleting and after changing several
+      // "Gelöscht · Rückgängig" after deleting, removing a flag and changing several
       // transactions at once.
       let announcing = null;
       function announce(step) {
@@ -177,7 +177,9 @@ angular
             const { count, kind } = summary(step);
             if (
               steps.done[steps.done.length - 1] === step &&
-              (kind === "DELETED" || (count > 1 && kind !== "CREATED"))
+              (kind === "DELETED" ||
+                kind === "UNFLAGGED" ||
+                (count > 1 && kind !== "CREATED"))
             ) {
               step.closed = true;
               toast.show(describe(step), {
@@ -221,6 +223,19 @@ angular
           (before.forkImport || {}).unconfirmed &&
           !(after.forkImport || {}).unconfirmed;
 
+        // Only the flag was taken away, nothing else changed.
+        const unflagged = ({ before, after }) =>
+          before &&
+          after &&
+          before.flag &&
+          !after.flag &&
+          Object.keys({ ...before, ...after }).every(
+            (key) =>
+              key === "flag" ||
+              key === "_rev" ||
+              angular.equals(before[key], after[key]),
+          );
+
         let kind = "CHANGED";
         if (list.length) {
           if (list.every((t) => !t.before)) {
@@ -229,6 +244,8 @@ angular
             kind = "DELETED";
           } else if (list.every(confirmed)) {
             kind = "CONFIRMED";
+          } else if (list.every(unflagged)) {
+            kind = "UNFLAGGED";
           }
         }
         return { count: list.length, kind, first: list[0] };
