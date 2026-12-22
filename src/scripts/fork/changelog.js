@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.80",
+    date: "2026-12-22 17:59",
+    changes: [
+      "Fehler behoben: Am iPhone war der Strich einer neuen Flagge erst nach dem Scrollen oder Neuladen zu sehen. Er erscheint und verschwindet jetzt sofort, auch bei „Rückgängig“.",
+    ],
+  },
+  {
     version: "1.79",
     date: "2026-12-22 17:40",
     changes: [

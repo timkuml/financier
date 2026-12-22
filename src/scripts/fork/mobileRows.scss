@@ -260,7 +260,16 @@ $fork-account-cell: ".account__td--large:not(.account__td--payee):not(.account__
       margin: 0;
       padding: 0;
       color: transparent; // no flag: no stripe (ng-style sets the color)
-      background: linear-gradient(to right, currentColor 5px, transparent 5px);
+
+      // Not a gradient with currentColor: Safari does not repaint that when
+      // the color changes, the stripe only appeared after scrolling.
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 5px;
+        background-color: currentColor;
+      }
 
       div {
         display: none;
