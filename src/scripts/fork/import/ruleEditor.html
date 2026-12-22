@@ -1,0 +1,39 @@
+<div class="fork-rules__editor">
+  <label>
+    <span>{{'FORK_RULES_TEXT' | translate}}</span>
+    <input
+      type="text"
+      class="form__textarea"
+      maxlength="100"
+      ng-model="rulesUi.draft.text"
+    />
+  </label>
+  <label>
+    <span>{{'CATEGORY' | translate}}</span>
+    <select
+      class="form__textarea"
+      ng-model="rulesUi.draft.category"
+      ng-options="c.id as c.name group by c.group for c in rulesUi.categories"
+    >
+      <option value="">{{'FORK_IMPORT_ACCOUNT' | translate}}</option>
+    </select>
+  </label>
+  <div class="fork-rules__actions">
+    <button
+      type="button"
+      class="button button--link-danger"
+      ng-click="rulesUi.remove()"
+    >
+      <i class="fa fa-trash-o"></i>
+      {{(rulesUi.draft.isNew ? 'CANCEL' : 'FORK_DELETE') | translate}}
+    </button>
+    <button
+      type="button"
+      class="button button--primary"
+      ng-disabled="!rulesUi.complete()"
+      ng-click="rulesUi.done()"
+    >
+      <i class="fa fa-check"></i> {{'FORK_RULES_DONE' | translate}}
+    </button>
+  </div>
+</div>

@@ -72,24 +72,101 @@ $fork-unconfirmed-stripe: mix($blue-hover, $white, 22%);
   cursor: default;
 }
 
-// Settings: list of rules
-.fork-rules__row {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  margin-bottom: 0.5em;
+// "Speichern + Regel": question for the search text
+.fork-rule-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 16px; // keeps iOS from zooming in
+}
+
+// Settings: rules grouped by category (rulesSettings.js)
+.fork-rules {
+  --fork-rules-line: #{$light-gray};
+  --fork-rules-muted: #707070;
+
+  max-width: 36em;
 
   input,
   select {
-    flex: 1;
-    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 16px; // keeps iOS from zooming in
   }
 }
 
+.fork-rules__search {
+  margin-bottom: 1em;
+}
+
+.fork-rules__group {
+  margin-bottom: 1.2em;
+}
+
+.fork-rules__category {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid $primary;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.fork-rules__count {
+  font-weight: normal;
+  color: var(--fork-rules-muted);
+}
+
+.fork-rules__rule {
+  border-bottom: 1px solid var(--fork-rules-line);
+}
+
+.fork-rules__rule--new {
+  margin-bottom: 0.8em;
+  border-top: 1px solid var(--fork-rules-line);
+}
+
+.fork-rules__row {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fork-rules__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .fork-rules__hits {
-  min-width: 2.5em;
-  text-align: right;
-  color: #888;
+  color: var(--fork-rules-muted);
+}
+
+.fork-rules__editor {
+  display: grid;
+  gap: 0.8em;
+  padding: 0.4em 0 1em;
+
+  label > span {
+    display: block;
+    margin-bottom: 0.2em;
+    font-size: 0.85em;
+    color: var(--fork-rules-muted);
+  }
+}
+
+.fork-rules__actions {
+  display: flex;
+  justify-content: space-between;
 }
 
 @media (max-width: 600px) {

@@ -26,6 +26,8 @@ angular.module("financier").factory("forkImportRules", ($q, uuid) => {
   return {
     get: (budgetRecord) => angular.copy(stored(budgetRecord)),
 
+    isUsable: (text) => !!normalize(text),
+
     newRule: (text = "", category = null) => ({
       id: uuid(),
       text,
@@ -60,6 +62,25 @@ angular.module("financier").factory("forkImportRules", ($q, uuid) => {
         const known = current.find((r) => r.id === rule.id);
         return { ...rule, hits: known ? known.hits : rule.hits };
       });
+    },
+
+    // Changed or new rule, WITHOUT saving. Replaces another rule with the
+    // same text. Returns false if nothing is different.
+    replace(budgetRecord, rule) {
+      const rules = this.get(budgetRecord);
+      const known = rules.find((r) => r.id === rule.id);
+      if (
+        known &&
+        known.text === rule.text.trim() &&
+        known.category === rule.category
+      ) {
+        return false;
+      }
+      const others = rules.filter(
+        (r) => r.id !== rule.id && normalize(r.text) !== normalize(rule.text),
+      );
+      this.apply(budgetRecord, [...others, rule]);
+      return true;
     },
 
     // New rule, or a new category for the rule with the same text.

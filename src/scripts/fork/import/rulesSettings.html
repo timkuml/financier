@@ -1,0 +1,62 @@
+<div class="fork-rules">
+  <input
+    type="search"
+    class="form__textarea fork-rules__search"
+    ng-if="rulesUi.count > 9 || rulesUi.search"
+    placeholder="{{'FORK_RULES_SEARCH' | translate}}"
+    ng-model="rulesUi.search"
+    ng-change="rulesUi.refresh()"
+  />
+
+  <p class="settings__hint" ng-if="rulesUi.search && !rulesUi.groups.length">
+    {{'FORK_RULES_NONE' | translate}}
+  </p>
+
+  <div class="fork-rules__group" ng-repeat="group in rulesUi.groups">
+    <h3 class="fork-rules__category">
+      <span>{{group.name}}</span>
+      <span class="fork-rules__count">{{group.rules.length}}</span>
+    </h3>
+
+    <div
+      class="fork-rules__rule"
+      ng-repeat="rule in group.rules track by rule.id"
+    >
+      <button
+        type="button"
+        class="fork-rules__row"
+        aria-expanded="{{rulesUi.draft.id === rule.id}}"
+        ng-click="rulesUi.toggle(rule)"
+      >
+        <span class="fork-rules__text">{{rule.text}}</span>
+        <span class="fork-rules__hits" title="{{'FORK_RULES_HITS' | translate}}"
+          >{{rule.hits}}×</span
+        >
+        <i
+          class="fa"
+          ng-class="rulesUi.draft.id === rule.id ? 'fa-angle-up' : 'fa-angle-down'"
+        ></i>
+      </button>
+
+      <div
+        ng-if="rulesUi.draft.id === rule.id"
+        ng-include="'fork/ruleEditor.html'"
+      ></div>
+    </div>
+  </div>
+
+  <div
+    class="fork-rules__rule fork-rules__rule--new"
+    ng-if="rulesUi.draft.isNew"
+    ng-include="'fork/ruleEditor.html'"
+  ></div>
+
+  <button
+    type="button"
+    class="button button--link"
+    ng-if="!rulesUi.draft.isNew"
+    ng-click="rulesUi.add()"
+  >
+    <i class="fa fa-plus"></i> {{'FORK_RULES_ADD' | translate}}
+  </button>
+</div>

@@ -35,6 +35,7 @@ import "./transactionFilter.js";
 import "./import/importRules.js";
 import "./import/forkImport.js";
 import "./import/importUi.js";
+import "./import/rulesSettings.js";
 import "./clearAll.js";
 import "./transactionMath.js";
 import "./numpad.js"; // after transactionMath (both decorate transactionValue)

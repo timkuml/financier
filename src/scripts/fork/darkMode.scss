@@ -437,6 +437,11 @@ html.fork-dark {
     color: $light-primary;
   }
 
+  .fork-rules {
+    --fork-rules-line: #{$dark-line};
+    --fork-rules-muted: #{$dark-muted};
+  }
+
   .settings__hint,
   .settings__check-hint,
   .settings__locked-hint,

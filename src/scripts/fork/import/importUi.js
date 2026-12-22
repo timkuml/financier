@@ -9,6 +9,7 @@
 
 import "./import.scss";
 import importUiHtml from "./importUi.html?raw";
+import ruleDialogHtml from "./ruleDialog.html?raw";
 
 // How long a result without open points stays visible.
 const RESULT_MS = 12000;
@@ -181,9 +182,9 @@ angular
     },
   }))
 
-  // "Speichern + Regel": saves the transaction and remembers its text with
-  // its category for the next imports.
-  .directive("forkSaveRule", (forkImport, forkImportRules) => ({
+  // "Speichern + Regel": shows the search text, then saves the transaction and
+  // remembers the text with its category for the next imports.
+  .directive("forkSaveRule", (ngDialog, forkImport, forkImportRules) => ({
     restrict: "A",
     template: "{{'FORK_SAVE_RULE' | translate}}",
     link(scope, element) {
@@ -206,12 +207,43 @@ angular
         if (!usable()) {
           return;
         }
-        scope.$apply(() => {
-          const rule = [text(), editor.category];
-          editor.submit(); // throws if something is missing
-          scope.accountCtrl.stopEditing();
-          forkImportRules.add(scope.dbCtrl.budgetRecord, ...rule);
-        });
+        scope.$apply(openDialog);
       });
+
+      function openDialog() {
+        const { dbCtrl, accountCtrl } = scope;
+        const { category } = editor;
+        const dialogScope = scope.$new();
+
+        const ruleDialog = (dialogScope.ruleDialog = {
+          text: text(),
+          category: dbCtrl.getCategoryName(category, editor.date),
+          ready: () => forkImportRules.isUsable(ruleDialog.text),
+          submit() {
+            if (!ruleDialog.ready()) {
+              return;
+            }
+            dialog.close();
+            editor.submit(); // throws if something is missing
+            accountCtrl.stopEditing();
+            forkImportRules.add(dbCtrl.budgetRecord, ruleDialog.text, category);
+          },
+        });
+
+        const dialog = ngDialog.open({
+          template: ruleDialogHtml,
+          scope: dialogScope,
+          className: "ngdialog-theme-default modal fork-rule-dialog",
+          // A click that reaches the document would close the editor. Not
+          // with $element.on(): ngDialog unbinds that before it closes.
+          controller: [
+            "$element",
+            function ($element) {
+              $element[0].addEventListener("click", (e) => e.stopPropagation());
+            },
+          ],
+        });
+        dialog.closePromise.then(() => dialogScope.$destroy());
+      }
     },
   }));

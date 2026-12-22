@@ -215,11 +215,18 @@ const en = {
   FORK_SAVE_RULE: "Save + rule",
   FORK_RULES: "Import rules",
   FORK_RULES_HINT:
-    "If the text of an imported booking contains the search text, it gets the category. The number shows how often a rule was used.",
+    "If the text of an imported booking contains the search text, it gets the category. One word is enough, upper and lower case do not matter. If several rules match, the longest text wins. The number shows how often a rule was used.",
   FORK_RULES_TEXT: "Search text",
   FORK_RULES_HITS: "Hits",
   FORK_RULES_ADD: "Add rule",
   FORK_RULES_NEXT_MONTH: "Income for next month",
+  FORK_RULES_SEARCH: "Search rules",
+  FORK_RULES_NONE: "No rule found.",
+  FORK_RULES_NO_CATEGORY: "Category no longer exists",
+  FORK_RULES_DONE: "Done",
+  FORK_RULE_DIALOG_HINT:
+    "Bookings with this text get the category “{{category}}” when imported:",
+  FORK_RULE_DIALOG_TIP: "One word is enough, e.g. just the name of the shop.",
   FORK_FILTER_TEXT: "Search",
   FORK_FILTER_DIRECTION: "Direction",
 };
@@ -441,11 +448,19 @@ const de = {
   FORK_SAVE_RULE: "Speichern + Regel",
   FORK_RULES: "Import-Regeln",
   FORK_RULES_HINT:
-    "Enthält der Text einer importierten Buchung den Suchtext, bekommt sie die Kategorie. Die Zahl zeigt, wie oft die Regel gegriffen hat.",
+    "Steht der Suchtext irgendwo im Text einer importierten Buchung, bekommt sie die Kategorie. Ein Wort reicht, Groß- und Kleinschreibung ist egal. Passen mehrere Regeln, gewinnt der längste Suchtext. Die Zahl zeigt, wie oft die Regel gegriffen hat.",
   FORK_RULES_TEXT: "Suchtext",
   FORK_RULES_HITS: "Treffer",
   FORK_RULES_ADD: "Regel hinzufügen",
   FORK_RULES_NEXT_MONTH: "Einkommen für nächsten Monat",
+  FORK_RULES_SEARCH: "Regeln durchsuchen",
+  FORK_RULES_NONE: "Keine Regel gefunden.",
+  FORK_RULES_NO_CATEGORY: "Kategorie gibt es nicht mehr",
+  FORK_RULES_DONE: "Fertig",
+  FORK_RULE_DIALOG_HINT:
+    "Buchungen mit diesem Text bekommen beim Import die Kategorie „{{category}}“:",
+  FORK_RULE_DIALOG_TIP:
+    "Ein Wort reicht, zum Beispiel nur der Name des Geschäfts.",
   FORK_FILTER_TEXT: "Suche",
   FORK_FILTER_DIRECTION: "Richtung",
 };

@@ -1,0 +1,27 @@
+<h2>{{'FORK_SAVE_RULE' | translate}}</h2>
+
+<form ng-submit="ruleDialog.submit()" autocomplete="off">
+  <p
+    translate="FORK_RULE_DIALOG_HINT"
+    translate-values="{category: ruleDialog.category}"
+  ></p>
+
+  <input
+    type="text"
+    class="form__textarea"
+    maxlength="100"
+    aria-label="{{'FORK_RULES_TEXT' | translate}}"
+    ng-model="ruleDialog.text"
+  />
+
+  <p class="settings__hint">{{'FORK_RULE_DIALOG_TIP' | translate}}</p>
+
+  <footer>
+    <button class="primary" type="submit" ng-disabled="!ruleDialog.ready()">
+      {{'SAVE' | translate}}
+    </button>
+    <button type="button" ng-click="closeThisDialog()">
+      {{'CANCEL' | translate}}
+    </button>
+  </footer>
+</form>

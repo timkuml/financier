@@ -6,6 +6,7 @@
 // and can only be edited from within a budget.
 
 import settingsHtml from "./settings.html?raw";
+import { SAVE_EVENT } from "./import/rulesSettings.js";
 
 // Start page version: header with a way back to the budgets, same tabs.
 const globalSettingsHtml = `
@@ -54,8 +55,6 @@ angular
       displayPrefs,
       accountGroups,
       hiddenCategories,
-      forkImportRules,
-      $translate,
       forkVersion,
       $scope,
     ) {
@@ -120,44 +119,6 @@ angular
 
       this.hiddenCategories = loadHidden();
 
-      // Import rules (import/importRules.js) and the categories to choose.
-      this.importRules = forkImportRules.get(budgetRecord);
-
-      this.addRule = () => {
-        this.importRules.push(forkImportRules.newRule());
-      };
-
-      const loadRuleCategories = () => {
-        const dbCtrl = $scope.dbCtrl;
-        if (!budgetRecord || !dbCtrl) {
-          return [];
-        }
-        const income = $translate.instant("FORK_FILTER_INCOME");
-        return Object.keys(dbCtrl.masterCategories)
-          .map((id) => dbCtrl.masterCategories[id])
-          .sort((a, b) => a.sort - b.sort)
-          .reduce(
-            (list, master) =>
-              list.concat(
-                master.categories.map((c) => ({
-                  id: c.id,
-                  name: c.name,
-                  group: master.name,
-                })),
-              ),
-            [
-              { id: "income", name: income, group: income },
-              {
-                id: "incomeNextMonth",
-                name: $translate.instant("FORK_RULES_NEXT_MONTH"),
-                group: income,
-              },
-            ],
-          );
-      };
-
-      this.ruleCategories = loadRuleCategories();
-
       this.showCategory = (index) => {
         this.hiddenCategories.splice(index, 1);
       };
@@ -202,7 +163,7 @@ angular
           budgetRecord,
           this.hiddenCategories.map((c) => c.id),
         );
-        forkImportRules.apply(budgetRecord, this.importRules);
+        $scope.$broadcast(SAVE_EVENT); // open import rule
 
         // The save is a native PouchDB promise: $q.when brings the result
         // back into the digest, otherwise "Gespeichert" never shows up.
@@ -214,7 +175,6 @@ angular
               accountGroups.groups(budgetRecord),
             );
             this.hiddenCategories = loadHidden();
-            this.importRules = forkImportRules.get(budgetRecord);
             showSaved();
           });
       };

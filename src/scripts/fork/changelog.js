@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.81",
+    date: "2026-12-22 18:25",
+    changes: [
+      "Import-Regeln: nach Kategorie gruppiert und alphabetisch, der ganze Suchtext ist lesbar. Antippen klappt eine Regel zum Bearbeiten oder Löschen auf, „Fertig“ und „Löschen“ speichern sofort. Ab 10 Regeln gibt es ein Suchfeld.",
+      "„Speichern + Regel“ zeigt den Suchtext vor dem Speichern, damit du ihn kürzen kannst. Ein Wort reicht.",
+    ],
+  },
+  {
     version: "1.80",
     date: "2026-12-22 17:59",
     changes: [
