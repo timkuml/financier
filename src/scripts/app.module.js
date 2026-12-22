@@ -290,11 +290,15 @@ financier.config(
         abstract: true,
         template: "<ui-view></ui-view>",
         resolve: {
-          myBudget: function (db, $stateParams) {
-            return db.budget($stateParams.budgetId);
+          // Fork: a locked budget asks first (fork/lock/lockScreen.js).
+          unlockedDb: function (db, forkLockScreen, $stateParams) {
+            return forkLockScreen.require($stateParams.budgetId).then(() => db);
           },
-          budgetRecord: function (db, $stateParams, $state) {
-            return db.budgets.get($stateParams.budgetId).catch((e) => {
+          myBudget: function (unlockedDb, $stateParams) {
+            return unlockedDb.budget($stateParams.budgetId);
+          },
+          budgetRecord: function (unlockedDb, $stateParams, $state) {
+            return unlockedDb.budgets.get($stateParams.budgetId).catch((e) => {
               if (e.status === 404) {
                 return $state.go("404");
               }
@@ -302,14 +306,16 @@ financier.config(
               throw e;
             });
           },
-          budgetOpenedRecord: function (db, $stateParams, $state) {
-            return db.budgetsOpened.get($stateParams.budgetId).catch((e) => {
-              if (e.status === 404) {
-                return $state.go("404");
-              }
+          budgetOpenedRecord: function (unlockedDb, $stateParams, $state) {
+            return unlockedDb.budgetsOpened
+              .get($stateParams.budgetId)
+              .catch((e) => {
+                if (e.status === 404) {
+                  return $state.go("404");
+                }
 
-              throw e;
-            });
+                throw e;
+              });
           },
         },
         onEnter: ($rootScope, budgetRecord) => {

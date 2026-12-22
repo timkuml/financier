@@ -8,7 +8,16 @@ angular
   .module("financier")
   .controller(
     "userCtrl",
-    function ($rootScope, $scope, User, db, ngDialog, $timeout, $state) {
+    function (
+      $rootScope,
+      $scope,
+      User,
+      db,
+      ngDialog,
+      $timeout,
+      $state,
+      forkLock,
+    ) {
       $rootScope.loaded = true;
       this.loadingSubscription = true;
 
@@ -170,6 +179,8 @@ angular
             className:
               "ngdialog-theme-default ngdialog-theme-default--danger modal",
           })
+          .then(() => db.budgets.all())
+          .then((budgets) => forkLock.confirmAll(budgets)) // fork/lock
           .then(removeLocalData);
       };
 

@@ -1,4 +1,5 @@
 import moment from "moment";
+import { CANCELLED } from "../fork/files/passwordDialog.js";
 import accountRemoveHasTransactionsHtml from "../../views/modal/accountRemoveHasTransactions.html?raw";
 import createAccountHtml from "../../views/modal/createAccount.html?raw";
 
@@ -31,6 +32,7 @@ angular
       $translate,
       $filter,
       backup,
+      forkLock,
     ) {
       const that = this;
 
@@ -55,21 +57,34 @@ angular
 
       this.allMonths = manager.months;
 
+      // Exporting a locked budget needs its password (fork/lock).
+      const confirmed = (fn) =>
+        forkLock
+          .confirm(budgetId)
+          .then(fn)
+          .catch((error) => {
+            if (error !== CANCELLED) {
+              throw error;
+            }
+          });
+
       this.export = () => {
-        exportCsv.create({
-          transactions: Object.keys(this.manager.transactions).map(
-            (id) => this.manager.transactions[id],
-          ),
-          accounts: this.accounts,
-          masterCategories: this.masterCategories,
-          categories: this.categories,
-          payees: this.payees,
-          currencySymbol: this.currencySymbol,
-          currencyDigits: this.currencyDigits,
-          months: this.manager.months,
-          budgetName: this.budgetRecord.name,
-          budgetRecord: this.budgetRecord,
-        });
+        return confirmed(() =>
+          exportCsv.create({
+            transactions: Object.keys(this.manager.transactions).map(
+              (id) => this.manager.transactions[id],
+            ),
+            accounts: this.accounts,
+            masterCategories: this.masterCategories,
+            categories: this.categories,
+            payees: this.payees,
+            currencySymbol: this.currencySymbol,
+            currencyDigits: this.currencyDigits,
+            months: this.manager.months,
+            budgetName: this.budgetRecord.name,
+            budgetRecord: this.budgetRecord,
+          }),
+        );
       };
 
       this.getTransactionHeight = (trans) => {
@@ -210,7 +225,7 @@ angular
       };
 
       this.backup = () => {
-        return backup.backup(budgetRecord.id);
+        return confirmed(() => backup.backup(budgetRecord.id));
       };
 
       this.collapsed = {

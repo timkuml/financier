@@ -1,0 +1,152 @@
+<section class="settings__section fork-lock-settings">
+  <h2 class="settings__heading">{{'FORK_LOCK' | translate}}</h2>
+  <p class="settings__hint">{{'FORK_LOCK_HINT' | translate}}</p>
+
+  <p class="settings__locked-hint" ng-if="!lock.hasBudget">
+    <i class="fa fa-lock"></i> {{'FORK_LOCK_IN_BUDGET' | translate}}
+  </p>
+
+  <div ng-if="lock.loaded">
+    <p ng-if="lock.current">
+      <i class="fa fa-lock"></i>
+      {{(lock.current.kind === 'code' ? 'FORK_LOCK_ON_CODE' :
+      'FORK_LOCK_ON_PASSWORD') | translate}}
+    </p>
+
+    <form
+      ng-if="lock.form || !lock.current"
+      ng-init="lock.form || lock.openForm()"
+      ng-submit="lock.save()"
+      autocomplete="off"
+    >
+      <div class="fork-lock-settings__kinds">
+        <label>
+          <input
+            type="radio"
+            name="kind"
+            value="code"
+            ng-model="lock.form.kind"
+            ng-change="lock.kindChanged()"
+          />
+          {{'FORK_CODE' | translate}}
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="kind"
+            value="password"
+            ng-model="lock.form.kind"
+            ng-change="lock.kindChanged()"
+          />
+          {{'FORK_PASSWORD' | translate}}
+        </label>
+      </div>
+      <label class="fork-sync-settings__field">
+        <span
+          >{{(lock.form.kind === 'code' ? 'FORK_LOCK_NEW_CODE' :
+          'FORK_LOCK_NEW_PASSWORD') | translate}}</span
+        >
+        <input
+          type="password"
+          class="form__textarea"
+          ng-model="lock.form.secret"
+          ng-trim="false"
+          fork-numeric="lock.form.kind === 'code'"
+          autocomplete="new-password"
+        />
+      </label>
+      <label class="fork-sync-settings__field">
+        <span>{{'FORK_PASSWORD_REPEAT' | translate}}</span>
+        <input
+          type="password"
+          class="form__textarea"
+          ng-model="lock.form.again"
+          ng-trim="false"
+          fork-numeric="lock.form.kind === 'code'"
+          autocomplete="new-password"
+        />
+      </label>
+      <p
+        class="fork-sync-settings__message fork-sync-settings__message--error"
+        ng-if="lock.differs()"
+      >
+        {{'FORK_PASSWORD_DIFFERS' | translate}}
+      </p>
+      <p class="settings__hint">
+        {{(lock.canReset ? 'FORK_LOCK_CAN_RESET' : 'FORK_LOCK_CANNOT_RESET') |
+        translate}}
+      </p>
+      <div class="fork-sync-settings__buttons">
+        <button
+          type="submit"
+          class="button button--primary"
+          ng-disabled="!lock.ready() || lock.busy"
+        >
+          <i class="fa fa-lock"></i>
+          {{(lock.current ? 'SAVE' : 'FORK_LOCK_SET') | translate}}
+        </button>
+        <button
+          type="button"
+          class="button button--link"
+          ng-if="lock.current"
+          ng-click="lock.form = null"
+        >
+          {{'CANCEL' | translate}}
+        </button>
+      </div>
+    </form>
+
+    <label class="fork-sync-settings__field">
+      <span>{{'FORK_LOCK_AFTER' | translate}}</span>
+      <select
+        class="form__textarea"
+        ng-model="lock.minutes"
+        ng-options="time.minutes as time.label for time in lock.times"
+        ng-change="lock.saveMinutes()"
+        ng-disabled="lock.busy"
+      ></select>
+    </label>
+
+    <div ng-if="lock.current && !lock.form">
+      <label class="settings__check" ng-if="lock.biometricsAvailable">
+        <input
+          type="checkbox"
+          ng-model="lock.biometricsOn"
+          ng-change="lock.toggleBiometrics()"
+          ng-disabled="lock.busy"
+        />
+        {{'FORK_LOCK_BIOMETRICS' | translate: {name: lock.biometrics} }}
+        <span class="settings__check-hint">
+          {{'FORK_LOCK_BIOMETRICS_HINT' | translate}}
+        </span>
+      </label>
+
+      <div class="fork-sync-settings__buttons">
+        <button
+          type="button"
+          class="button button--link"
+          ng-click="lock.openForm()"
+          ng-disabled="lock.busy"
+        >
+          <i class="fa fa-key"></i> {{'FORK_LOCK_CHANGE' | translate}}
+        </button>
+        <button
+          type="button"
+          class="button button--link-danger"
+          ng-click="lock.remove()"
+          ng-disabled="lock.busy"
+        >
+          <i class="fa fa-unlock"></i> {{'FORK_LOCK_REMOVE' | translate}}
+        </button>
+      </div>
+    </div>
+
+    <p
+      class="fork-sync-settings__message"
+      ng-class="{'fork-sync-settings__message--error': lock.error}"
+      ng-if="lock.message"
+    >
+      {{lock.message}}
+    </p>
+  </div>
+</section>

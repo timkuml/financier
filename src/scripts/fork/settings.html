@@ -264,6 +264,15 @@
     </div>
 
     <div
+      class="settings__panel settings__panel--lock"
+      ng-if="settingsCtrl.tab === 'lock'"
+    >
+      <fork-lock-settings
+        budget-record="settingsCtrl.budgetRecord"
+      ></fork-lock-settings>
+    </div>
+
+    <div
       class="settings__panel settings__panel--history"
       ng-show="settingsCtrl.tab === 'history'"
     >

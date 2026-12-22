@@ -1,0 +1,111 @@
+// Lock screen (lockScreen.js) and its settings (lockSettings.js).
+@import "../../../styles/core/variables";
+
+// Nothing behind the lock can be seen or reached with the tab key.
+html.fork-locked body > *:not(.fork-lock) {
+  visibility: hidden !important;
+
+  * {
+    visibility: hidden !important;
+  }
+}
+
+.fork-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 1000001; // above the loading screen (index.html)
+  display: flex;
+  justify-content: center;
+  // upper third: the iPhone keyboard covers the lower half
+  padding: calc(env(safe-area-inset-top) + 12vh) 24px 24px;
+  overflow-y: auto;
+  background: linear-gradient($primary, $dark-primary);
+  color: $white;
+  text-align: center;
+
+  html.fork-dark & {
+    background: #1b2219;
+  }
+}
+
+.fork-lock__box {
+  width: 100%;
+  max-width: 300px;
+}
+
+.fork-lock__icon {
+  font-size: 2.6em;
+}
+
+.fork-lock__name {
+  min-height: 1.5em;
+  margin: 0.3em 0 0.8em;
+  font-size: 1.5em;
+  font-weight: 300;
+}
+
+.fork-lock .fork-lock__input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: $white;
+  color: $dark-gray;
+  font-size: 18px;
+  text-align: center;
+}
+
+.fork-lock__error {
+  margin: 0.6em 0 0;
+  font-weight: 700;
+}
+
+.fork-lock__button {
+  width: 100%;
+  height: 46px;
+  margin-top: 10px;
+  border: 2px solid $white;
+  border-radius: 6px;
+  background: none;
+  color: $white;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.fork-lock__button--primary {
+  border-color: transparent;
+  background: rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+}
+
+.fork-lock__link {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: $white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fork-lock-settings {
+  input[type="password"],
+  select {
+    max-width: 20em;
+    font-size: 16px; // keeps iOS from zooming in
+  }
+}
+
+.fork-lock-settings__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.5em;
+  margin-bottom: 0.8em;
+}

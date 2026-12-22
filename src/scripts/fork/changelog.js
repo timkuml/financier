@@ -8,6 +8,16 @@
 
 export default [
   {
+    version: "1.74",
+    date: "2026-12-22 14:40",
+    changes: [
+      "Neuer Reiter „Sperre“ in den Einstellungen eines Budgets: Zahlencode oder Passwort, gefragt bei jedem Öffnen und nach einstellbarer Zeit ohne Nutzung. Gilt auf allen Geräten.",
+      "Exportieren, Löschen und Ändern der Sperre gehen nur mit Code oder Passwort.",
+      "Face ID / Touch ID lässt sich pro Gerät einschalten.",
+      "Vergessen? Das Passwort für die Verschlüsselung hebt die Sperre auf.",
+    ],
+  },
+  {
     version: "1.73",
     date: "2026-12-22 14:39",
     changes: [

@@ -65,6 +65,7 @@ angular
         { id: "order", label: "SETTINGS_TAB_ORDER", icon: "fa-list" },
         { id: "sync", label: "SETTINGS_TAB_SYNC", icon: "fa-refresh" },
         { id: "backup", label: "SETTINGS_TAB_BACKUP", icon: "fa-archive" },
+        { id: "lock", label: "FORK_LOCK", icon: "fa-lock" },
         { id: "history", label: "SETTINGS_TAB_HISTORY", icon: "fa-history" },
       ];
       this.tab = lastTab;
@@ -77,6 +78,7 @@ angular
 
       // false on the start page: "Ordnung" is read-only there.
       this.hasBudget = !!budgetRecord;
+      this.budgetRecord = budgetRecord; // for the tab "Sperre"
 
       this.version = forkVersion;
       this.flags = flags;

@@ -72,7 +72,7 @@ angular
   ])
   .directive(
     "forkBackupSettings",
-    (forkSync, forkExportReminder, forkBackupFile) => ({
+    (forkSync, forkExportReminder, forkBackupFile, forkLock) => ({
       restrict: "E",
       scope: {},
       template: backupSettingsHtml,
@@ -128,7 +128,7 @@ angular
             () =>
               $q.when(forkSync.snapshotBudgets(snap.key)).then((budgets) => {
                 const date = $filter("date")(snap.created, "yyyy-MM-dd HH-mm");
-                return $q.when().then(() =>
+                return forkLock.confirmAll(budgets).then(() =>
                   forkBackupFile.save(
                     budgets.map(({ name, docs }) => ({
                       name: `${name} (Sicherung ${date})`,

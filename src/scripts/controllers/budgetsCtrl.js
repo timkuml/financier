@@ -14,6 +14,7 @@ angular
       $http,
       db,
       ngDialog,
+      forkLock,
     ) {
       this.budgets = myBudgets;
       this.budgetsOpened = myBudgetsOpened;
@@ -98,7 +99,14 @@ angular
         removingBudget = budget;
       };
 
-      this.remove = (budget) => {
+      // A locked budget can only be deleted with its password (fork/lock).
+      this.remove = (budget) =>
+        forkLock.confirm(budget.id, budget.name).then(
+          () => removeBudget(budget),
+          () => {}, // cancelled
+        );
+
+      const removeBudget = (budget) => {
         const recordsToRemove = [db.budget(budget.id).remove()];
 
         if (this.budgetsOpened[budget.id]) {

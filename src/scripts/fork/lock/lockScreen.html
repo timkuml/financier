@@ -1,0 +1,85 @@
+<div class="fork-lock" role="dialog" aria-modal="true">
+  <div class="fork-lock__box">
+    <i class="fa fa-lock fork-lock__icon"></i>
+    <h1 class="fork-lock__name">{{screen.name}}</h1>
+
+    <form
+      ng-if="!screen.forgotten"
+      ng-submit="screen.submit()"
+      autocomplete="off"
+    >
+      <input
+        type="password"
+        class="fork-lock__input"
+        ng-model="screen.value"
+        ng-trim="false"
+        fork-numeric="screen.numeric"
+        placeholder="{{(screen.numeric ? 'FORK_CODE' : 'FORK_PASSWORD') | translate}}"
+        autocomplete="new-password"
+      />
+      <p class="fork-lock__error" ng-if="screen.error">{{screen.error}}</p>
+      <button
+        type="submit"
+        class="fork-lock__button fork-lock__button--primary"
+        ng-disabled="!screen.value || screen.busy"
+      >
+        {{'FORK_LOCK_OPEN' | translate}}
+      </button>
+      <button
+        type="button"
+        class="fork-lock__button"
+        ng-if="screen.biometrics"
+        ng-click="screen.useBiometrics()"
+      >
+        {{screen.biometrics}}
+      </button>
+      <button
+        type="button"
+        class="fork-lock__link"
+        ng-click="screen.forgotten = true; screen.error = ''"
+      >
+        {{'FORK_LOCK_FORGOTTEN' | translate}}
+      </button>
+    </form>
+
+    <form
+      ng-if="screen.forgotten"
+      ng-submit="screen.reset()"
+      autocomplete="off"
+    >
+      <p>
+        {{(screen.canReset ? 'FORK_LOCK_RESET_HINT' : 'FORK_LOCK_NO_RESET') |
+        translate}}
+      </p>
+      <div ng-if="screen.canReset">
+        <input
+          type="password"
+          class="fork-lock__input"
+          ng-model="screen.passphrase"
+          ng-trim="false"
+          placeholder="{{'FORK_SYNC_KEY' | translate}}"
+          autocomplete="new-password"
+        />
+        <p class="fork-lock__error" ng-if="screen.error">{{screen.error}}</p>
+        <button
+          type="submit"
+          class="fork-lock__button fork-lock__button--primary"
+          ng-disabled="!screen.passphrase || screen.busy"
+        >
+          {{'FORK_LOCK_RESET' | translate}}
+        </button>
+      </div>
+      <button
+        type="button"
+        class="fork-lock__link"
+        ng-click="screen.forgotten = false; screen.error = ''"
+      >
+        {{'CANCEL' | translate}}
+      </button>
+    </form>
+
+    <button type="button" class="fork-lock__link" ng-click="screen.leave()">
+      <i class="fa fa-home"></i> {{'FORK_HOME' | translate}}
+    </button>
+  </div>
+</div>
