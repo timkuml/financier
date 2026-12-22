@@ -232,6 +232,7 @@ angular
           (open) => {
             if (open) {
               f.groups = categoryGroups();
+              f.flags = offeredFlags();
             }
           },
         );
@@ -267,6 +268,27 @@ angular
 
         f.categoryCount = () =>
           selected(service.state.criteria.categories).length;
+
+        // Flags hidden in the settings only if a transaction of this account
+        // (all of them, not just the filtered ones) has it, or if it is
+        // selected already, so it can be deselected.
+        function offeredFlags() {
+          const keep = {};
+          (scope.transactions || []).forEach((t) => {
+            if (t.flag) {
+              keep[t.flag] = true;
+            }
+          });
+          const chosen = service.state.criteria.flags;
+          const visible = flagNames.visible(dbCtrl.budgetRecord);
+
+          return flags.filter(
+            (flag) =>
+              visible.indexOf(flag) !== -1 ||
+              keep[flag.color] ||
+              chosen[flag.color],
+          );
+        }
 
         // Category groups sorted like the budget; hidden categories only if
         // they are selected already.

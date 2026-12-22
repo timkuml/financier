@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.85",
+    date: "2026-12-22",
+    changes: [
+      "Filter der Kontoansicht: Ausgeblendete Markierungen fehlen auch dort, außer das offene Konto (bzw. „Alle Konten“) hat eine Buchung mit ihr. Eine schon gewählte Markierung bleibt sichtbar, damit man sie abwählen kann.",
+    ],
+  },
+  {
     version: "1.84",
     date: "2026-12-22 18:50",
     changes: [
