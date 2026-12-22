@@ -105,9 +105,9 @@ angular
         aria-expanded="{{done.showing}}"
         title="{{(done.showing ? 'FORK_DONE_HIDE' : 'FORK_DONE_SHOW') | translate}}"
       >
-        <i class="fa fa-check"></i>
-        <span class="fork-done-toggle__text">{{(count() === 1 ? 'FORK_DONE_ONE' : 'FORK_DONE_COUNT') | translate : {count: count()} }}</span>
         <i class="fa fa-angle-right fork-done-toggle__arrow"></i>
+        <span class="fork-done-toggle__text">{{(count() === 1 ? 'FORK_DONE_ONE' : 'FORK_DONE_COUNT') | translate : {count: count()} }}</span>
+        <i class="fa fa-check"></i>
       </button>`,
     link(scope) {
       scope.done = forkDone.state;

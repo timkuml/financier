@@ -1,4 +1,4 @@
-// Undo and redo arrows left and right of the budget name (forkUndo.js).
+// Undo and redo arrows on the right of the budget name (forkUndo.js).
 @import "../../../styles/core/variables";
 
 .app-view__title {
@@ -14,6 +14,11 @@
   fork-undo {
     flex: none;
     display: flex;
+  }
+
+  // Distance to the edge, on the iPhone to the "F".
+  fork-undo[direction="redo"] {
+    margin-right: 0.5rem;
   }
 }
 

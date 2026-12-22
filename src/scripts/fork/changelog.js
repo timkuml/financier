@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.88",
+    date: "2026-12-22 20:50",
+    changes: [
+      "Kopfzeile: „Zurück“ und „Vor“ stehen jetzt nebeneinander rechts vom Namen des Budgets, mit Abstand zum „F“.",
+      "Budget: Im Knopf „8 sind erledigt“ sitzt der Pfeil jetzt links und der Haken rechts.",
+    ],
+  },
+  {
     version: "1.87",
     date: "2026-12-22 20:15",
     changes: [
