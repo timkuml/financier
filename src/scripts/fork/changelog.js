@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.71",
+    date: "2026-12-22 14:27",
+    changes: [
+      "iPhone: Buchung nach links wischen zeigt „Löschen“, weit durchgezogen löscht sofort. Bei unbestätigten Importen genauso nach rechts mit „Bestätigen“.",
+      "iPhone: Sobald eine Buchung markiert ist, ersetzt eine Auswahlleiste die Aktionsleiste: Weitere markieren, Bestätigen, Löschen, Abwählen. Langes Drücken startet das Markieren mehrerer direkt.",
+    ],
+  },
+  {
     version: "1.70",
     date: "2026-12-22 14:27",
     changes: [

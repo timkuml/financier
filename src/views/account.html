@@ -161,6 +161,7 @@
       <fork-clear-all></fork-clear-all>
       <fork-focus-transaction></fork-focus-transaction>
       <fork-mobile-rows></fork-mobile-rows>
+      <fork-selection-bar></fork-selection-bar>
     </div>
   </div>
   <fork-filter-panel></fork-filter-panel>
@@ -255,6 +256,7 @@
   >
     <div
       ng-repeat="transaction in displayedTransactions track by transaction.id"
+      fork-swipe-row="transaction"
     >
       <div
         class="account__tr"

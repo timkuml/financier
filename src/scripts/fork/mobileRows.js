@@ -17,6 +17,8 @@ import "./mobileRows.scss";
 const PHONE_QUERY = "(max-width: 600px)";
 const CARD_HEIGHT = 52;
 
+export const isPhone = () => window.matchMedia(PHONE_QUERY).matches;
+
 // CSS variable name -> translation key
 const LABELS = {
   account: "ACCOUNT",

@@ -1,0 +1,164 @@
+// iPhone rows: swiping (swipeRow.js), selection bar (selectionBar.js), trash
+// can in the edit popup (deleteTransaction.js).
+@import "../../../styles/core/variables";
+
+.fork-selection,
+.fork-delete-transaction {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  // ---- Swiping ----
+  // Swiping is for the rows, not for going back a page.
+  html {
+    overscroll-behavior-x: none;
+  }
+
+  .account__tbody--striped .account__tr {
+    // long press: no text selection, no iOS callout
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .fork-swipe {
+    position: relative;
+    flex-shrink: 0; // with overflow: hidden it would lose its height
+    overflow: hidden;
+  }
+
+  .fork-swipe__row {
+    transition: transform 180ms ease; // SLIDE in swipeRow.js
+
+    &.fork-swipe__row--moving {
+      transition: none;
+    }
+  }
+
+  .fork-swipe__button {
+    position: absolute;
+    top: 0;
+    height: 52px; // card height, mobileRows.scss
+    padding: 0;
+    border: 0;
+    color: $white;
+    font: inherit;
+    font-weight: 700;
+    overflow: hidden;
+    transition: width 180ms ease;
+
+    &.fork-swipe__button--moving {
+      transition: none;
+    }
+
+    span {
+      display: block;
+      width: 104px; // BUTTON in swipeRow.js
+      text-align: center;
+    }
+  }
+
+  .fork-swipe__button--delete {
+    right: 0;
+    background: #d9302c;
+  }
+
+  .fork-swipe__button--confirm {
+    left: 0;
+    background: $dark-primary;
+
+    span {
+      margin-left: auto;
+    }
+  }
+
+  // Far enough: letting go acts at once.
+  .fork-swipe__button--full {
+    filter: brightness(0.8);
+  }
+
+  // ---- Selection bar ----
+  fork-selection-bar {
+    display: block;
+    flex: 1;
+  }
+
+  // It takes the place of the other buttons.
+  .account__tr:has(> fork-selection-bar > .fork-selection)
+    > :not(fork-selection-bar) {
+    display: none;
+  }
+
+  .fork-selection {
+    display: flex;
+    width: calc(100vw - 2px);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    line-height: 19px; // as high as the action row
+    white-space: nowrap;
+
+    button {
+      padding: 3px 0 4px;
+      border: 0;
+      background: none;
+      color: var(--fork-selection, #{$primary});
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .fork-selection__delete {
+      color: #d9302c;
+    }
+  }
+
+  .fork-selection__count {
+    font-weight: 700;
+  }
+
+  // ---- Edit popup: trash can, order of the buttons ----
+  .account__transaction-editor {
+    .fork-delete-transaction {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin-left: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: $white;
+      color: #d9302c;
+      font-size: 1.4em;
+    }
+
+    // room for C and trash can
+    .account__tr:has(.fork-delete-transaction) > .account__td--flag {
+      margin-right: 96px;
+    }
+
+    .account__editing-buttons {
+      flex-wrap: wrap;
+    }
+
+    // Speichern alone in the first row (new: with "+ weitere"), below it
+    // "Speichern + Regel" and "Abbrechen".
+    .account__editing-button {
+      flex: 1 0 calc(50% - 4px);
+      margin: 0;
+    }
+
+    .account__editing-button:first-child:not(:has(~ .fork-save-more)) {
+      flex-basis: 100%;
+    }
+
+    .fork-save-rule {
+      order: 1;
+    }
+
+    .fork-cancel {
+      order: 2;
+    }
+  }
+}

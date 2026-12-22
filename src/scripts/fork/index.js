@@ -32,6 +32,9 @@ import "./transactionMath.js";
 import "./numpad.js"; // after transactionMath (both decorate transactionValue)
 import "./transactionLink.js";
 import "./mobileRows.js";
+import "./rows/rowActions.js";
+import "./rows/selectionBar.js";
+import "./rows/swipeRow.js";
 import "./accountHeader.js";
 import "./longPress.js";
 import "./mobileMenu.js";
