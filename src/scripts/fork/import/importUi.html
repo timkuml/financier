@@ -1,0 +1,75 @@
+<div class="fork-import">
+  <label class="fork-import__account">
+    <span>{{'FORK_ACCOUNT' | translate}}</span>
+    <select
+      ng-model="importUi.accountId"
+      ng-options="acc.id as acc.name for acc in importUi.accounts()"
+    >
+      <option value="" ng-if="!importUi.accountId">
+        {{'FORK_IMPORT_ACCOUNT' | translate}}
+      </option>
+    </select>
+  </label>
+
+  <label class="fork-panel__button fork-import__pick">
+    <i class="fa fa-picture-o"></i>
+    <span ng-if="!importUi.files.length"
+      >{{'FORK_IMPORT_PICK' | translate}}</span
+    >
+    <span
+      ng-if="importUi.files.length"
+      translate="FORK_IMPORT_PICKED"
+      translate-values="{count: importUi.files.length}"
+    ></span>
+    <input type="file" accept="image/*" multiple />
+  </label>
+
+  <button
+    type="button"
+    class="fork-panel__button fork-panel__button--primary"
+    ng-disabled="!importUi.files.length || !importUi.accountId || importUi.busy"
+    ng-click="importUi.start()"
+  >
+    {{'FORK_IMPORT_START' | translate}}
+  </button>
+
+  <div class="fork-import__pending" ng-if="!importUi.asking">
+    <button
+      type="button"
+      class="fork-panel__button"
+      ng-disabled="!importUi.pending().length"
+      ng-click="importUi.confirmAll()"
+    >
+      <i class="fa fa-check"></i> {{'FORK_IMPORT_CONFIRM_ALL' | translate}}
+    </button>
+    <button
+      type="button"
+      class="fork-panel__button"
+      ng-disabled="!importUi.pending().length"
+      ng-click="importUi.asking = true"
+    >
+      <i class="fa fa-trash-o"></i> {{'FORK_IMPORT_REMOVE_ALL' | translate}}
+    </button>
+  </div>
+
+  <div class="fork-import__pending" ng-if="importUi.asking">
+    <span
+      translate="FORK_IMPORT_REMOVE_ASK"
+      translate-values="{count: importUi.pending().length}"
+    ></span>
+    <button
+      type="button"
+      class="fork-panel__button fork-panel__button--danger"
+      ng-click="importUi.removeAll()"
+    >
+      {{'FORK_DELETE' | translate}}
+    </button>
+    <button
+      type="button"
+      class="fork-panel__button"
+      ng-click="importUi.asking = false"
+    >
+      {{'CANCEL' | translate}}
+    </button>
+  </div>
+</div>

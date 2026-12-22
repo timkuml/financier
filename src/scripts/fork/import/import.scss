@@ -1,0 +1,146 @@
+// Screenshot import (importUi.js).
+@import "../../../styles/core/variables";
+
+// Unconfirmed rows: the blue of selected rows, very light. The same in dark
+// mode, with dark text.
+$fork-unconfirmed: mix($blue-hover, $white, 16%);
+$fork-unconfirmed-stripe: mix($blue-hover, $white, 22%);
+
+.account .account__tbody .account__tr.fork-unconfirmed:not(.st-selected) {
+  background: $fork-unconfirmed;
+  color: $dark-gray;
+
+  &.account__tr--stripe {
+    background: $fork-unconfirmed-stripe;
+  }
+}
+
+.fork-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.fork-import__account {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-right: 0.6em;
+}
+
+.fork-import__pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+}
+
+.fork-import__pending {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-left: auto;
+}
+
+.fork-import-result {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.5em 1.2em;
+  background: $fork-unconfirmed;
+  color: $dark-gray;
+
+  button {
+    margin-left: auto;
+    padding: 0.2em 0.4em;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+.fork-save-rule--disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+// Settings: list of rules
+.fork-rules__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.5em;
+
+  input,
+  select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.fork-rules__hits {
+  min-width: 2.5em;
+  text-align: right;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .fork-import {
+    flex-direction: column;
+    align-items: stretch;
+
+    .fork-panel__button {
+      flex: none;
+      height: 44px;
+      justify-content: center;
+    }
+
+    .fork-import__pending .fork-panel__button {
+      flex: 1;
+    }
+  }
+
+  .fork-import__account {
+    margin-right: 0;
+  }
+
+  .fork-import__pending {
+    margin-left: 0;
+  }
+
+  // Edit popup: at the very bottom, over the whole width.
+  .account__transaction-editor .account__editing-buttons {
+    flex-wrap: wrap;
+  }
+
+  .account__transaction-editor .account__editing-button.fork-save-rule {
+    flex: 1 0 100%;
+  }
+
+  // Cards: the light mode colors in dark mode too, the row is light.
+  html.fork-dark
+    .account__tbody--striped
+    .account__tr.fork-unconfirmed:not(.account__tr--editing):not(.st-selected) {
+    .account__cell-outflow {
+      color: darken($negative-number, 10%);
+    }
+
+    .account__cell-inflow {
+      color: $dark-primary;
+    }
+
+    .account__td--large:not(.account__td--payee):not(.account__td--category),
+    .account__td--payee,
+    .account__cell-memo {
+      color: lighten($dark-gray, 30%);
+    }
+  }
+}

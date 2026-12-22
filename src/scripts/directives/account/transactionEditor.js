@@ -51,6 +51,7 @@ angular
       splitTransaction,
       ngDialog,
       Hotkeys,
+      forkImport,
     ) => {
       return {
         template: transactionEditorHtml,
@@ -232,6 +233,8 @@ angular
               ) {
                 $scope.accountCtrl.manager.addTransaction(this.transaction);
               }
+
+              forkImport.markConfirmed(this.transaction);
 
               // Save transaction
               this.transaction.fn = saveFn;

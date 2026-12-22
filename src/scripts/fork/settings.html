@@ -187,6 +187,52 @@
               </button>
             </div>
           </section>
+
+          <section class="settings__section">
+            <h2 class="settings__heading">{{'FORK_RULES' | translate}}</h2>
+            <p class="settings__hint">{{'FORK_RULES_HINT' | translate}}</p>
+
+            <div
+              class="fork-rules__row"
+              ng-repeat="rule in settingsCtrl.importRules track by rule.id"
+            >
+              <input
+                type="text"
+                class="form__textarea"
+                maxlength="100"
+                ng-model="rule.text"
+                placeholder="{{'FORK_RULES_TEXT' | translate}}"
+              />
+              <select
+                class="form__textarea"
+                ng-model="rule.category"
+                ng-options="c.id as c.name group by c.group for c in settingsCtrl.ruleCategories"
+              >
+                <option value="">{{'CATEGORY' | translate}} …</option>
+              </select>
+              <span
+                class="fork-rules__hits"
+                title="{{'FORK_RULES_HITS' | translate}}"
+                >{{rule.hits}}×</span
+              >
+              <button
+                type="button"
+                class="button button--link-danger settings__group-button"
+                ng-click="settingsCtrl.importRules.splice($index, 1)"
+                title="{{'FORK_DELETE' | translate}}"
+              >
+                <i class="fa fa-minus-circle"></i>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="button button--link"
+              ng-click="settingsCtrl.addRule()"
+            >
+              <i class="fa fa-plus"></i> {{'FORK_RULES_ADD' | translate}}
+            </button>
+          </section>
         </div>
       </fieldset>
 

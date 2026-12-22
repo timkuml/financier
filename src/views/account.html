@@ -139,6 +139,8 @@
         <i class="fa fa-plus"></i> {{'FORK_ADD_TRANSACTION' | translate}}
       </button>
 
+      <fork-import-button></fork-import-button>
+
       <button
         class="account__add-button"
         ng-if="accountCtrl.selectedTransactions.length"
@@ -162,6 +164,7 @@
     </div>
   </div>
   <fork-filter-panel></fork-filter-panel>
+  <fork-import-panel></fork-import-panel>
   <div class="account__thead" ng-click="dbCtrl.stopPropagation($event)">
     <div class="account__tr">
       <div class="account__th account__th--select">
@@ -257,7 +260,7 @@
         class="account__tr"
         ng-if="accountCtrl.editingTransaction !== transaction"
         ng-click="accountCtrl.selectRow($event, $index+startIndex)"
-        ng-class="{'st-selected': accountCtrl.isTransactionSelected(transaction), 'account__tr--stripe': ($index + startIndex) % 2}"
+        ng-class="{'st-selected': accountCtrl.isTransactionSelected(transaction), 'account__tr--stripe': ($index + startIndex) % 2, 'fork-unconfirmed': forkIsUnconfirmed(transaction)}"
       >
         <div
           class="account__td account__td--select"

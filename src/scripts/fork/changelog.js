@@ -8,6 +8,16 @@
 
 export default [
   {
+    version: "1.69",
+    date: "2026-12-22 08:45",
+    changes: [
+      "Neuer Knopf „Import“ in der Kontoansicht: Screenshots der Bank-App auswählen, die gebuchten Umsätze landen mit Datum, Betrag und Text (als Notiz) im Konto. Kontostand, vorgemerkte Umsätze und abgeschnittene Zeilen werden ignoriert. Die Texterkennung läuft komplett auf dem Gerät.",
+      "Importierte Buchungen sind hellblau, bis sie bestätigt sind: öffnen und speichern, markieren und „Bearbeiten → Bestätigen“ oder „Alle bestätigen“ in der Import-Leiste. Dort gibt es auch „Alle löschen“ (mit Nachfrage). Der Knopf zeigt die Anzahl der unbestätigten.",
+      "Schon vorhandene Buchungen werden nicht doppelt importiert. Unsicher gelesene und solche, die es mit gleichem Betrag bis zu 5 Tage früher von Hand gibt, bekommen eine rote Flagge; beim Bestätigen geht sie weg.",
+      "Import-Regeln: Suchtext → Kategorie, in Einstellungen → Ordnung oder direkt mit „Speichern + Regel“ beim Bearbeiten einer Buchung.",
+    ],
+  },
+  {
     version: "1.68",
     date: "2026-12-22 08:40",
     changes: [

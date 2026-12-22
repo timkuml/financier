@@ -48,6 +48,24 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,woff2,woff,ttf,svg,eot}"],
+        // Text recognition of the screenshot import (fork/import/ocr.js):
+        // large, so it is cached on first use instead of in advance.
+        globIgnores: [
+          "**/node_modules/**/*",
+          "assets/tesseract-core-*",
+          "assets/worker.min-*",
+        ],
+        runtimeCaching: [
+          {
+            urlPattern:
+              /\/assets\/(tesseract-core-|worker\.min-|[^/]+\/deu\.traineddata)/,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "fork-ocr",
+              expiration: { maxEntries: 6 },
+            },
+          },
+        ],
         navigateFallbackDenylist: [/^\/(api|docs|manage|db)\/?/, /^\/_/, /^_/],
         ignoreURLParametersMatching: [/^v$/], // cache busting ?v= for font-awesome
       },
@@ -81,6 +99,12 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // Tesseract asks for "<folder>/deu.traineddata.gz", so the hash goes
+        // into the folder name (fork/import/ocr.js).
+        assetFileNames: (asset) =>
+          asset.names.some((name) => name.endsWith(".traineddata.gz"))
+            ? "assets/[hash]/[name][extname]"
+            : "assets/[name]-[hash][extname]",
         manualChunks(id) {
           if (isAngularLocaleFile(id)) return "i18n";
         },

@@ -12,7 +12,7 @@ const en = {
   SETTINGS_TAB_SYNC: "Sync",
   SETTINGS_TAB_HISTORY: "Version history",
   SETTINGS_ORDER_LOCKED:
-    "Flag names, account groups and hidden categories belong to a budget. You can only edit them in the settings inside a budget.",
+    "Flag names, account groups, hidden categories and import rules belong to a budget. You can only edit them in the settings inside a budget.",
   FORK_BUDGETS_BACK: "Budgets",
   DISPLAY_OPTIONS_HINT: "Applies to this device and browser.",
   HIDE_CLOUD_HINTS: "Hide financier.io cloud hints",
@@ -92,8 +92,6 @@ const en = {
   FORK_FILTER_RESULT: "{{shown}} of {{total}} transactions",
   FORK_FILTER_RESET: "Reset",
   FORK_FILTER_CLOSE: "Close",
-  FORK_FILTER_DIRECTION: "Direction",
-  FORK_FILTER_TEXT: "Search",
   FORK_SYNC: "Sync",
   FORK_SYNC_HINT:
     "Syncs all budgets through your own server (sync.php on your web hosting). These settings only apply to this device.",
@@ -176,6 +174,33 @@ const en = {
   FORK_BACKUP_REMIND_HINT:
     "Shows a hint next to “Sync” on the start page when the last export is more than 30 days old.",
   FORK_BACKUP_DUE: "Export due",
+  FORK_IMPORT: "Import",
+  FORK_IMPORT_ACCOUNT: "Choose …",
+  FORK_IMPORT_PICK: "Choose screenshots",
+  FORK_IMPORT_PICKED: "{{count}} image(s) chosen",
+  FORK_IMPORT_START: "Import",
+  FORK_IMPORT_CONFIRM_ALL: "Confirm all",
+  FORK_IMPORT_REMOVE_ALL: "Delete all",
+  FORK_IMPORT_REMOVE_ASK: "Delete {{count}} unconfirmed?",
+  FORK_IMPORT_FAILED: "The screenshots could not be read. Please try again.",
+  FORK_IMPORT_NOTHING: "No bookings found on the screenshots.",
+  FORK_IMPORT_ADDED: "{{count}} new",
+  FORK_IMPORT_KNOWN: "{{count}} already there",
+  FORK_IMPORT_UNCERTAIN: "{{count}} hard to read (red flag)",
+  FORK_IMPORT_MAYBE_KNOWN: "{{count}} maybe entered already (red flag)",
+  FORK_IMPORT_UNDATED: "{{count}} without visible date skipped",
+  FORK_IMPORT_UNREADABLE: "{{count}} unreadable",
+  FORK_CONFIRM: "Confirm",
+  FORK_SAVE_RULE: "Save + rule",
+  FORK_RULES: "Import rules",
+  FORK_RULES_HINT:
+    "If the text of an imported booking contains the search text, it gets the category. The number shows how often a rule was used.",
+  FORK_RULES_TEXT: "Search text",
+  FORK_RULES_HITS: "Hits",
+  FORK_RULES_ADD: "Add rule",
+  FORK_RULES_NEXT_MONTH: "Income for next month",
+  FORK_FILTER_TEXT: "Search",
+  FORK_FILTER_DIRECTION: "Direction",
 };
 
 const de = {
@@ -188,7 +213,7 @@ const de = {
   SETTINGS_TAB_SYNC: "Sync",
   SETTINGS_TAB_HISTORY: "Versionshistorie",
   SETTINGS_ORDER_LOCKED:
-    "Flaggennamen, Kontogruppen und ausgeblendete Kategorien gehören zum jeweiligen Budget. Bearbeiten kannst du sie nur in den Einstellungen innerhalb eines Budgets.",
+    "Flaggennamen, Kontogruppen, ausgeblendete Kategorien und Import-Regeln gehören zum jeweiligen Budget. Bearbeiten kannst du sie nur in den Einstellungen innerhalb eines Budgets.",
   FORK_BUDGETS_BACK: "Budgets",
   DISPLAY_OPTIONS_HINT: "Gilt für dieses Gerät und diesen Browser.",
   HIDE_CLOUD_HINTS: "Financier-Cloud-Hinweise ausblenden",
@@ -267,8 +292,6 @@ const de = {
   FORK_FILTER_RESULT: "{{shown}} von {{total}} Buchungen",
   FORK_FILTER_RESET: "Zurücksetzen",
   FORK_FILTER_CLOSE: "Schließen",
-  FORK_FILTER_DIRECTION: "Richtung",
-  FORK_FILTER_TEXT: "Suche",
   FORK_SYNC: "Sync",
   FORK_SYNC_HINT:
     "Gleicht alle Budgets über deinen eigenen Server ab (sync.php auf deinem Webhosting). Diese Angaben gelten nur für dieses Gerät.",
@@ -354,6 +377,35 @@ const de = {
   FORK_BACKUP_REMIND_HINT:
     "Zeigt auf der Startseite neben „Sync“ einen Hinweis, wenn der letzte Export länger als 30 Tage her ist.",
   FORK_BACKUP_DUE: "Export fällig",
+  FORK_IMPORT: "Import",
+  FORK_IMPORT_ACCOUNT: "Bitte wählen …",
+  FORK_IMPORT_PICK: "Screenshots auswählen",
+  FORK_IMPORT_PICKED: "{{count}} Bild(er) gewählt",
+  FORK_IMPORT_START: "Importieren",
+  FORK_IMPORT_CONFIRM_ALL: "Alle bestätigen",
+  FORK_IMPORT_REMOVE_ALL: "Alle löschen",
+  FORK_IMPORT_REMOVE_ASK: "{{count}} unbestätigte löschen?",
+  FORK_IMPORT_FAILED:
+    "Die Screenshots ließen sich nicht lesen. Bitte noch einmal versuchen.",
+  FORK_IMPORT_NOTHING: "Keine Buchungen auf den Screenshots gefunden.",
+  FORK_IMPORT_ADDED: "{{count}} neu",
+  FORK_IMPORT_KNOWN: "{{count}} schon vorhanden",
+  FORK_IMPORT_UNCERTAIN: "{{count}} unsicher gelesen (rote Flagge)",
+  FORK_IMPORT_MAYBE_KNOWN:
+    "{{count}} vielleicht schon eingetragen (rote Flagge)",
+  FORK_IMPORT_UNDATED: "{{count}} ohne sichtbares Datum ausgelassen",
+  FORK_IMPORT_UNREADABLE: "{{count}} nicht lesbar",
+  FORK_CONFIRM: "Bestätigen",
+  FORK_SAVE_RULE: "Speichern + Regel",
+  FORK_RULES: "Import-Regeln",
+  FORK_RULES_HINT:
+    "Enthält der Text einer importierten Buchung den Suchtext, bekommt sie die Kategorie. Die Zahl zeigt, wie oft die Regel gegriffen hat.",
+  FORK_RULES_TEXT: "Suchtext",
+  FORK_RULES_HITS: "Treffer",
+  FORK_RULES_ADD: "Regel hinzufügen",
+  FORK_RULES_NEXT_MONTH: "Einkommen für nächsten Monat",
+  FORK_FILTER_TEXT: "Suche",
+  FORK_FILTER_DIRECTION: "Richtung",
 };
 
 angular.module("financier").config(($translateProvider) => {

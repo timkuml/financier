@@ -23,6 +23,9 @@ import "./syncUi.js";
 import "./backupUi.js";
 import "./inlinePanels.js";
 import "./transactionFilter.js";
+import "./import/importRules.js";
+import "./import/forkImport.js";
+import "./import/importUi.js";
 import "./clearAll.js";
 import "./transactionMath.js";
 import "./numpad.js"; // after transactionMath (both decorate transactionValue)

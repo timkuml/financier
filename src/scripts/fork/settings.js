@@ -1,6 +1,6 @@
 // Settings page, reachable via the gear menu in the sidebar of a budget and
 // via the gear in the header of the budget overview (start page).
-// Flag names, account groups and hidden categories are stored in the budget record, so they travel with backups.
+// Flag names, account groups, hidden categories and import rules are stored in the budget record, so they travel with backups.
 // Display options are per device (see displayPrefs.js).
 // On the start page there is no budget: "Ordnung" is shown grayed out there
 // and can only be edited from within a budget.
@@ -54,6 +54,8 @@ angular
       displayPrefs,
       accountGroups,
       hiddenCategories,
+      forkImportRules,
+      $translate,
       forkVersion,
       $scope,
     ) {
@@ -116,6 +118,44 @@ angular
 
       this.hiddenCategories = loadHidden();
 
+      // Import rules (import/importRules.js) and the categories to choose.
+      this.importRules = forkImportRules.get(budgetRecord);
+
+      this.addRule = () => {
+        this.importRules.push(forkImportRules.newRule());
+      };
+
+      const loadRuleCategories = () => {
+        const dbCtrl = $scope.dbCtrl;
+        if (!budgetRecord || !dbCtrl) {
+          return [];
+        }
+        const income = $translate.instant("FORK_FILTER_INCOME");
+        return Object.keys(dbCtrl.masterCategories)
+          .map((id) => dbCtrl.masterCategories[id])
+          .sort((a, b) => a.sort - b.sort)
+          .reduce(
+            (list, master) =>
+              list.concat(
+                master.categories.map((c) => ({
+                  id: c.id,
+                  name: c.name,
+                  group: master.name,
+                })),
+              ),
+            [
+              { id: "income", name: income, group: income },
+              {
+                id: "incomeNextMonth",
+                name: $translate.instant("FORK_RULES_NEXT_MONTH"),
+                group: income,
+              },
+            ],
+          );
+      };
+
+      this.ruleCategories = loadRuleCategories();
+
       this.showCategory = (index) => {
         this.hiddenCategories.splice(index, 1);
       };
@@ -160,6 +200,7 @@ angular
           budgetRecord,
           this.hiddenCategories.map((c) => c.id),
         );
+        forkImportRules.apply(budgetRecord, this.importRules);
 
         // The save is a native PouchDB promise: $q.when brings the result
         // back into the digest, otherwise "Gespeichert" never shows up.
@@ -171,6 +212,7 @@ angular
               accountGroups.groups(budgetRecord),
             );
             this.hiddenCategories = loadHidden();
+            this.importRules = forkImportRules.get(budgetRecord);
             showSaved();
           });
       };

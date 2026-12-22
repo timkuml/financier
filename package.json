@@ -54,6 +54,7 @@
     "vitest-angular-mocks": "github:aeharding/vitest-angular-mocks"
   },
   "dependencies": {
+    "@tesseract.js-data/deu": "1.0.0",
     "@uirouter/angularjs": "^0.4.1",
     "altcha-lib": "2.8.0",
     "angular": "^1.5.9",
@@ -82,6 +83,8 @@
     "pouchdb-browser": "^9.0.0",
     "sortablejs": "^1.15.7",
     "st-multi-sort": "^1.1.2",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0",
     "tether-drop": "^1.4.2",
     "underscore": "^1.13.8",
     "uuid": "^14.0.3"
