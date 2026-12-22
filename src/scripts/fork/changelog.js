@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.75",
+    date: "2026-12-22 15:20",
+    changes: [
+      "iPhone: Beim Bearbeiten einer Buchung ist der Mülleimer nur noch ein weißes Symbol. Flagge, Schloss (oder C) und Mülleimer sind gleich hoch, das Schloss sitzt genau in der Mitte.",
+      "iPhone: Transaktion, Import, Filter und „Alle abgleichen“ sind wieder gleichmäßig über die ganze Breite verteilt.",
+    ],
+  },
+  {
     version: "1.74",
     date: "2026-12-22 14:40",
     changes: [

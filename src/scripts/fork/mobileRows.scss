@@ -416,15 +416,15 @@ $fork-date-gap: 10px;
       display: flex;
       align-items: center;
       height: 40px;
-      margin-right: 48px; // room of the C (40px) + gap
+      margin-right: 36px; // room of the C (28px) + gap
       padding: 0;
       overflow: visible;
 
-      // as high as the input (ribbon is 12px high)
+      // as high as the lock (ribbon is 12px high)
       .account__flag {
         margin: 0;
         color: $white; // no flag: white (ng-style sets a flag's color)
-        transform: scale(3.2);
+        transform: scale(2.3);
       }
     }
 
@@ -438,9 +438,10 @@ $fork-date-gap: 10px;
       height: 40px;
 
       .cleared {
-        width: 40px;
-        height: 40px;
-        line-height: 40px;
+        position: relative;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
         margin: 0;
         border-radius: 5px;
         background-color: $white;
@@ -449,13 +450,22 @@ $fork-date-gap: 10px;
         font-weight: 700;
       }
 
+      // easier to hit than it looks
+      .cleared::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+      }
+
       .cleared--true {
         background-color: var(--fork-popup-dark);
         color: $white;
       }
 
-      // locked (reconciled): lock as high as the input
+      // locked (reconciled)
       .fa-lock {
+        position: relative;
+        top: 1px; // its glyph sits higher than flag and trash can
         font-size: 34px;
         line-height: 40px;
       }
@@ -528,5 +538,15 @@ $fork-date-gap: 10px;
   // Slightly tighter buttons in the action row so they fit in one line.
   .account__add-button {
     padding: 3px 5px 4px;
+  }
+
+  // Action row: equal gaps from edge to edge (the other buttons have
+  // margin-left: auto on the Mac too, fork.scss).
+  fork-import-button {
+    margin-left: auto;
+  }
+
+  fork-clear-all {
+    padding-right: 0;
   }
 }

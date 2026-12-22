@@ -78,9 +78,14 @@
   }
 
   // ---- Selection bar ----
+  // Empty, it must not take part in spreading the buttons over the width.
   fork-selection-bar {
-    display: block;
-    flex: 1;
+    display: none;
+
+    &:has(.fork-selection) {
+      display: block;
+      flex: 1;
+    }
   }
 
   // It takes the place of the other buttons.
@@ -119,23 +124,50 @@
   // ---- Edit popup: trash can, order of the buttons ----
   .account__transaction-editor {
     .fork-delete-transaction {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
+      display: block;
+      position: relative;
       height: 40px;
-      margin-left: 8px;
       padding: 0;
       border: 0;
-      border-radius: 5px;
-      background: $white;
-      color: #d9302c;
-      font-size: 1.4em;
+      background: none;
+      color: $white;
+      top: -1px;
+      font-size: 32px; // as high as the lock
+      line-height: 40px;
+
+      // easier to hit than it looks
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 -8px;
+      }
     }
 
-    // room for C and trash can
-    .account__tr:has(.fork-delete-transaction) > .account__td--flag {
-      margin-right: 96px;
+    // Flag, C or lock, trash can: all equally high. The C sits exactly in the
+    // middle of the space between the flag and the trash can.
+    .account__tr:has(.fork-delete-transaction) {
+      --flag-left: 24px;
+      --flag-width: 43px;
+
+      > .account__td--flag {
+        justify-self: start;
+        width: var(--flag-width);
+        margin-right: 0;
+        margin-left: var(--flag-left);
+
+        .account__flag {
+          transform-origin: left center;
+        }
+      }
+
+      > .account__cell-cleared {
+        width: calc(100% - var(--flag-left) - var(--flag-width));
+
+        > .fa-lock,
+        > .cleared {
+          margin: 0 auto;
+        }
+      }
     }
 
     .account__editing-buttons {
