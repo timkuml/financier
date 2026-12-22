@@ -7,10 +7,13 @@ This is a personal fork of [financier-io/financier](https://github.com/financier
 ### What's different
 
 - **Self-hosting on plain web space**: the static build runs on Apache, no Node server needed. A GitHub Action deploys it.
-- **Own sync server**: a small PHP + MySQL script syncs all budgets between devices, works offline and catches up later. Optional end-to-end encryption in the browser. Setup guide (German): `public/sync/SYNC-EINRICHTUNG.md`.
+- **Own sync server**: a small PHP + MySQL script syncs all budgets between devices, works offline and catches up later. Optional end-to-end encryption in the browser, also for backup files. Setup guide (German): `public/sync/SYNC-EINRICHTUNG.md`.
 - **Better organization**: nameable flag colors, custom account groups, a budget view grouped by account, and hiding categories instead of deleting them.
 - **Filter and search** for transactions, plus math in amount fields (e.g. `12.50+3*2`).
-- **iPhone layout**: transactions as compact cards, editing in a popup, number keypad with calculator keys.
+- **Screenshot import**: reads bookings from screenshots of a banking app with text recognition that runs locally in the browser. Rules assign categories.
+- **Undo and redo** for changes in a budget, several steps back.
+- **Lock per budget** with a code or password, optionally opened with Face ID or Touch ID.
+- **iPhone layout**: transactions as compact cards with swipe actions, editing in a popup, number keypad with calculator keys.
 - **Dark mode**, a settings page, and an in-app changelog (German).
 
 Fork-specific code lives mostly in `src/scripts/fork/` to keep merging upstream changes easy. Everything below is the original README.
