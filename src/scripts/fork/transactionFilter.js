@@ -1,9 +1,11 @@
-// "Filtern" button in the action row of the account view: opens a small
-// panel with a search field and filters (date range, categories, amount,
-// flag, cleared status). The transaction list filters live.
+// "Filter" button in the action row of the account view: slides open a panel
+// below the row (inlinePanels.js) with a search field and filters (date
+// range, categories, amount, flag, cleared status). The transaction list
+// filters live, the panel stays open meanwhile.
 //
-// Upstream hook: <fork-transaction-filter> in src/views/account.html (action
-// row, before <fork-clear-all>). It hangs into smart-table (st-table on the
+// Upstream hooks in src/views/account.html: <fork-transaction-filter> (action
+// row, before <fork-clear-all>) and <fork-filter-panel> (below the action
+// row). The button hangs into smart-table (st-table on the
 // account view root): it swaps the table's filter function for
 // `forkTransactionFilter` and puts the criteria into the table state's
 // predicateObject, so sorting and `displayedTransactions` keep working and
@@ -13,7 +15,7 @@
 // the app is open; a reload resets them.
 
 import transactionFilterHtml from "./transactionFilter.html?raw";
-import { fitPanelToViewport } from "./popoverViewport.js";
+import transactionFilterPanelHtml from "./transactionFilterPanel.html?raw";
 
 function emptyCriteria() {
   return {
@@ -196,16 +198,15 @@ angular
   .directive(
     "forkTransactionFilter",
     (
-      $document,
-      $timeout,
       flags,
       flagNames,
       hiddenCategories,
       forkTransactionFilter,
+      forkPanels,
     ) => ({
       restrict: "E",
       require: "^stTable",
-      scope: true,
+      // No own scope: the panel below the action row uses `forkFilter` too.
       template: transactionFilterHtml,
       link(scope, element, attrs, table) {
         const dbCtrl = scope.dbCtrl;
@@ -219,26 +220,21 @@ angular
         };
 
         const f = (scope.forkFilter = {
-          open: false,
+          close: () => forkPanels.close(),
           state: service.state,
           flags,
           activeCount: () => service.activeCount(),
           flagLabel: (color) => flagNames.label(color, dbCtrl.budgetRecord),
         });
 
-        f.toggle = () => {
-          f.open = !f.open;
-          if (f.open) {
-            f.groups = categoryGroups();
-            $timeout(() => {
-              fitPanelToViewport(
-                element[0].querySelector(".fork-filter__panel"),
-              );
-              const input = element[0].querySelector(".fork-filter__search");
-              input && input.focus();
-            });
-          }
-        };
+        scope.$watch(
+          () => forkPanels.open === "filter",
+          (open) => {
+            if (open) {
+              f.groups = categoryGroups();
+            }
+          },
+        );
 
         f.reset = () => {
           service.reset();
@@ -317,33 +313,11 @@ angular
         };
 
         scope.$watch(() => service.state.criteria, apply, true);
-
-        // Close on outside click and on Escape.
-        const onDocClick = (e) => {
-          if (f.open && !element[0].contains(e.target)) {
-            scope.$apply(() => {
-              f.open = false;
-            });
-          }
-        };
-        const onKey = (e) => {
-          if (f.open && e.which === 27) {
-            scope.$apply(() => {
-              f.open = false;
-            });
-          }
-        };
-        $document.on("click", onDocClick);
-        $document.on("keydown", onKey);
-
-        // Clicks inside must not reach the account view's document handler
-        // (it would clear the row selection).
-        element.on("click", (e) => e.stopPropagation());
-
-        scope.$on("$destroy", () => {
-          $document.off("click", onDocClick);
-          $document.off("keydown", onKey);
-        });
       },
     }),
-  );
+  )
+
+  .directive("forkFilterPanel", () => ({
+    restrict: "E",
+    template: transactionFilterPanelHtml,
+  }));

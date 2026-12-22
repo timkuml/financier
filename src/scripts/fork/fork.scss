@@ -359,34 +359,21 @@ fork-transaction-filter {
   text-align: center;
 }
 
-.fork-filter__panel {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000;
-  width: 34em;
-  max-width: 90vw;
-  padding: 0.8em 1em;
-  background: $white;
-  color: $dark-gray;
-  border: 1px solid $light-gray;
-  border-radius: 4px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  font-size: 0.9rem;
-  text-align: left;
+// Panel below the action row (inlinePanels.scss has the frame).
+.fork-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9em 1.2em;
+}
 
-  input[type="text"],
-  input[type="search"],
-  input[type="date"],
-  select {
-    padding: 0.25em 0.4em;
-    border: 1px solid $form-border-inactive;
-    border-radius: 3px;
-    font: inherit;
-    color: inherit;
-    background: $white;
-  }
+.fork-filter__section--search {
+  flex: 1 1 10em;
+}
+
+.fork-filter__section--wide,
+.fork-filter__footer {
+  flex: 1 0 100%;
+  min-width: 0;
 }
 
 .fork-filter__row {
@@ -396,12 +383,7 @@ fork-transaction-filter {
 }
 
 .fork-filter__search {
-  flex: 1;
-  font-size: 1rem !important;
-}
-
-.fork-filter__section {
-  margin-top: 0.8em;
+  width: 100%;
 }
 
 .fork-filter__label {
@@ -442,7 +424,7 @@ fork-transaction-filter {
 }
 
 .fork-filter__columns {
-  column-count: 2;
+  columns: 12em;
   column-gap: 1em;
 
   > div {
@@ -466,12 +448,6 @@ fork-transaction-filter {
 
 .fork-filter__amount {
   width: 7em;
-}
-
-.fork-filter__split {
-  display: flex;
-  justify-content: space-between;
-  gap: 1em;
 }
 
 .fork-filter__flags {
@@ -501,28 +477,37 @@ fork-transaction-filter {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1em;
-  padding-top: 0.6em;
-  border-top: 1px solid $light-gray;
+  gap: 0.6em;
 
-  button {
-    margin-left: 0.4em;
-    padding: 0.25em 0.8em;
-    border: 1px solid $light-gray;
-    border-radius: 3px;
-    background: $white;
-    color: $dark-gray;
-    cursor: pointer;
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
+  > span:last-child {
+    display: flex;
+    gap: 0.4em;
   }
 }
 
 .fork-filter__sum--negative {
   color: $danger;
+}
+
+// iPhone: two columns, so the panel does not get too high.
+@media (max-width: 600px) {
+  .fork-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8em;
+  }
+
+  .fork-filter__section--search,
+  .fork-filter__section--date,
+  .fork-filter__section--amount,
+  .fork-filter__section--wide,
+  .fork-filter__footer {
+    grid-column: 1 / -1;
+  }
+
+  .fork-filter__columns {
+    columns: 2;
+  }
 }
 
 // Outflow popover in the budget view: a bit larger, so the columns are

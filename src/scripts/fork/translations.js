@@ -92,6 +92,8 @@ const en = {
   FORK_FILTER_RESULT: "{{shown}} of {{total}} transactions",
   FORK_FILTER_RESET: "Reset",
   FORK_FILTER_CLOSE: "Close",
+  FORK_FILTER_DIRECTION: "Direction",
+  FORK_FILTER_TEXT: "Search",
   FORK_SYNC: "Sync",
   FORK_SYNC_HINT:
     "Syncs all budgets through your own server (sync.php on your web hosting). These settings only apply to this device.",
@@ -265,6 +267,8 @@ const de = {
   FORK_FILTER_RESULT: "{{shown}} von {{total}} Buchungen",
   FORK_FILTER_RESET: "Zurücksetzen",
   FORK_FILTER_CLOSE: "Schließen",
+  FORK_FILTER_DIRECTION: "Richtung",
+  FORK_FILTER_TEXT: "Suche",
   FORK_SYNC: "Sync",
   FORK_SYNC_HINT:
     "Gleicht alle Budgets über deinen eigenen Server ab (sync.php auf deinem Webhosting). Diese Angaben gelten nur für dieses Gerät.",

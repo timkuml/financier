@@ -21,6 +21,7 @@ import "./settings.js";
 import "./sync.js";
 import "./syncUi.js";
 import "./backupUi.js";
+import "./inlinePanels.js";
 import "./transactionFilter.js";
 import "./clearAll.js";
 import "./transactionMath.js";

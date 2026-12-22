@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.68",
+    date: "2026-12-22 08:40",
+    changes: [
+      "Filter: öffnet sich als Leiste über die ganze Breite unter der Aktionsleiste und schiebt die Buchungen nach unten, statt sie zu verdecken. Noch ein Klick auf „Filter“ schließt sie. Ein kleines Dreieck zeigt, welche Leiste offen ist. Am iPhone zweispaltig.",
+    ],
+  },
+  {
     version: "1.67",
     date: "2026-12-22 08:35",
     changes: [

@@ -445,36 +445,37 @@ html.fork-dark {
     color: $dark-muted;
   }
 
-  // ---- Fork: transaction filter ----
-  .fork-filter__panel {
-    background: $dark-surface;
-    color: $dark-ink;
-    border-color: $dark-line;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  // ---- Fork: panels below the action row (import, filter) ----
+  --fork-panel-background: #{$dark-raised};
 
-    select,
-    button {
-      background: $dark-input;
-      color: $dark-ink;
+  fork-panel {
+    color: $dark-ink;
+
+    input,
+    select {
       border-color: $dark-line;
     }
   }
 
-  .fork-filter__categories,
-  .fork-filter__flag,
-  .fork-filter__footer {
-    border-color: $dark-line;
-  }
-
-  .fork-filter__flag--on {
-    border-color: $dark-muted;
-    background: darken($primary, 30%);
-  }
-
-  .fork-filter__footer button {
+  .fork-panel__button:not(.fork-panel__button--primary),
+  .fork-filter__chips button {
     background: $dark-input;
     color: $dark-ink;
     border-color: $dark-line;
+  }
+
+  .fork-panel__button--danger:not(.fork-panel__button--primary) {
+    border-color: $danger;
+    color: $negative-number;
+  }
+
+  .fork-filter__categories,
+  .fork-filter__flag {
+    border-color: $dark-muted;
+  }
+
+  .fork-filter__flag--on {
+    background: darken($primary, 30%);
   }
 
   // ---- Fork: number pad bar (iPhone) ----

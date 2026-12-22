@@ -16,9 +16,6 @@
 //     keeps its buttons reachable.
 // The arrow is hidden while a popover is pinned (it would point to the wrong
 // spot), see popoverViewport.scss.
-//
-// The fork's own filter panel in the account view is no tether-drop; it uses
-// fitPanelToViewport() below.
 
 import Drop from "tether-drop";
 
@@ -138,17 +135,3 @@ function patchDropPrototype() {
 }
 
 patchDropPrototype();
-
-// For absolutely positioned panels (the fork's filter panel): limit the
-// height to the space between the panel top and the window bottom.
-export function fitPanelToViewport(panel) {
-  if (!panel) {
-    return;
-  }
-
-  const top = panel.getBoundingClientRect().top;
-  const available = window.innerHeight - top - MARGIN;
-
-  panel.style.maxHeight = `${Math.max(available, 120)}px`;
-  panel.style.overflowY = "auto";
-}
