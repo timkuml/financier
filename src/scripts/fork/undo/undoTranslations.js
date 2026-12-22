@@ -18,6 +18,7 @@ const en = {
   FORK_UNDO_CHANGED: "changed",
   FORK_UNDO_CONFIRMED: "confirmed",
   FORK_UNDO_UNFLAGGED: "without flag",
+  FORK_UNDO_FLAGGED: "flagged",
 };
 
 const de = {
@@ -40,6 +41,7 @@ const de = {
   FORK_UNDO_CHANGED: "geändert",
   FORK_UNDO_CONFIRMED: "bestätigt",
   FORK_UNDO_UNFLAGGED: "ohne Flagge",
+  FORK_UNDO_FLAGGED: "mit Flagge",
 };
 
 angular.module("financier").config(($translateProvider) => {

@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.79",
+    date: "2026-12-22 17:40",
+    changes: [
+      "iPhone: Hat eine bestätigte Buchung keine Flagge, zeigt Wischen nach rechts „Flagge hinzufügen“ und öffnet ein Popup mit deinen Flaggen. Weit wischen öffnet es direkt.",
+      "iPhone: „Flagge entfernen“ hat jetzt die Farbe der Flagge.",
+    ],
+  },
+  {
     version: "1.78",
     date: "2026-12-22 17:20",
     changes: [

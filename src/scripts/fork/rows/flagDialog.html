@@ -1,0 +1,21 @@
+<h2>{{'FORK_FLAG_ADD' | translate}}</h2>
+
+<div class="fork-flag-dialog__list">
+  <button
+    type="button"
+    class="fork-flag-dialog__flag"
+    ng-repeat="flag in flags"
+    ng-click="confirm(flag.color)"
+  >
+    <span class="account__flag" ng-style="{color: flag.color}"
+      ><div></div
+    ></span>
+    {{flag.color | flagName:budgetRecord}}
+  </button>
+</div>
+
+<footer>
+  <button type="button" ng-click="closeThisDialog()">
+    {{'CANCEL' | translate}}
+  </button>
+</footer>

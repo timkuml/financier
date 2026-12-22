@@ -1,9 +1,11 @@
 // iPhone: swipe a transaction card like in Mail.
 //
 // - left: a short swipe shows the red "Löschen" to tap on, a long one
-//   deletes at once
-// - right, unconfirmed imports: the same with "Bestätigen"
-// - right, others with a flag: the same with "Flagge entfernen"
+//   acts at once
+// - right, the same with
+//   - unconfirmed imports: "Bestätigen"
+//   - others with a flag: "Flagge entfernen", in the color of the flag
+//   - others without: "Flagge hinzufügen", opens a popup with the flags
 // - long press: starts selecting several (selectionBar.js)
 //
 // Upstream hook: fork-swipe-row on the repeated element around each row in
@@ -23,7 +25,15 @@ const LABELS = {
   delete: "FORK_DELETE",
   confirm: "FORK_CONFIRM",
   unflag: "FORK_UNFLAG",
+  flag: "FORK_FLAG_ADD",
 };
+
+// Dark text on light flags (yellow, orange), white on the others.
+const LIGHT = 165; // of 255
+function isLight(color) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b > LIGHT;
+}
 
 // The row that shows its button; any other touch closes it.
 let opened = null;
@@ -58,7 +68,7 @@ angular
       let pressTimer = null;
       let swallowClick = false;
 
-      // Confirming comes first; the next swipe then removes the flag.
+      // Confirming comes first; the next swipe is then about the flag.
       const actionFor = (direction) => {
         if (direction < 0) {
           return "delete";
@@ -66,13 +76,15 @@ angular
         if (forkRowActions.canConfirm(list())) {
           return "confirm";
         }
-        return forkRowActions.canUnflag(list()) ? "unflag" : null;
+        return list()[0].flag ? "unflag" : "flag";
       };
 
       const act = (event) =>
         scope.$apply(() => {
           if (action === "delete") {
             forkRowActions.remove(list(), scope.dbCtrl, event);
+          } else if (action === "flag") {
+            forkRowActions.flag(list(), scope.dbCtrl.budgetRecord);
           } else {
             forkRowActions[action](list());
           }
@@ -131,6 +143,11 @@ angular
         button = document.createElement("button");
         button.type = "button";
         button.className = `fork-swipe__button fork-swipe__button--moving fork-swipe__button--${action}`;
+        if (action === "unflag") {
+          const { flag } = list()[0];
+          button.style.background = flag;
+          button.classList.toggle("fork-swipe__button--light", isLight(flag));
+        }
         const label = document.createElement("span");
         label.textContent = $translate.instant(LABELS[action]);
         button.appendChild(label);
@@ -202,8 +219,7 @@ angular
             if (
               Math.abs(dy) > Math.abs(dx) ||
               (!side && forkSelection.multiple) ||
-              (direction > 0 &&
-                (startX < EDGE || (!side && !actionFor(direction))))
+              (direction > 0 && startX < EDGE)
             ) {
               mode = null; // scrolling, or nothing to do on this side
               return;

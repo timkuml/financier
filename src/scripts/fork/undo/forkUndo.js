@@ -17,6 +17,7 @@ import "./undo.scss";
 import "./undoTranslations.js";
 import { isLockId } from "../lock/lockId.js";
 import toast from "../toast.js";
+import { isPhone } from "../mobileRows.js";
 import { createSteps, same, toText } from "./undoSteps.js";
 
 const isTextField = (el) =>
@@ -163,7 +164,7 @@ angular
         writing.add(done);
       }
 
-      // "Gelöscht · Rückgängig" after deleting, removing a flag and changing several
+      // "Gelöscht · Rückgängig" after deleting, swiping a flag and changing several
       // transactions at once.
       let announcing = null;
       function announce(step) {
@@ -178,7 +179,7 @@ angular
             if (
               steps.done[steps.done.length - 1] === step &&
               (kind === "DELETED" ||
-                kind === "UNFLAGGED" ||
+                (isPhone() && kind.endsWith("FLAGGED")) ||
                 (count > 1 && kind !== "CREATED"))
             ) {
               step.closed = true;
@@ -223,12 +224,11 @@ angular
           (before.forkImport || {}).unconfirmed &&
           !(after.forkImport || {}).unconfirmed;
 
-        // Only the flag was taken away, nothing else changed.
-        const unflagged = ({ before, after }) =>
+        // Only the flag was added or taken away, nothing else changed.
+        const flagOnly = ({ before, after }) =>
           before &&
           after &&
-          before.flag &&
-          !after.flag &&
+          !before.flag !== !after.flag &&
           Object.keys({ ...before, ...after }).every(
             (key) =>
               key === "flag" ||
@@ -244,8 +244,8 @@ angular
             kind = "DELETED";
           } else if (list.every(confirmed)) {
             kind = "CONFIRMED";
-          } else if (list.every(unflagged)) {
-            kind = "UNFLAGGED";
+          } else if (list.every(flagOnly)) {
+            kind = list[0].after.flag ? "FLAGGED" : "UNFLAGGED";
           }
         }
         return { count: list.length, kind, first: list[0] };
