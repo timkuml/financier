@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.72",
+    date: "2026-12-22 14:27",
+    changes: [
+      "iPhone-Bearbeiten-Popup: Mülleimer rechts oben neben dem C bzw. Schloss, mit Nachfrage. „Speichern“ über die ganze Breite, darunter „Speichern + Regel“ und „Abbrechen“.",
+    ],
+  },
+  {
     version: "1.71",
     date: "2026-12-22 14:27",
     changes: [

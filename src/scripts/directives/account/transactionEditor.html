@@ -88,6 +88,16 @@
     >
       C
     </div>
+
+    <button
+      type="button"
+      class="fork-delete-transaction"
+      ng-if="!accountCtrl.newTransaction"
+      fork-delete-transaction
+      title="{{'FORK_DELETE' | translate}}"
+    >
+      <i class="fa fa-trash-o"></i>
+    </button>
   </div>
 </div>
 
@@ -210,13 +220,16 @@
     {{'SAVE' | translate}}
   </li>
   <li
-    class="account__editing-button account__editing-button--save"
+    class="account__editing-button account__editing-button--save fork-save-more"
     ng-if="accountCtrl.newTransaction"
     ng-click="transactionCtrl.submitAndAddAnother()"
   >
     {{'SAVE_AND_ADD_ANOTHER' | translate}}
   </li>
-  <li class="account__editing-button" ng-click="accountCtrl.stopEditing()">
+  <li
+    class="account__editing-button fork-cancel"
+    ng-click="accountCtrl.stopEditing()"
+  >
     {{'CANCEL' | translate}}
   </li>
   <li

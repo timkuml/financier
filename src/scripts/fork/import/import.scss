@@ -116,15 +116,6 @@ $fork-unconfirmed-stripe: mix($blue-hover, $white, 22%);
     margin-left: 0;
   }
 
-  // Edit popup: at the very bottom, over the whole width.
-  .account__transaction-editor .account__editing-buttons {
-    flex-wrap: wrap;
-  }
-
-  .account__transaction-editor .account__editing-button.fork-save-rule {
-    flex: 1 0 100%;
-  }
-
   // Cards: the light mode colors in dark mode too, the row is light.
   html.fork-dark
     .account__tbody--striped
