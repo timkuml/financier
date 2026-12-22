@@ -2,6 +2,8 @@
 // can in the edit popup (deleteTransaction.js).
 @import "../../../styles/core/variables";
 
+$selection-height: 50px;
+
 .fork-selection,
 .fork-delete-transaction {
   display: none;
@@ -78,47 +80,71 @@
   }
 
   // ---- Selection bar ----
-  // Empty, it must not take part in spreading the buttons over the width.
+  // Its place in the action row is only where it is hooked in: empty, it
+  // must not take part in spreading the buttons over the width.
   fork-selection-bar {
-    display: none;
-
-    &:has(.fork-selection) {
-      display: block;
-      flex: 1;
-    }
+    position: absolute;
   }
 
-  // It takes the place of the other buttons.
-  .account__tr:has(> fork-selection-bar > .fork-selection)
-    > :not(fork-selection-bar) {
+  // The bar has its own buttons.
+  .account__add-button[bulk-edit-transactions] {
     display: none;
   }
 
   .fork-selection {
+    position: fixed;
+    right: 10px;
+    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    left: 10px;
+    z-index: 900; // below the edit popup
     display: flex;
-    width: calc(100vw - 2px);
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px;
-    line-height: 19px; // as high as the action row
+    height: $selection-height;
+    padding: 0 6px;
+    border-radius: 12px;
+    // same shade as the save button of the edit popup
+    background: color-mix(in srgb, var(--fork-green, #{$primary}) 65%, black);
+    color: $white;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     white-space: nowrap;
+    animation: fork-selection-in 400ms ease-out; // APPEAR_MS
 
     button {
-      padding: 3px 0 4px;
+      height: 100%;
+      padding: 0 8px;
       border: 0;
       background: none;
-      color: var(--fork-selection, #{$primary});
+      color: inherit;
       font: inherit;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .fork-selection__delete {
-      color: #d9302c;
+    .fork-selection__close {
+      padding: 0 10px;
+      font-size: 1.2em;
     }
   }
 
-  .fork-selection__count {
-    font-weight: 700;
+  @keyframes fork-selection-in {
+    0% {
+      transform: translateY(calc(100% + 40px));
+      pointer-events: none;
+    }
+
+    55% {
+      transform: none;
+    }
+
+    99% {
+      pointer-events: none;
+    }
+  }
+
+  // "Gelöscht · Rückgängig" above the bar
+  body:has(.fork-selection) .fork-toast {
+    bottom: calc(env(safe-area-inset-bottom) + #{$selection-height + 20px});
   }
 
   // ---- Edit popup: trash can, order of the buttons ----

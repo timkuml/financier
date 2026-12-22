@@ -1,17 +1,23 @@
-// iPhone: as soon as a transaction card is marked, this bar takes the place
-// of the action row:
+// iPhone: as soon as a transaction card is marked, this bar slides in at the
+// bottom of the screen:
 //
-//   1 markiert · Weitere markieren · Bestätigen · Löschen · Abwählen
+//   ✕  1 markiert  Weitere  Bestätigen  Löschen
 //
-// "Weitere markieren" (or a long press on a card, swipeRow.js) starts
-// selecting several: every tap then adds a card or takes it out again.
-// Until then a second tap opens the transaction as before.
+// "Weitere" (or a long press on a card, swipeRow.js) starts selecting
+// several: every tap then adds a card or takes it out again. Until then a
+// second tap opens the transaction as before.
+// The action row at the top stays; using it ends the selection.
 //
 // Upstream hook: <fork-selection-bar> in the action row of
 // src/views/account.html.
 
 import "./rows.scss";
 import { isPhone } from "../mobileRows.js";
+
+// Until then the bar lets taps through (rows.scss): the second tap of a quick
+// double tap is meant for the card below it, not for "Löschen".
+const APPEAR_MS = 400;
+const GAP = 8; // px between a marked card and the bar
 
 angular
   .module("financier")
@@ -33,14 +39,22 @@ angular
 
   .directive(
     "forkSelectionBar",
-    ($rootScope, forkSelection, forkRowActions) => ({
+    ($rootScope, $timeout, forkSelection, forkRowActions) => ({
       restrict: "E",
       scope: true,
       template: `
-        <div class="fork-selection" ng-if="accountCtrl.selectedTransactions.length">
+        <div
+          class="fork-selection"
+          ng-if="accountCtrl.selectedTransactions.length && !accountCtrl.editingTransaction"
+        >
+          <button
+            type="button"
+            class="fork-selection__close"
+            ng-click="bar.clear()"
+            aria-label="{{'FORK_DESELECT' | translate}}"
+          ><i class="fa fa-times"></i></button>
           <span
             class="fork-selection__count"
-            ng-if="selection.multiple || !bar.canConfirm()"
             translate="FORK_SELECTED"
             translate-values="{count: accountCtrl.selectedTransactions.length}"
           ></span>
@@ -56,13 +70,8 @@ angular
           >{{'FORK_CONFIRM' | translate}}</button>
           <button
             type="button"
-            class="fork-selection__delete"
             ng-click="bar.remove($event)"
           >{{'FORK_DELETE' | translate}}</button>
-          <button
-            type="button"
-            ng-click="bar.clear()"
-          >{{'FORK_DESELECT' | translate}}</button>
         </div>
       `,
       link(scope, element) {
@@ -81,6 +90,47 @@ angular
 
         // A tap elsewhere clears the selection, one on the bar does not.
         element.on("click", (event) => event.stopPropagation());
+
+        // Import, Filter etc. end the selection. Capture: these buttons stop
+        // their clicks.
+        element.parent()[0].addEventListener(
+          "click",
+          (event) => {
+            if (
+              isPhone() &&
+              selected().length &&
+              !element[0].contains(event.target)
+            ) {
+              scope.$apply(scope.bar.clear);
+            }
+          },
+          true,
+        );
+
+        // Scrolls up a marked card that lies behind the bar.
+        const uncover = () => {
+          const bar = element[0].querySelector(".fork-selection");
+          const list = document.querySelector(".account .virtual-list");
+          if (!bar || !list || !isPhone()) {
+            return;
+          }
+          const top = bar.getBoundingClientRect().top - GAP;
+          const covered = [...list.querySelectorAll(".st-selected")]
+            .map((row) => row.getBoundingClientRect())
+            .filter((box) => box.bottom > top && box.top < window.innerHeight)
+            .map((box) => box.bottom - top);
+          if (covered.length) {
+            list.scrollBy({ top: Math.max(...covered), behavior: "smooth" });
+          }
+        };
+        let timer;
+        scope.$watchCollection("accountCtrl.selectedTransactions", (list) => {
+          $timeout.cancel(timer);
+          if (list && list.length) {
+            timer = $timeout(uncover, APPEAR_MS, false);
+          }
+        });
+        scope.$on("$destroy", () => $timeout.cancel(timer));
 
         const selectRow = accountCtrl.selectRow;
         accountCtrl.selectRow = (event, index) => {

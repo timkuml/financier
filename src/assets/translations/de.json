@@ -48,7 +48,7 @@
   "YOU_NEED_TO_CLEAR_INCOME": "Du musst {{amount}} an Einzahlungen abgleichen, um dieses Konto auszugleichen.",
   "RECONCILE_CLEARED_BALANCE_MATCHES": "Dein abgeglichener Kontostand stimmt mit dem aktuellen Kontostand überein.",
   "MAKE_A_TRANSFER": "Einen Transfer vornehmen",
-  "BULK_EDIT_TRANSACTIONS_AMOUNT": "Bearbeite ({{number}})",
+  "BULK_EDIT_TRANSACTIONS_AMOUNT": "Bearbeiten ({{number}})",
   "ON_BUDGET": "Im Budget",
   "OFF_BUDGET": "Nicht im Budget",
   "CLOSED": "Geschlossen",

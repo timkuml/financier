@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.76",
+    date: "2026-12-22 15:29",
+    changes: [
+      "iPhone: Die Leiste für markierte Buchungen schiebt sich jetzt unten ins Bild: ✕, Anzahl, Weitere, Bestätigen, Löschen. Die Leiste oben bleibt stehen, ein Tipp auf Import, Filter usw. hebt die Auswahl auf.",
+      "Mac: Der Knopf heißt jetzt „Bearbeiten“ statt „Bearbeite“.",
+    ],
+  },
+  {
     version: "1.75",
     date: "2026-12-22 15:20",
     changes: [

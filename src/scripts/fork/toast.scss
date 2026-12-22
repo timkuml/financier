@@ -9,6 +9,7 @@
   display: flex;
   align-items: center;
   gap: 1em;
+  width: max-content;
   max-width: calc(100vw - 24px);
   padding: 0.7em 1.1em;
   border-radius: 8px;
@@ -16,6 +17,7 @@
   color: $white;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
+  transition: bottom 200ms ease;
 
   button {
     padding: 0.4em 0.2em;
