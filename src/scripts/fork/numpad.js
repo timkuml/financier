@@ -180,6 +180,10 @@ const show = (input) => {
   }
   current = input;
   bar.classList.add("fork-numpad--open");
+  // The tap that focused the field may still be going on: its click must
+  // reach the field, not the bar that just appeared on top of it.
+  bar.style.pointerEvents = "none";
+  setTimeout(() => (bar.style.pointerEvents = ""), 100);
   place();
   // The keyboard animates in; place again once it settled.
   setTimeout(place, 300);

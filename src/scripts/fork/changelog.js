@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.90",
+    date: "2026-12-22 20:54",
+    changes: [
+      "iPhone: Das Feld, in das du tippst, rückt überall von selbst über die Tastatur und die Rechenleiste, auch in den letzten Zeilen des Budgets, in Dialogen und in den Einstellungen.",
+      "iPhone: Lag beim Wechsel ins Betragsfeld die Rechenleiste darüber, konnte sich das Buchungsfenster schließen. Behoben.",
+    ],
+  },
+  {
     version: "1.89",
     date: "2026-12-22 20:50",
     changes: [

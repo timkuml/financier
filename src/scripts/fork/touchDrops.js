@@ -17,10 +17,9 @@
 
 import Drop from "tether-drop";
 
-const MARGIN = 8;
+import { isTouch, visibleArea } from "./visibleArea.js";
 
-const isTouch = () =>
-  window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+const MARGIN = 8;
 
 const openDrops = () => Drop.drops.filter((d) => d.isOpened() && d.drop);
 
@@ -28,6 +27,19 @@ const openDrops = () => Drop.drops.filter((d) => d.isOpened() && d.drop);
 
 function inner(d) {
   return (d.content && d.content.firstElementChild) || null;
+}
+
+// Tether pins some popovers with "bottom" instead of "top" (landscape): there
+// only margin-bottom moves them.
+const getShift = (el) =>
+  (parseFloat(el.style.marginTop) || 0) -
+  (parseFloat(el.style.marginBottom) || 0);
+
+function setShift(el, shift) {
+  const px = Math.round(shift);
+  const pinnedBelow = !!el.style.bottom && el.style.bottom !== "auto";
+  el.style.marginTop = px && !pinnedBelow ? `${px}px` : "";
+  el.style.marginBottom = px && pinnedBelow ? `${-px}px` : "";
 }
 
 function keepAboveKeyboard() {
@@ -68,16 +80,17 @@ function keepAboveKeyboard() {
       active && active !== document.body && el.contains(active);
 
     if (!focusedInside) {
-      if (el.style.marginTop) {
-        el.style.marginTop = "";
+      if (getShift(el)) {
+        setShift(el, 0);
         d.position();
       }
       return;
     }
 
     // Visible area in the same coordinates as getBoundingClientRect.
-    const visibleTop = vv.offsetTop + MARGIN;
-    const visibleBottom = vv.offsetTop + vv.height - MARGIN;
+    const area = visibleArea();
+    const visibleTop = area.top + MARGIN;
+    const visibleBottom = area.bottom - MARGIN;
     const content = inner(d);
 
     // Fit the height into the visible area first.
@@ -90,7 +103,7 @@ function keepAboveKeyboard() {
       }
     }
 
-    const current = parseFloat(el.style.marginTop) || 0;
+    const current = getShift(el);
     const rect = el.getBoundingClientRect();
     const top = rect.top - current; // position without our shift
 
@@ -103,7 +116,7 @@ function keepAboveKeyboard() {
     }
 
     if (Math.round(shift) !== Math.round(current)) {
-      el.style.marginTop = shift ? `${Math.round(shift)}px` : "";
+      setShift(el, shift);
     }
   });
 }
