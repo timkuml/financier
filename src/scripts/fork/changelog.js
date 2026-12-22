@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.89",
+    date: "2026-12-22 20:50",
+    changes: [
+      "iPhone: Nach rechts wischen zeigt jetzt zwei Knöpfe, neben Flagge oder „Bestätigen“ auch „Duplizieren“. Schon ein kurzes Wischen öffnet sie, ganz durchziehen nimmt wie bisher den ersten.",
+      "Mac: „Duplizieren“ steht im Menü „Bearbeiten“, auch für mehrere markierte Buchungen.",
+      "Die Kopie behält alle Angaben samt Datum und Flagge, ist nicht abgeglichen und danach markiert. Transfers und aufgeteilte Buchungen werden vollständig kopiert.",
+    ],
+  },
+  {
     version: "1.88",
     date: "2026-12-22 20:50",
     changes: [

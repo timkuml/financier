@@ -1,13 +1,21 @@
 // What can be done with transactions from the iPhone rows (swipeRow.js), the
 // selection bar (selectionBar.js) and the edit popup (deleteTransaction.js).
 
+import "./duplicate.js";
 import flagDialogHtml from "./flagDialog.html?raw";
 
 angular
   .module("financier")
   .factory(
     "forkRowActions",
-    ($controller, $rootScope, forkImport, flagNames, ngDialog) => ({
+    (
+      $controller,
+      $rootScope,
+      forkDuplicate,
+      forkImport,
+      flagNames,
+      ngDialog,
+    ) => ({
       canConfirm: (list) => list.some(forkImport.isUnconfirmed),
 
       // False when every flag is hidden in the settings.
@@ -22,6 +30,12 @@ angular
         list.forEach((transaction) => {
           transaction.flag = null;
         });
+      },
+
+      // Marks the copy: the next tap opens it.
+      duplicate(list, accountCtrl, manager) {
+        accountCtrl.selectedTransactions = forkDuplicate(list, manager);
+        $rootScope.$broadcast("vsRepeatTrigger");
       },
 
       // Asks which one; a tap next to the popup changes nothing.

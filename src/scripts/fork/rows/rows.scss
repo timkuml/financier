@@ -48,7 +48,9 @@ $selection-bottom: 25px;
     font: inherit;
     font-weight: 700;
     overflow: hidden;
-    transition: width 180ms ease;
+    transition:
+      width 180ms ease,
+      left 180ms ease;
 
     &.fork-swipe__button--moving {
       transition: none;
@@ -68,7 +70,8 @@ $selection-bottom: 25px;
 
   .fork-swipe__button--confirm,
   .fork-swipe__button--unflag,
-  .fork-swipe__button--flag {
+  .fork-swipe__button--flag,
+  .fork-swipe__button--duplicate {
     left: 0;
     background: $dark-primary;
 
@@ -81,6 +84,10 @@ $selection-bottom: 25px;
   .fork-swipe__button--flag {
     background: #66717a; // removing: the color of the flag (swipeRow.js)
     line-height: 1.25; // two lines
+  }
+
+  .fork-swipe__button--duplicate {
+    background: #3a6ea5;
   }
 
   .fork-swipe__button--light {

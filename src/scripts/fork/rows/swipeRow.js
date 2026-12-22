@@ -2,11 +2,12 @@
 //
 // - left: a short swipe shows the red "Löschen" to tap on, a long one
 //   acts at once
-// - right, the same with
+// - right: a short swipe shows two buttons, a long one takes the first. The
+//   second is always "Duplizieren", the first
 //   - unconfirmed imports: "Bestätigen"
 //   - others with a flag: "Flagge entfernen", in the color of the flag
 //   - others without: "Flagge hinzufügen", opens a popup with the flags
-//     (nothing at all when every flag is hidden in the settings)
+//     (missing when every flag is hidden in the settings)
 // - long press: starts selecting several (selectionBar.js)
 //
 // Upstream hook: fork-swipe-row on the repeated element around each row in
@@ -18,6 +19,7 @@ export const START = 10; // px until a move counts as a swipe
 export const EDGE = 16; // px; left edge of the screen belongs to the "back" gesture
 export const BUTTON = 104; // px, width of the opened button (swipeRow.scss)
 export const FULL = 0.6; // of the row width: act at once
+const OPEN = 30; // px, a swipe this short already opens the buttons
 const LONG_PRESS = 500; // ms
 export const SLIDE = 180; // ms, see swipeRow.scss
 
@@ -27,6 +29,7 @@ const LABELS = {
   confirm: "FORK_CONFIRM",
   unflag: "FORK_UNFLAG",
   flag: "FORK_FLAG_ADD",
+  duplicate: "FORK_DUPLICATE",
 };
 
 // Dark text on light flags (yellow, orange), white on the others.
@@ -58,9 +61,8 @@ angular
       const list = () => [scope.$eval(attrs.forkSwipeRow)];
 
       let row = null; // the touched .account__tr
-      let button = null;
+      let buttons = []; // from the edge of the screen inwards
       let side = 0; // -1: swiped to the left, 1: to the right
-      let action = null; // key of LABELS
       let offset = 0;
       let startX = 0;
       let startY = 0;
@@ -69,28 +71,41 @@ angular
       let pressTimer = null;
       let swallowClick = false;
 
-      // Confirming comes first; the next swipe is then about the flag.
-      const actionFor = (direction) => {
+      // Keys of LABELS. Confirming comes first; the next swipe is then about
+      // the flag.
+      const actionsFor = (direction) => {
         if (direction < 0) {
-          return "delete";
+          return ["delete"];
         }
         if (forkRowActions.canConfirm(list())) {
-          return "confirm";
+          return ["confirm", "duplicate"];
         }
         if (list()[0].flag) {
-          return "unflag";
+          return ["unflag", "duplicate"];
         }
         return forkRowActions.canFlag(scope.dbCtrl.budgetRecord)
-          ? "flag"
-          : null;
+          ? ["flag", "duplicate"]
+          : ["duplicate"];
       };
 
-      const act = (event) =>
+      const openWidth = () => buttons.length * BUTTON;
+      // On small screens two open buttons are already more than FULL.
+      const isFull = () =>
+        Math.abs(offset) >
+        Math.max(row.offsetWidth * FULL, openWidth() + BUTTON / 3);
+
+      const act = (action, event) =>
         scope.$apply(() => {
           if (action === "delete") {
             forkRowActions.remove(list(), scope.dbCtrl, event);
           } else if (action === "flag") {
             forkRowActions.flag(list(), scope.dbCtrl.budgetRecord);
+          } else if (action === "duplicate") {
+            forkRowActions.duplicate(
+              list(),
+              scope.accountCtrl,
+              scope.dbCtrl.manager,
+            );
           } else {
             forkRowActions[action](list());
           }
@@ -101,13 +116,11 @@ angular
           row.classList.remove("fork-swipe__row", "fork-swipe__row--moving");
           row.style.transform = "";
         }
-        if (button) {
-          button.remove();
-        }
+        buttons.forEach((button) => button.remove());
         wrap.classList.remove("fork-swipe");
-        row = button = null;
+        row = null;
+        buttons = [];
         offset = side = 0;
-        action = null;
         if (opened === wrap) {
           opened = null;
         }
@@ -116,16 +129,25 @@ angular
       function place(x) {
         offset = x;
         row.style.transform = `translateX(${x}px)`;
-        button.style.width = `${Math.abs(x)}px`;
-        button.classList.toggle(
-          "fork-swipe__button--full",
-          Math.abs(x) > row.offsetWidth * FULL,
-        );
+        // Side by side; the first takes all the room when it is about to act.
+        const full = isFull();
+        const width = Math.abs(x) / (full ? 1 : buttons.length);
+        buttons.forEach((button, i) => {
+          button.style.width = `${full && i ? 0 : width}px`;
+          button.style[side < 0 ? "right" : "left"] = `${i * width}px`;
+          button.classList.toggle("fork-swipe__button--full", full);
+        });
       }
 
+      const setMoving = (moving) => {
+        row.classList.toggle("fork-swipe__row--moving", moving);
+        buttons.forEach((button) =>
+          button.classList.toggle("fork-swipe__button--moving", moving),
+        );
+      };
+
       function slideTo(x, then) {
-        row.classList.remove("fork-swipe__row--moving");
-        button.classList.remove("fork-swipe__button--moving");
+        setMoving(false);
         place(x);
         if (then) {
           setTimeout(then, SLIDE);
@@ -136,19 +158,24 @@ angular
         if (opened === wrap) {
           opened = null;
         }
-        if (row && button) {
+        if (row && buttons.length) {
           slideTo(0, reset);
         }
       });
 
       function begin(direction) {
         side = direction;
-        action = actionFor(direction);
         wrap.classList.add("fork-swipe");
-        row.classList.add("fork-swipe__row", "fork-swipe__row--moving");
-        button = document.createElement("button");
+        row.classList.add("fork-swipe__row");
+        buttons = actionsFor(direction).map(createButton);
+        wrap.append(...buttons);
+        setMoving(true);
+      }
+
+      function createButton(action) {
+        const button = document.createElement("button");
         button.type = "button";
-        button.className = `fork-swipe__button fork-swipe__button--moving fork-swipe__button--${action}`;
+        button.className = `fork-swipe__button fork-swipe__button--${action}`;
         if (action === "unflag") {
           const { flag } = list()[0];
           button.style.background = flag;
@@ -159,10 +186,10 @@ angular
         button.appendChild(label);
         button.addEventListener("click", (event) => {
           event.stopPropagation();
-          act(event);
+          act(action, event);
           close();
         });
-        wrap.appendChild(button);
+        return button;
       }
 
       wrap.addEventListener(
@@ -225,18 +252,16 @@ angular
             if (
               Math.abs(dy) > Math.abs(dx) ||
               (!side && forkSelection.multiple) ||
-              (direction > 0 && startX < EDGE) ||
-              (!side && !actionFor(direction))
+              (direction > 0 && startX < EDGE)
             ) {
-              mode = null; // scrolling, or nothing to do on this side
+              mode = null; // scrolling
               return;
             }
             mode = "swipe";
-            if (!button) {
-              begin(direction);
+            if (buttons.length) {
+              setMoving(true);
             } else {
-              row.classList.add("fork-swipe__row--moving");
-              button.classList.add("fork-swipe__button--moving");
+              begin(direction);
             }
           }
 
@@ -253,8 +278,8 @@ angular
         mode = null;
 
         if (!swiped) {
-          // A tap on the opened row (not on its button) closes it.
-          if (button && row && row.contains(event.target)) {
+          // A tap on the opened row (not on its buttons) closes it.
+          if (buttons.length && row && row.contains(event.target)) {
             swallowClick = true;
             close();
           }
@@ -263,18 +288,19 @@ angular
 
         swallowClick = true;
         const width = row.offsetWidth;
-        if (event.type === "touchend" && Math.abs(offset) > width * FULL) {
+        if (event.type === "touchend" && isFull()) {
+          const [action] = actionsFor(side);
           slideTo(side * width, () => {
-            act(event);
+            act(action, event);
             reset(); // still there if a question was answered with "no"
           });
         } else if (
           event.type === "touchend" &&
-          Math.abs(offset) > BUTTON / 2 &&
+          Math.abs(offset) > OPEN &&
           Math.abs(offset) >= Math.abs(startOffset) - BUTTON / 4
         ) {
           opened = wrap;
-          slideTo(side * BUTTON);
+          slideTo(side * openWidth());
         } else {
           close();
         }
