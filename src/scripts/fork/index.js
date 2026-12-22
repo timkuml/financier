@@ -22,6 +22,7 @@ import "./sync.js";
 import "./syncUi.js";
 import "./backupUi.js";
 import "./inlinePanels.js";
+import "./undo/forkUndo.js";
 import "./transactionFilter.js";
 import "./import/importRules.js";
 import "./import/forkImport.js";

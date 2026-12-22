@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.70",
+    date: "2026-12-22 14:27",
+    changes: [
+      "Rückgängig und Wiederholen: zwei Pfeile links und rechts vom Budgetnamen, am Mac auch ⌘Z und ⇧⌘Z. Gilt für Buchungen, Budgetbeträge, Kategorien, Konten, Flaggen, Regeln und Einstellungen, die letzten 50 Schritte pro Gerät, bis du das Budget verlässt. Ein Import oder „Alle bestätigen“ zählt als ein Schritt.",
+      "Nach dem Löschen erscheint unten kurz „Gelöscht · Rückgängig“.",
+      "Hat ein anderes Gerät denselben Eintrag inzwischen geändert, wird er nicht überschrieben, sondern du bekommst einen Hinweis.",
+    ],
+  },
+  {
     version: "1.69",
     date: "2026-12-22 08:45",
     changes: [
