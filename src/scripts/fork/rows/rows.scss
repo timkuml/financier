@@ -3,6 +3,7 @@
 @import "../../../styles/core/variables";
 
 $selection-height: 50px;
+$selection-bottom: 25px;
 
 .fork-selection,
 .fork-delete-transaction {
@@ -94,17 +95,17 @@ $selection-height: 50px;
   .fork-selection {
     position: fixed;
     right: 10px;
-    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    bottom: calc(env(safe-area-inset-bottom) + #{$selection-bottom});
     left: 10px;
     z-index: 900; // below the edit popup
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: $selection-height;
-    padding: 0 6px;
+    padding: 0 13px 0 14px;
     border-radius: 12px;
-    // same shade as the save button of the edit popup
-    background: color-mix(in srgb, var(--fork-green, #{$primary}) 65%, black);
+    // shade of the save button; stays green in dark mode to stand out
+    background: mix($primary, black, 65%);
     color: $white;
     box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     white-space: nowrap;
@@ -127,6 +128,13 @@ $selection-height: 50px;
     }
   }
 
+  // Small iPhones: no room for the number.
+  @media (max-width: 370px) {
+    .fork-selection__count {
+      display: none;
+    }
+  }
+
   @keyframes fork-selection-in {
     0% {
       transform: translateY(calc(100% + 40px));
@@ -144,7 +152,10 @@ $selection-height: 50px;
 
   // "Gelöscht · Rückgängig" above the bar
   body:has(.fork-selection) .fork-toast {
-    bottom: calc(env(safe-area-inset-bottom) + #{$selection-height + 20px});
+    bottom: calc(
+      env(safe-area-inset-bottom) + #{$selection-height + $selection-bottom +
+        10px}
+    );
   }
 
   // ---- Edit popup: trash can, order of the buttons ----

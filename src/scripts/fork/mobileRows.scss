@@ -16,6 +16,8 @@ $fork-phone-width: 600px;
 $fork-card-height: 52px;
 $fork-date-width: 56px;
 $fork-date-gap: 10px;
+// Cell with the account name, only in "all accounts" (empty in split rows).
+$fork-account-cell: ".account__td--large:not(.account__td--payee):not(.account__td--category)";
 
 @media (max-width: $fork-phone-width) {
   // Only the account view, not the transaction list in the outflow popover
@@ -85,6 +87,7 @@ $fork-date-gap: 10px;
     // split arrow stays tappable
     .account__split-arrow {
       pointer-events: auto;
+      line-height: 20px; // not taller than the category
     }
 
     .account__cell-outflow,
@@ -147,7 +150,6 @@ $fork-date-gap: 10px;
 
     .account__td--large:not(.account__td--payee):not(.account__td--category) {
       grid-column: 3;
-      margin-right: 6px;
     }
 
     .account__td--payee {
@@ -201,12 +203,27 @@ $fork-date-gap: 10px;
           content: none;
         }
       }
+
+      // "All accounts": the account is there too, the memo comes after it.
+      #{$fork-account-cell}:not(:empty) ~ .account__cell-memo {
+        grid-column: 4 / span 2;
+      }
     }
 
     // Memo first in line 2 (no payee): no separator dot.
     .account__td--payee:has(> span > span:empty) ~ .account__cell-memo {
       span span::before {
         content: none;
+      }
+    }
+
+    // After an account name everything gets a dot in front.
+    #{$fork-account-cell}:not(:empty) {
+      ~ .account__cell-memo span span::before,
+      ~ .account__td--payee:has(.fa-exchange.ng-hide)
+        > span
+        > span:not(:empty)::before {
+        content: "\00a0· ";
       }
     }
 
@@ -538,6 +555,11 @@ $fork-date-gap: 10px;
   // Slightly tighter buttons in the action row so they fit in one line.
   .account__add-button {
     padding: 3px 5px 4px;
+  }
+
+  // Without column headers the action row needs its own lower edge.
+  .account__tbody:has(> .account__tr > .account__add-button) {
+    border-bottom: 1px solid $primary; // as the labels, dark mode too
   }
 
   // Action row: equal gaps from edge to edge (the other buttons have

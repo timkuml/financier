@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.77",
+    date: "2026-12-22 15:53",
+    changes: [
+      "iPhone, Alle Konten: Bei Transfers standen Konto und Notiz übereinander, jetzt stehen sie nebeneinander. Zwischen Konto, Empfänger und Notiz steht überall ein Punkt.",
+      "iPhone: Die Auswahlleiste sitzt höher über dem unteren Rand, ✕ und „Löschen“ haben mehr Abstand zur Seite. Im Dark Mode ist sie jetzt gut zu sehen.",
+      "iPhone: Dünne grüne Linie unter der Leiste mit Transaktion, Import und Filter.",
+    ],
+  },
+  {
     version: "1.76",
     date: "2026-12-22 15:29",
     changes: [
