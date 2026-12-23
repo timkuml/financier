@@ -7,6 +7,9 @@
 //                                          transaction
 // - today or earlier, with a repetition -> transaction, and a plan for the
 //                                          next day
+// - repeated daily                      -> only a plan, whatever the date:
+//                                          its amount is that of one day,
+//                                          booked is the sum of a month
 // - open plan                           -> changes the plan, whatever the
 //                                          date; only "Jetzt buchen" books it
 //
@@ -19,7 +22,15 @@
 import repeatHtml from "./repeat.html?raw";
 import { MATCH } from "./planned.js";
 import { shortId } from "../docs.js";
-import { REPEATS, nextDay, toDate, toDay, today } from "./recurrence.js";
+import {
+  REPEATS,
+  isDaily,
+  nextDay,
+  nextGroup,
+  toDate,
+  toDay,
+  today,
+} from "./recurrence.js";
 
 angular
   .module("financier")
@@ -165,6 +176,12 @@ angular
             repeat: doc ? doc.repeat : "none",
             until: doc && doc.until ? toDate(doc.until) : null,
             booking: false,
+            // An existing booking can't become a daily one: that would
+            // replace it by a plan.
+            repeats:
+              !doc && dbCtrl.manager.transactions[trans.id]
+                ? REPEATS.filter((repeat) => repeat !== "day")
+                : REPEATS,
           };
           if (doc) {
             const target = (part) =>
@@ -204,7 +221,7 @@ angular
           // The other side of a split can't be planned on its own.
           const other = trans.transfer;
           if (
-            date <= today() ||
+            (date <= today() && !isDaily(plan)) ||
             (other && other.constructorName === "SplitTransaction")
           ) {
             return false;
@@ -268,7 +285,20 @@ angular
     restrict: "E",
     template: repeatHtml,
     link(scope) {
-      scope.forkRepeats = REPEATS;
+      // Days of a daily one in its first month
+      scope.forkDays = () => {
+        const { date, plan } = scope.transactionCtrl;
+        return date && isDaily(plan)
+          ? nextGroup({
+              repeat: plan.repeat,
+              date: toDay(date),
+              until: plan.until ? toDay(plan.until) : null,
+            }).count
+          : 0;
+      };
+      scope.forkAmount = () => Math.abs(scope.transactionCtrl.value.value || 0);
+      scope.forkSeriesDate = () =>
+        nextGroup(scope.transactionCtrl.plan.series).date;
       scope.forkIsFuture = () => {
         const { date } = scope.transactionCtrl;
         return !!date && toDay(date) > today();
@@ -284,7 +314,13 @@ angular
         const editor = scope.transactionCtrl;
         const { doc } = editor.plan;
         scope.$apply(() => {
-          if (attrs.forkPlanButtons === "book") {
+          if (
+            attrs.forkPlanButtons === "book" &&
+            (isDaily(doc) || isDaily(editor.plan))
+          ) {
+            editor.submit(); // saves the plan, then the sum is booked
+            forkPlanned.book(forkPlanned.get(shortId(doc._id)));
+          } else if (attrs.forkPlanButtons === "book") {
             const now = new Date();
             now.setHours(0, 0, 0, 0);
             if (editor.date > now) {

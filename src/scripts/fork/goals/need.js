@@ -2,7 +2,12 @@
 // numbers in the smallest unit of the currency (cents), money to be spent is
 // positive.
 
-import { monthNumber, monthStart } from "../planned/recurrence.js";
+import {
+  isDaily,
+  isSteady,
+  monthNumber,
+  monthStart,
+} from "../planned/recurrence.js";
 
 export const HORIZON = 12; // months, the first one included
 
@@ -65,12 +70,13 @@ export function needOf({ month, items, carry, floor = 0 }) {
  */
 export function needWithGoal({
   month,
-  items,
+  items: given,
   carry,
   received = 0,
   goal,
   rate = 0,
 }) {
+  const items = levelDays(given, month);
   // It pays what is due this month first. That part lowers this month only:
   // spread over the next ones, something would still be missing here.
   const covered = Math.min(received, Math.max(0, dueIn(items, month)));
@@ -126,6 +132,22 @@ export function needWithGoal({
   const rated = Math.max(least, Math.min(rate, total - covered));
   return { need: rated, even, least, planned: left, own };
 }
+
+// With a daily booking the months differ by a few days. Each pays its own
+// days: seen from a month the later ones cost the same as itself, or a short
+// one would save for the next long one.
+const levelDays = (items, month) =>
+  items.map((item) =>
+    isDaily(item.plan) && monthNumber(item.date) > monthNumber(month)
+      ? {
+          ...item,
+          amount: dueIn(
+            items.filter(({ plan }) => plan === item.plan),
+            month,
+          ),
+        }
+      : item,
+  );
 
 // Planned ones up to the end of the month, what comes in taken off.
 const dueIn = (items, month) =>
@@ -215,8 +237,8 @@ export function forecast({ first, count, items, goal, rate, real }) {
 /**
  * How far the whole goal is, not only this month.
  * - by a day, fill up to: the balance against the amount
- * - planned: the balance against the next day of each series. Monthly ones
- *   count with this month only; what is already booked counts as saved.
+ * - planned: the balance against the next day of each series. Monthly and daily
+ * ones count with this month only; what is already booked counts as saved.
  *   What others pay into the category is no part of the target.
  * - every month: has no end, so what is budgeted this month
  *
@@ -239,7 +261,12 @@ export function progress({
   let target = cost - covered;
 
   const thisMonth = cost > 0;
-  const seen = new Set();
+  // A series due this month is already in `cost`, its next day comes later.
+  const seen = new Set(
+    items
+      .filter(({ plan, date }) => plan && monthNumber(date) <= now)
+      .map(({ plan }) => plan),
+  );
   [...items]
     .sort((a, b) => a.date.localeCompare(b.date))
     .filter(({ date }) => monthNumber(date) > now)
@@ -248,8 +275,7 @@ export function progress({
         return;
       }
       seen.add(plan);
-      const isMonthly = plan && plan.repeat === "month";
-      if (!isMonthly || !thisMonth) {
+      if (!isSteady(plan) || !thisMonth) {
         target += amount;
       }
     });
@@ -257,7 +283,7 @@ export function progress({
   target = Math.max(0, target);
 
   let saved = balance + paid - covered;
-  if (!thisMonth && items.every((i) => i.plan && i.plan.repeat === "month")) {
+  if (!thisMonth && items.every((i) => isSteady(i.plan))) {
     saved = Math.max(saved, budget); // this month was paid without the plan
   }
   if (goal && goal.type === "month") {

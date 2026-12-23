@@ -319,3 +319,44 @@ describe("fork: own rate", () => {
     expect(needs(4000, { goal })).toEqual([4000, 4000, 2000, 0]);
   });
 });
+
+describe("fork: daily booking", () => {
+  const plan = { repeat: "day" };
+  const daily = [
+    { date: "2026-12-31", amount: 31 * 99, plan },
+    { date: "2027-01-31", amount: 31 * 99, plan },
+    { date: "2027-02-28", amount: 28 * 99, plan },
+    { date: "2027-03-31", amount: 31 * 99, plan },
+  ];
+  const run = (items) =>
+    forecast({
+      first: monthNumber(DEC),
+      count: 4,
+      items,
+      goal: null,
+      real: (n) =>
+        n === monthNumber(DEC)
+          ? { rolling: 0, balance: 0, budget: 0, paid: 0 }
+          : null,
+    }).map((m) => m.need);
+
+  it("needs the days of each month, no more in a short one", () => {
+    expect(run(daily)).toEqual([3069, 3069, 2772, 3069]);
+  });
+
+  it("still spreads what comes less often", () => {
+    const yearly = { date: "2027-03-15", amount: 4000 };
+    expect(run([...daily, yearly])).toEqual([4069, 4069, 3772, 4069]);
+  });
+
+  it("shows a series due this month only with this month", () => {
+    const every2 = { repeat: "bimonth" };
+    const items = [
+      ...daily,
+      { date: "2026-12-28", amount: 2000, plan: every2 },
+      { date: "2027-02-28", amount: 2000, plan: every2 },
+    ];
+    const state = { month: DEC, items, paid: 0, balance: 0, carry: 0 };
+    expect(progress({ ...state, budget: 0 }).target).toBe(5069);
+  });
+});

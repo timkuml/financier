@@ -72,7 +72,11 @@
           {{entry.name}}
           <small
             ><span ng-if="entry.plan.repeat !== 'none'"
-              >{{'FORK_REPEAT_' + entry.plan.repeat | translate}} · </span
+              >{{'FORK_REPEAT_' + entry.plan.repeat | translate}}<span
+                ng-if="entry.count > 1"
+                >, {{entry.count}} × {{entry.single | forkMoney:dbCtrl}}</span
+              >
+              · </span
             >{{entry.date | forkDay}}</small
           >
         </span>

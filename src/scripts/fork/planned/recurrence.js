@@ -2,12 +2,20 @@
 // ("2026-12-31"), so they compare alphabetically and know no time zone.
 //
 // A plan has: date (next due day), day (day of the month it is meant for,
-// e.g. 31), repeat ("none" | "month" | "quarter" | "year"), until (last
-// possible day or null).
+// e.g. 31), repeat (REPEATS), until (last possible day or null).
+//
+// A daily one appears once per month, with the number of its open days:
+// see groups().
 
-const MONTHS = { month: 1, quarter: 3, year: 12 };
+const MONTHS = { month: 1, bimonth: 2, quarter: 3, year: 12 };
 
-export const REPEATS = ["none", "month", "quarter", "year"];
+export const REPEATS = ["none", "day", "month", "bimonth", "quarter", "year"];
+
+export const isDaily = (plan) => !!plan && plan.repeat === "day";
+
+// Comes in every month: nothing to be saved for in the months before.
+export const isSteady = (plan) =>
+  !!plan && (plan.repeat === "day" || plan.repeat === "month");
 
 const two = (n) => String(n).padStart(2, "0");
 
@@ -43,11 +51,21 @@ export const dayDistance = (a, b) =>
     (Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000,
   );
 
+export const addDays = (day, count) => {
+  const date = toDate(day);
+  date.setDate(date.getDate() + count);
+  return toDay(date);
+};
+
 /**
  * The due day after `date`; null if there is none.
  * The 31st becomes the last day of a shorter month, then the 31st again.
  */
 export function nextDay({ date, day, repeat, until }) {
+  if (repeat === "day") {
+    const next = addDays(date, 1);
+    return until && next > until ? null : next;
+  }
   const step = MONTHS[repeat];
   if (!step) {
     return null;
@@ -60,13 +78,34 @@ export function nextDay({ date, day, repeat, until }) {
   return until && next > until ? null : next;
 }
 
-/** All due days from the next one up to and including `end`. */
-export function dueDays(plan, end) {
-  const days = [];
-  let { date } = plan;
-  while (date && date <= end) {
-    days.push(date);
-    date = nextDay({ ...plan, date });
+/**
+ * What is booked together next: one day, or the open days of a month for a
+ * daily one, due at the end of the month.
+ * @returns {{first: string, date: string, count: number}}
+ */
+export function nextGroup(plan) {
+  const first = plan.date;
+  if (!isDaily(plan)) {
+    return { first, date: first, count: 1 };
   }
-  return days;
+  const end = monthEnd(first);
+  const date = plan.until && plan.until < end ? plan.until : end;
+  return date < first
+    ? { first, date: first, count: 1 }
+    : { first, date, count: dayDistance(first, date) + 1 };
+}
+
+/** All groups due up to and including `end`. */
+export function groups(plan, end) {
+  const list = [];
+  let { date } = plan;
+  while (date) {
+    const group = nextGroup({ ...plan, date });
+    if (group.date > end) {
+      break;
+    }
+    list.push(group);
+    date = nextDay({ ...plan, date: group.date });
+  }
+  return list;
 }

@@ -6,6 +6,7 @@
 
 import plannedPageHtml from "./plannedPage.html?raw";
 import {
+  isSteady,
   monthEnd,
   monthNumber,
   monthStart,
@@ -61,7 +62,7 @@ angular
               .entries(monthEnd(start))
               // overdue ones belong to the current month
               .filter((e) => number === now || e.date >= start);
-            const monthly = list.filter((e) => e.plan.repeat === "month");
+            const monthly = list.filter((e) => isSteady(e.plan));
             // What comes every month would hide the special ones.
             const short =
               number !== now &&
@@ -72,9 +73,7 @@ angular
               name: $filter("date")(toDate(start), "MMMM yyyy"),
               entries: list,
               sum: sum(list, "effect"), // transfers cost nothing
-              special: short
-                ? list.filter((e) => e.plan.repeat !== "month")
-                : null,
+              special: short ? list.filter((e) => !isSteady(e.plan)) : null,
               hidden: monthly.length,
               openAtFirst: number === now,
             };

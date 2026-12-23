@@ -22,9 +22,16 @@ angular
         // Each planned booking once, with its next day.
         const plans = [];
         (forkPlanned.spending(horizon).get(category.id) || []).forEach(
-          ({ plan, date, amount }) => {
+          ({ plan, date, amount, count }) => {
             if (!plans.some((p) => p.plan === plan)) {
-              plans.push({ plan, date, amount, name: forkPlanned.label(plan) });
+              plans.push({
+                plan,
+                date,
+                amount,
+                count,
+                single: amount / count,
+                name: forkPlanned.label(plan),
+              });
             }
           },
         );

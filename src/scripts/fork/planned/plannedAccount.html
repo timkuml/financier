@@ -74,7 +74,9 @@
               | translate}}</b
             ><span ng-if="entry.plan.repeat !== 'none'"
               ><i class="fa fa-repeat"></i> {{'FORK_REPEAT_' + entry.plan.repeat
-              | translate}}</span
+              | translate}}<span ng-if="entry.count > 1"
+                >, {{entry.count}} × {{entry.single | forkMoney:dbCtrl}}</span
+              ></span
             ><span ng-if="entry.plan.memo"
               ><span ng-if="entry.plan.repeat !== 'none'"> · </span
               >{{entry.plan.memo}}</span

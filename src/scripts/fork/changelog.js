@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.103",
+    date: "2026-12-23 16:40",
+    changes: [
+      "Geplante Buchungen: neue Wiederholung „Alle 2 Monate“.",
+      "Geplante Buchungen: neue Wiederholung „Täglich“, zum Beispiel für einen Vertrag mit 0,99 € am Tag. Du trägst den Betrag für einen Tag ein, und die App zählt die Tage des Monats. Überall steht nur eine Zeile pro Monat, fällig am letzten Tag, und „Jetzt buchen“ macht daraus eine einzige Buchung über die Summe.",
+      "Ziele: Ist eine Buchung in diesem Monat fällig, zählt der Ring nicht schon den nächsten Termin mit.",
+    ],
+  },
+  {
     version: "1.102",
     date: "2026-12-23 14:42",
     changes: [
