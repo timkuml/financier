@@ -27,6 +27,11 @@ const en = {
     "Everyone whose face or finger is stored on this device can then open the budget. The code or password keeps working.",
   FORK_LOCK_BIOMETRICS_DONE: "Turned on for this device.",
   FORK_LOCK_BIOMETRICS_FAILED: "{{name}} was cancelled. Please try again.",
+  FORK_LOCK_OFFER: "Unlock with {{name}} next time?",
+  FORK_LOCK_OFFER_WHO:
+    "Works for everyone whose face or finger is stored on this device.",
+  FORK_LOCK_OFFER_ON: "Turn on",
+  FORK_LOCK_OFFER_NEVER: "Don't ask again",
   FORK_LOCK_OPEN: "Open",
   FORK_LOCK_FORGOTTEN: "Forgotten?",
   FORK_LOCK_RESET_HINT:
@@ -71,6 +76,11 @@ const de = {
   FORK_LOCK_BIOMETRICS_DONE: "Auf diesem Gerät eingeschaltet.",
   FORK_LOCK_BIOMETRICS_FAILED:
     "{{name}} wurde abgebrochen. Bitte noch einmal versuchen.",
+  FORK_LOCK_OFFER: "Nächstes Mal mit {{name}} entsperren?",
+  FORK_LOCK_OFFER_WHO:
+    "Gilt für jeden, dessen Gesicht oder Finger auf diesem Gerät hinterlegt ist.",
+  FORK_LOCK_OFFER_ON: "Einschalten",
+  FORK_LOCK_OFFER_NEVER: "Nicht mehr fragen",
   FORK_LOCK_OPEN: "Öffnen",
   FORK_LOCK_FORGOTTEN: "Vergessen?",
   FORK_LOCK_RESET_HINT:

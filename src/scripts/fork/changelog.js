@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.107",
+    date: "2026-12-23 18:32",
+    changes: [
+      "Sperre: Öffnest du ein Budget mit Code oder Passwort, fragt ein kleiner Hinweis, ob du es nächstes Mal mit Face ID oder Touch ID entsperren willst. „Einschalten“ erledigt es sofort, „Nicht mehr fragen“ merkt sich das Gerät für dieses Budget. Er erscheint nur, wenn das Gerät es kann und es noch aus ist.",
+    ],
+  },
+  {
     version: "1.106",
     date: "2026-12-23 18:30",
     changes: [

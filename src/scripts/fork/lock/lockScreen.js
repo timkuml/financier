@@ -7,6 +7,7 @@
 import "./lock.scss";
 import toast from "../toast.js";
 import biometrics from "./biometrics.js";
+import "./biometricsHint.js";
 import lockScreenHtml from "./lockScreen.html?raw";
 
 const CHECK_EVERY = 5000; // ms
@@ -16,7 +17,17 @@ angular
   .module("financier")
   .factory(
     "forkLockScreen",
-    ($q, $rootScope, $compile, $state, $timeout, $translate, db, forkLock) => {
+    (
+      $q,
+      $rootScope,
+      $compile,
+      $state,
+      $timeout,
+      $translate,
+      db,
+      forkLock,
+      forkBiometricsHint,
+    ) => {
       let shown = null; // { budgetId, element, scope, answer }
 
       // Shortcuts of the app must not see what is typed here, nor work
@@ -53,6 +64,7 @@ angular
         if (shown) {
           finish(false);
         }
+        forkBiometricsHint.hide();
         const answer = $q.defer();
         const scope = $rootScope.$new(true);
         const screen = (scope.screen = {
@@ -93,7 +105,10 @@ angular
         screen.submit = () =>
           run(
             () => forkLock.tryPassword(budgetId, lock, screen.value),
-            () => finish(true),
+            () => {
+              finish(true);
+              forkBiometricsHint.offer(budgetId, lock, screen.name);
+            },
           );
 
         screen.reset = () =>
@@ -190,7 +205,7 @@ angular
     },
   )
 
-  .run(($rootScope, $state, forkLock, forkLockScreen) => {
+  .run(($rootScope, $state, forkLock, forkLockScreen, forkBiometricsHint) => {
     $rootScope.$on("$stateChangeStart", (e, to, params) =>
       forkLockScreen.dismiss(params.budgetId),
     );
@@ -198,6 +213,7 @@ angular
       forkLockScreen.dismiss(params.budgetId);
       if (!params.budgetId || !forkLock.isOpen(params.budgetId)) {
         forkLock.left(); // asks again when the budget is opened again
+        forkBiometricsHint.hide();
       }
     });
     // A locked budget opened by its address and then left again.
