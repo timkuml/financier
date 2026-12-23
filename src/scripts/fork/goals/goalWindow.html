@@ -1,0 +1,118 @@
+<h2
+  class="fork-sheet__title"
+  translate="FORK_GOAL_TITLE"
+  translate-values="{name: ui.category.name}"
+></h2>
+
+<form ng-submit="ui.submit()" autocomplete="off">
+  <div class="fork-sheet__tabs">
+    <button
+      type="button"
+      class="fork-sheet__secondary"
+      ng-repeat="mode in ui.modes"
+      ng-class="{'fork-sheet__secondary--on': ui.draft.mode === mode}"
+      ng-click="ui.draft.mode = mode"
+    >
+      {{'FORK_GOAL_MODE_' + mode | translate}}
+    </button>
+  </div>
+
+  <div ng-if="ui.draft.mode !== 'own'">
+    <p class="fork-sheet__label">{{'FORK_GOAL_FROM_PLANNED' | translate}}</p>
+    <p class="fork-sheet__hint" ng-if="!ui.plans.length">
+      {{'FORK_GOAL_NO_PLANNED' | translate}}
+    </p>
+    <div class="fork-sheet__list fork-sheet__list--scroll">
+      <div class="fork-sheet__row" ng-repeat="entry in ui.plans">
+        <span class="fork-sheet__name">
+          {{entry.name}}
+          <small
+            ><span ng-if="entry.plan.repeat !== 'none'"
+              >{{'FORK_REPEAT_' + entry.plan.repeat | translate}} · </span
+            >{{entry.date | forkDay}}</small
+          >
+        </span>
+        <span class="fork-sheet__amount"
+          >{{entry.amount | forkMoney:dbCtrl}}</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="ui.hasOwn()">
+    <p class="fork-sheet__label">
+      {{(ui.draft.mode === 'both' ? 'FORK_GOAL_OWN_TOO' : 'FORK_GOAL_OWN') |
+      translate}}
+    </p>
+    <div class="fork-sheet__fields">
+      <select
+        class="fork-sheet__field"
+        aria-label="{{'FORK_GOAL_OWN' | translate}}"
+        ng-model="ui.draft.type"
+        ng-options="t as ('FORK_GOAL_TYPE_' + t | translate) for t in ui.types"
+      ></select>
+      <input
+        type="text"
+        inputmode="decimal"
+        class="fork-sheet__field fork-sheet__field--amount"
+        aria-label="{{'AMOUNT' | translate}}"
+        placeholder="{{'AMOUNT' | translate}}"
+        transaction-value
+        ng-model="ui.draft.amount"
+      />
+    </div>
+    <div ng-if="ui.draft.type === 'date'">
+      <p class="fork-sheet__label">{{'FORK_GOAL_DAY' | translate}}</p>
+      <input
+        type="date"
+        class="fork-sheet__field"
+        aria-label="{{'FORK_GOAL_DAY' | translate}}"
+        ng-model="ui.draft.day"
+      />
+    </div>
+  </div>
+
+  <div class="fork-sheet__box" ng-if="ui.result">
+    <div>
+      <span>{{'FORK_GOAL_CARRY' | translate}}</span>
+      <span>{{ui.result.carry | forkMoney:dbCtrl}}</span>
+    </div>
+    <div ng-if="ui.draft.mode !== 'own'">
+      <span>{{'FORK_GOAL_PLANNED_NEED' | translate}}</span>
+      <span>{{ui.result.planned | forkMoney:dbCtrl}}</span>
+    </div>
+    <div ng-if="ui.hasOwn()">
+      <span>{{'FORK_GOAL_OWN' | translate}}</span>
+      <span
+        ><span ng-if="ui.draft.mode === 'both'">+ </span>{{ui.result.own |
+        forkMoney:dbCtrl}}</span
+      >
+    </div>
+    <div class="fork-sheet__sum">
+      <span
+        translate="FORK_GOAL_NEED"
+        translate-values="{month: ui.monthName}"
+      ></span>
+      <span>{{ui.result.need | forkMoney:dbCtrl}}</span>
+    </div>
+    <div ng-if="ui.result.missing">
+      <span>{{'FORK_GOAL_MISSING' | translate}}</span>
+      <span>{{ui.result.missing | forkMoney:dbCtrl}}</span>
+    </div>
+  </div>
+
+  <button type="submit" class="fork-sheet__primary" ng-disabled="!ui.ready()">
+    {{'SAVE' | translate}}
+  </button>
+  <button
+    type="button"
+    class="fork-sheet__secondary"
+    ng-if="ui.exists || ui.plans.length"
+    ng-click="ui.remove()"
+  >
+    {{'FORK_GOAL_REMOVE' | translate}}
+  </button>
+  <button type="button" class="fork-sheet__secondary" ng-click="close()">
+    {{'CANCEL' | translate}}
+  </button>
+</form>

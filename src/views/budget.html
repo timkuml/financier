@@ -286,6 +286,7 @@
                     ng-model="category.note"
                   ></i>
                 </div>
+                <fork-goal-ring></fork-goal-ring>
               </div>
             </div>
             <div
@@ -312,6 +313,8 @@
                 ng-model-options="{ getterSetter: true }"
                 title="{{month.categories[category.id].note}}"
               ></i>
+
+              <fork-goal-missing></fork-goal-missing>
 
               <i
                 class="fa fa-caret-down budget__auto-suggest"
@@ -351,6 +354,7 @@
             >
               <span
                 class="fork-available__pill"
+                fork-goal-pill
                 ng-class="{'fork-available__pill--plus': month.categoryCache[category.id].balance > 0, 'fork-available__pill--minus': month.categoryCache[category.id].balance < 0}"
               >
                 {{(month.categoryCache[category.id].balance || 0) | intCurrency

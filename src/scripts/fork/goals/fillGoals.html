@@ -1,0 +1,77 @@
+<h2 class="fork-sheet__title">{{'FORK_FILL_TITLE' | translate}}</h2>
+
+<form ng-submit="fill.submit()" autocomplete="off">
+  <div class="fork-sheet__box">
+    <div>
+      <span>{{'FORK_FILL_FREE' | translate}}</span>
+      <b>{{fill.free | forkMoney:dbCtrl}}</b>
+    </div>
+    <div>
+      <span>{{'FORK_FILL_MISSING' | translate}}</span>
+      <b>{{fill.missing | forkMoney:dbCtrl}}</b>
+    </div>
+  </div>
+
+  <p class="fork-sheet__hint" ng-if="!fill.list.length">
+    {{'FORK_FILL_NOTHING' | translate}}
+  </p>
+
+  <div ng-if="fill.list.length">
+    <p class="fork-sheet__label">{{'FORK_FILL_ORDER' | translate}}</p>
+    <div class="fork-sheet__list fork-sheet__list--fill">
+      <div
+        class="fork-sheet__row"
+        ng-repeat="entry in fill.list track by entry.id"
+      >
+        <span class="fork-sheet__name">
+          {{entry.name}}
+          <small>
+            <span ng-if="entry.due"
+              >{{'FORK_FILL_DUE' | translate}} {{entry.due | forkDay}}</span
+            >
+            <span ng-if="!entry.due"
+              >{{'FORK_GOAL_TYPE_' + entry.type | translate}}</span
+            >
+            <span
+              ng-if="entry.missing > (entry.amount || 0)"
+              translate="FORK_FILL_STILL"
+              translate-values="{amount: (entry.missing - (entry.amount || 0) | forkMoney:dbCtrl)}"
+            ></span>
+          </small>
+        </span>
+        <input
+          type="text"
+          inputmode="decimal"
+          class="fork-sheet__field fork-sheet__field--amount"
+          ng-class="{'fork-sheet__field--short': entry.missing > (entry.amount || 0)}"
+          aria-label="{{entry.name}}"
+          transaction-value
+          ng-model="entry.amount"
+        />
+      </div>
+    </div>
+    <p
+      class="fork-sheet__hint"
+      ng-if="fill.rest() >= 0"
+      translate="FORK_FILL_REST"
+      translate-values="{amount: (fill.rest() | forkMoney:dbCtrl)}"
+    ></p>
+    <p
+      class="fork-sheet__hint"
+      ng-if="fill.rest() < 0"
+      translate="FORK_FILL_TOO_MUCH"
+      translate-values="{amount: (-fill.rest() | forkMoney:dbCtrl)}"
+    ></p>
+    <button
+      type="submit"
+      class="fork-sheet__primary"
+      ng-disabled="!fill.ready()"
+      translate="FORK_FILL_SUBMIT"
+      translate-values="{amount: (fill.sum() | forkMoney:dbCtrl)}"
+    ></button>
+  </div>
+
+  <button type="button" class="fork-sheet__secondary" ng-click="close()">
+    {{'CANCEL' | translate}}
+  </button>
+</form>

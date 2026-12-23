@@ -1,5 +1,6 @@
 // "Verfügbar" (moveMoney.js) in the budget view.
 @import "../../../styles/core/variables";
+@import "../../../styles/core/zindex";
 
 .fork-available {
   cursor: pointer;
@@ -34,5 +35,119 @@ html.fork-dark {
   .fork-available__pill--minus {
     background-color: #5a2422;
     color: #ffb3ae;
+  }
+}
+
+// ---- Goals (goals.js) ----
+.fork-available__pill--missing {
+  background-color: #ffe09a;
+  color: #6b4c00;
+}
+
+html.fork-dark .fork-available__pill--missing {
+  background-color: #57440f;
+  color: #ffe3a0;
+}
+
+// Name on the left, note icon and ring at the right edge
+.budget__category-label-container--category .budget__category-name {
+  flex: 1;
+}
+
+.fork-ring {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  // easier to hit than it looks, without covering the neighboring rows
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -3px -6px -4px -8px;
+  }
+
+  svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    transform: rotate(-90deg);
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 3.6;
+  }
+}
+
+.fork-ring__back {
+  stroke: #ffe3a3;
+}
+
+.fork-ring--green .fork-ring__part {
+  stroke: $primary;
+}
+
+.fork-ring--yellow .fork-ring__part {
+  stroke: #f0ad1d;
+}
+
+.fork-ring--red .fork-ring__part {
+  stroke: #d9302a;
+}
+
+html.fork-dark .fork-ring__back {
+  stroke: #57440f;
+}
+
+fork-goal-missing {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: $z-month-cell-note;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: #ffe09a;
+  color: #6b4c00;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  pointer-events: none; // a tap goes into the field
+
+  &:empty {
+    display: none;
+  }
+
+  // Writing: nothing may cover the amount.
+  .budget__month-cell--input:focus-within & {
+    display: none;
+  }
+
+  // The note icon stays where it was.
+  .budget__month-row-note--showing ~ & {
+    left: 1.6em;
+  }
+}
+
+html.fork-dark fork-goal-missing {
+  background: #57440f;
+  color: #ffe3a0;
+}
+
+.fork-sheet {
+  .fork-sheet__list--fill {
+    max-height: 45vh;
+    overflow-y: auto;
+  }
+
+  .fork-sheet__row input.fork-sheet__field--short {
+    background: #ffe09a;
+    color: #6b4c00;
   }
 }

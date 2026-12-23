@@ -1,0 +1,99 @@
+// Window of a goal: from the planned bookings, an own one or both, with the
+// calculation for the month below.
+
+import goalWindowHtml from "./goalWindow.html?raw";
+import {
+  monthEnd,
+  monthNumber,
+  monthStart,
+  toDate,
+  toDay,
+} from "../planned/recurrence.js";
+
+angular
+  .module("financier")
+  .factory(
+    "forkGoalWindow",
+    ($filter, forkSheet, forkGoals, forkPlanned) =>
+      (dbCtrl, month, category) => {
+        const stored = forkGoals.get(category.id);
+        const horizon = monthEnd(monthStart(monthNumber(month.date) + 11));
+
+        // Each planned booking once, with its next day.
+        const plans = [];
+        (forkPlanned.spending(horizon).get(category.id) || []).forEach(
+          ({ plan, date, amount }) => {
+            if (!plans.some((p) => p.plan === plan)) {
+              plans.push({ plan, date, amount, name: forkPlanned.label(plan) });
+            }
+          },
+        );
+        plans.sort((a, b) => a.date.localeCompare(b.date));
+
+        const goal = (values) => ({
+          ...values,
+          amount: values.amount || 0,
+          date: values.day ? toDay(values.day) : null,
+        });
+
+        const ui = {
+          category,
+          plans,
+          monthName: $filter("date")(toDate(month.date), "MMMM"),
+          exists: forkGoals.hasOwn(category.id),
+          draft: {
+            mode:
+              stored.mode === "off" ||
+              (stored.mode === "planned" && !plans.length)
+                ? plans.length && stored.mode !== "off"
+                  ? "planned"
+                  : "own"
+                : stored.mode,
+            type: stored.type,
+            amount: stored.amount || undefined,
+            day: stored.date ? toDate(stored.date) : null,
+          },
+          modes: ["planned", "own", "both"],
+          types: ["month", "fill", "date"],
+
+          info: () =>
+            forkGoals.info(dbCtrl, month, category.id, goal(ui.draft)),
+          hasOwn: () => ui.draft.mode !== "planned",
+          ready: () =>
+            !ui.hasOwn() ||
+            (ui.draft.amount > 0 &&
+              (ui.draft.type !== "date" ||
+                (!!ui.draft.day && toDay(ui.draft.day) >= month.date))),
+
+          submit() {
+            if (ui.ready()) {
+              forkGoals.save(category.id, goal(ui.draft));
+              sheet.close();
+            }
+          },
+
+          // Planned ones alone would show a ring again: switched off then.
+          remove() {
+            forkGoals.save(category.id, {
+              ...goal(ui.draft),
+              mode: plans.length ? "off" : "planned",
+            });
+            sheet.close();
+          },
+        };
+
+        // The result is a new object each time: only look at it when
+        // something has changed.
+        const sheet = forkSheet.open({
+          template: goalWindowHtml,
+          dbCtrl,
+          values: { ui },
+        });
+        sheet.scope.$watch(
+          () => JSON.stringify(ui.info()),
+          (text) => {
+            ui.result = JSON.parse(text);
+          },
+        );
+      },
+  );
