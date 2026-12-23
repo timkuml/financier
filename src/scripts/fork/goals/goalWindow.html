@@ -17,6 +17,50 @@
     </button>
   </div>
 
+  <div class="fork-goal" ng-if="ui.result">
+    <div class="fork-goal__head">
+      <b>{{ui.result.progress.saved | forkMoney:dbCtrl}}</b>
+      <span
+        translate="FORK_GOAL_OF"
+        translate-values="{amount: (ui.result.progress.target | forkMoney:dbCtrl)}"
+      ></span>
+      <b class="fork-goal__percent">{{ui.percent}} %</b>
+    </div>
+    <div class="fork-goal__bar">
+      <div ng-style="{width: ui.result.progress.part * 100 + '%'}"></div>
+    </div>
+    <p class="fork-goal__left">
+      <span
+        ng-if="ui.result.progress.left"
+        translate="FORK_GOAL_LEFT"
+        translate-values="{amount: (ui.result.progress.left | forkMoney:dbCtrl)}"
+      ></span>
+      <span ng-if="!ui.result.progress.left"
+        ><i class="fa fa-check"></i> {{'FORK_GOAL_REACHED' | translate}}</span
+      >
+    </p>
+
+    <div ng-if="ui.path">
+      <div class="fork-goal__path">
+        <div
+          class="fork-goal__column"
+          ng-repeat="column in ui.path.columns"
+          title="{{column.title}}"
+        >
+          <div class="fork-goal__space">
+            <div class="fork-goal__open" ng-style="{height: column.open}"></div>
+            <div class="fork-goal__real" ng-style="{height: column.real}"></div>
+          </div>
+          <small>{{column.name}}</small>
+        </div>
+      </div>
+      <p class="fork-goal__legend">
+        <i class="fork-goal__real"></i> {{'FORK_GOAL_PATH_REAL' | translate}}
+        <i class="fork-goal__open"></i> {{'FORK_GOAL_PATH_OPEN' | translate}}
+      </p>
+    </div>
+  </div>
+
   <div ng-if="ui.draft.mode !== 'own'">
     <p class="fork-sheet__label">{{'FORK_GOAL_FROM_PLANNED' | translate}}</p>
     <p class="fork-sheet__hint" ng-if="!ui.plans.length">

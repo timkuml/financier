@@ -86,15 +86,11 @@ html.fork-dark .fork-available__pill--missing {
 }
 
 .fork-ring__back {
-  stroke: #ffe3a3;
+  stroke: #d3e6c8;
 }
 
 .fork-ring--green .fork-ring__part {
   stroke: $primary;
-}
-
-.fork-ring--yellow .fork-ring__part {
-  stroke: #f0ad1d;
 }
 
 .fork-ring--red .fork-ring__part {
@@ -102,7 +98,7 @@ html.fork-dark .fork-available__pill--missing {
 }
 
 html.fork-dark .fork-ring__back {
-  stroke: #57440f;
+  stroke: #35472c;
 }
 
 fork-goal-missing {
@@ -149,5 +145,109 @@ html.fork-dark fork-goal-missing {
   .fork-sheet__row input.fork-sheet__field--short {
     background: #ffe09a;
     color: #6b4c00;
+  }
+}
+
+// Window: how far the whole goal is
+.fork-goal {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--sheet-paper);
+  color: var(--sheet-ink);
+
+  --goal-real: #{$primary};
+  --goal-open: color-mix(in srgb, var(--goal-real) 28%, transparent);
+}
+
+.fork-goal__head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  b:first-child {
+    font-size: 1.45em;
+  }
+
+  span {
+    flex: 1;
+    color: var(--sheet-muted);
+  }
+}
+
+.fork-goal__percent {
+  font-size: 1.1em;
+}
+
+.fork-goal__bar {
+  height: 14px;
+  margin: 8px 0 6px;
+  border-radius: 7px;
+  background: var(--goal-open);
+  overflow: hidden;
+
+  div {
+    height: 100%;
+    border-radius: 7px;
+    background: var(--goal-real);
+    transition: width 0.3s ease;
+  }
+}
+
+.fork-goal__left,
+.fork-goal__legend {
+  margin: 0;
+  color: var(--sheet-muted);
+  font-size: 0.87em;
+}
+
+.fork-goal__path {
+  display: flex;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.fork-goal__column {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+
+  small {
+    color: var(--sheet-muted);
+    font-size: 11px;
+  }
+}
+
+.fork-goal__space {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 70px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fork-goal__real {
+  background: var(--goal-real);
+}
+
+.fork-goal__open {
+  background: var(--goal-open);
+}
+
+.fork-goal__legend {
+  margin-top: 4px;
+
+  i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 3px;
+    border-radius: 3px;
+  }
+
+  i + i,
+  .fork-goal__open {
+    margin-left: 10px;
   }
 }

@@ -25,7 +25,8 @@ angular
             const info = forkGoals.info(dbCtrl, month, id);
             return info && { id, name, ...info };
           })
-          .filter((entry) => entry && entry.missing > 0);
+          // 0 was entered: not this month
+          .filter((entry) => entry && entry.missing > 0 && !entry.zero);
 
         const free = month.cache.totalAvailable;
         const list = distribute(missing, free);
@@ -66,7 +67,8 @@ angular
         }
         Object.keys(dbCtrl.categories).forEach((id) => {
           const { outflow = 0 } = last.categoryCache[id] || {};
-          if (outflow < 0 && !budgetOf(month, id)) {
+          const isZero = (month.categories[id] || {}).forkZero;
+          if (outflow < 0 && !budgetOf(month, id) && !isZero) {
             month.setBudget(id, -outflow);
           }
         });

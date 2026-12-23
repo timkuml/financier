@@ -8,6 +8,17 @@
 
 export default [
   {
+    version: "1.100",
+    date: "2026-12-23 14:18",
+    changes: [
+      "Ziele: Die Folgemonate zeigen jetzt eine gleichmäßige Rate bis zum Ziel. Ein leerer Monat zählt so, als würdest du den Vorschlag noch eintragen. Steht ein Betrag drin, gilt der, und die Monate danach teilen sich den Rest.",
+      "Budgetfeld: Eine eingetippte 0 bleibt jetzt als „0,00“ stehen und heißt: diesen Monat bewusst nichts. Bei Zielen übernehmen dann die Monate danach.",
+      "Budget: Nach dem Neuladen standen Beträge kurz mit Punkt statt Komma da („800.00“) und blieben so. Behoben, denn ein Klick in so ein Feld hätte 80.000 daraus gemacht.",
+      "Der Ring neben der Kategorie zeigt, wie weit das ganze Ziel ist, nicht nur der Monat. Was im Monat fehlt, steht weiter im Budgetfeld.",
+      "Ziel-Fenster: Oben steht, wie viel schon da ist und wie viel insgesamt noch fehlt, mit Balken. Bei einem Ziel bis zu einem Datum kommt der Weg dorthin Monat für Monat dazu.",
+    ],
+  },
+  {
     version: "1.99",
     date: "2026-12-23 08:58",
     changes: [

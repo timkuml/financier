@@ -90,9 +90,28 @@ angular
           values: { ui },
         });
         sheet.scope.$watch(
-          () => JSON.stringify(ui.info()),
+          () =>
+            JSON.stringify([
+              ui.info(),
+              ui.hasOwn() && ui.ready()
+                ? forkGoals.path(dbCtrl, category.id, goal(ui.draft))
+                : null,
+            ]),
           (text) => {
-            ui.result = JSON.parse(text);
+            const [result, path] = JSON.parse(text);
+            ui.result = result;
+            ui.percent = result && Math.floor(result.progress.part * 100);
+            ui.path = path && {
+              columns: path.map(({ month: date, real, level }) => {
+                const top = Math.max(ui.draft.amount, path.at(-1).level);
+                return {
+                  name: $filter("date")(toDate(date), "MMM").slice(0, 3),
+                  title: `${$filter("date")(toDate(date), "MMMM yyyy")}: ${$filter("forkMoney")(level, dbCtrl)}`,
+                  real: `${(real / top) * 100}%`,
+                  open: `${((level - real) / top) * 100}%`,
+                };
+              }),
+            };
           },
         );
       },

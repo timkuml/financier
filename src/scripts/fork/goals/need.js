@@ -2,7 +2,7 @@
 // numbers in the smallest unit of the currency (cents), money to be spent is
 // positive.
 
-import { monthNumber } from "../planned/recurrence.js";
+import { monthNumber, monthStart } from "../planned/recurrence.js";
 
 export const HORIZON = 12; // months, the first one included
 
@@ -88,6 +88,128 @@ export function needWithGoal({ month, items, carry, goal }) {
 /** An own goal with a day is over after its month. */
 export const isOpen = (goal, month) =>
   goal.type !== "date" || monthNumber(goal.date) >= monthNumber(month);
+
+/**
+ * Need of several months in a row. An empty month before counts as if its
+ * suggestion gets budgeted: the same sum all the way to the goal. An entered
+ * amount counts as it is, also 0: the later months share the rest.
+ *
+ * @param {object} options
+ * @param {number} options.first - monthNumber() of the current month
+ * @param {number} options.count - how many months
+ * @param {Array<{date: string, amount: number}>} options.items - planned
+ * @param {?object} options.goal - see needWithGoal()
+ * @param {function(number): ?object} options.real - what the budget says about
+ *   a month: { rolling, balance, budget, zero, paid }; null if it isn't there
+ *   yet. zero = 0 was entered.
+ *   paid = planned bookings of that month that are already booked
+ * @returns {Array<object>} per month also `level`: the balance if the empty
+ *   months get their suggestion, before the open bookings are paid
+ */
+export function forecast({ first, count, items, goal, real }) {
+  const list = [];
+  let end = null; // assumed balance at the end of the month before
+  let last = 0; // the real one
+
+  for (let number = first; number < first + count; number++) {
+    const month = monthStart(number);
+    const data = real(number) || {
+      rolling: Math.max(0, last),
+      balance: Math.max(0, last),
+      budget: 0,
+      paid: 0,
+    };
+    const { rolling, balance, budget, zero, paid } = data;
+    // Overspending only comes along if the category carries it itself.
+    const carry = end === null ? rolling : end < 0 && rolling >= 0 ? 0 : end;
+
+    // Overdue ones belong to the first month.
+    const open = items.filter(({ date }) => {
+      const k = monthNumber(date) - number;
+      return k < HORIZON && (k >= 0 || number === first);
+    });
+    const ownOpen = goal && isOpen(goal, month) ? goal : null;
+    const need = needWithGoal({
+      month,
+      items: paid ? [...open, { date: month, amount: paid }] : open,
+      carry,
+      goal: ownOpen,
+    });
+    const missing = Math.max(0, need.need - budget);
+    const entered = budget !== 0 || !!zero;
+    const level = balance + carry - rolling + (entered ? 0 : missing);
+
+    list.push({
+      ...need,
+      month,
+      carry,
+      missing,
+      level,
+      balance,
+      budget,
+      zero: !!zero,
+      paid,
+      items: open,
+      goal: ownOpen,
+    });
+    end =
+      level -
+      open
+        .filter(({ date }) => monthNumber(date) <= number)
+        .reduce((sum, { amount }) => sum + amount, 0);
+    last = balance;
+  }
+  return list;
+}
+
+/**
+ * How far the whole goal is, not only this month.
+ * - by a day, fill up to: the balance against the amount
+ * - planned: the balance against the next day of each series. Monthly ones
+ *   count with this month only; what is already booked counts as saved.
+ * - every month: has no end, so what is budgeted this month
+ *
+ * @param {object} entry - of forecast()
+ * @returns {{saved: number, target: number, left: number, part: number}}
+ */
+export function progress({ month, items, goal, paid, balance, budget, carry }) {
+  const now = monthNumber(month);
+  const due = items.filter(({ date }) => monthNumber(date) <= now);
+  let target = paid + due.reduce((sum, { amount }) => sum + amount, 0);
+
+  const thisMonth = target > 0;
+  const seen = new Set();
+  [...items]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .filter(({ date }) => monthNumber(date) > now)
+    .forEach(({ plan, amount }) => {
+      if (seen.has(plan)) {
+        return;
+      }
+      seen.add(plan);
+      const isMonthly = plan && plan.repeat === "month";
+      if (!isMonthly || !thisMonth) {
+        target += amount;
+      }
+    });
+
+  let saved = balance + paid;
+  if (!thisMonth && items.every((i) => i.plan && i.plan.repeat === "month")) {
+    saved = Math.max(saved, budget); // this month was paid without the plan
+  }
+  if (goal && goal.type === "month") {
+    saved = target ? carry + budget : budget;
+  }
+  target += goal ? goal.amount : 0;
+  saved = Math.max(0, saved);
+
+  return {
+    saved,
+    target,
+    left: Math.max(0, target - saved),
+    part: target ? Math.min(1, saved / target) : 1,
+  };
+}
 
 /**
  * "Alle Ziele auffüllen": earliest due day first, then goals without a day

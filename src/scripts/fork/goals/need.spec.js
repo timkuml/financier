@@ -1,4 +1,11 @@
-import { distribute, needOf, needWithGoal } from "./need.js";
+import {
+  distribute,
+  forecast,
+  needOf,
+  needWithGoal,
+  progress,
+} from "./need.js";
+import { monthNumber } from "../planned/recurrence.js";
 
 const DEC = "2026-12-01";
 const insurance = [
@@ -77,5 +84,127 @@ describe("fork: need of a category", () => {
       ["b", 4000],
     ]);
     expect(distribute(list, -5).every((e) => e.amount === 0)).toBe(true);
+  });
+});
+
+describe("fork: months in a row", () => {
+  const first = monthNumber(DEC);
+  const july = { type: "date", amount: 100000, date: "2027-07-31" };
+  // budgets of the months from December, nothing is spent
+  const run = (
+    budgets,
+    { goal = july, items = [], count = 8, start = 0, zeros = [] } = {},
+  ) =>
+    forecast({
+      first,
+      count,
+      goal,
+      items,
+      real(number) {
+        const i = number - first;
+        if (i >= budgets.length) {
+          return null;
+        }
+        const sum = (n) => budgets.slice(0, n).reduce((s, b) => s + b, start);
+        return {
+          rolling: sum(i),
+          balance: sum(i + 1),
+          budget: budgets[i],
+          zero: zeros.includes(i),
+          paid: 0,
+        };
+      },
+    });
+  const missing = (...args) => run(...args).map((m) => m.missing);
+
+  it("suggests the same sum every month", () => {
+    expect(missing([0, 0, 0])).toEqual(new Array(8).fill(12500));
+    expect(run([0]).at(-1).level).toBe(100000);
+  });
+
+  it("counts an entered amount, the later months share the rest", () => {
+    const [december, ...later] = missing([5000, 0]);
+    expect(december).toBe(7500);
+    expect(later.slice(0, 2)).toEqual([13572, 13572]); // 950 € / 7
+    expect(run([5000, 0]).at(-1).level).toBe(100000);
+  });
+
+  it("takes an entered 0 seriously, unlike an empty month", () => {
+    const list = run([0, 0], { zeros: [0] });
+    expect(list[0].missing).toBe(12500);
+    expect(list[1].missing).toBe(14286); // 1000 € / 7
+    expect(list[0].level).toBe(0);
+  });
+
+  it("lowers the later months after more than needed", () => {
+    expect(missing([30000, 0])).toEqual([0, ...new Array(7).fill(10000)]);
+  });
+
+  it("fills up only once", () => {
+    const goal = { type: "fill", amount: 5000 };
+    expect(missing([0, 0], { goal, count: 3 })).toEqual([5000, 0, 0]);
+  });
+
+  it("pays planned bookings on the way", () => {
+    const items = [{ date: "2027-02-10", amount: 6000 }];
+    const list = run([0], { goal: null, items, count: 4 });
+    expect(list.map((m) => m.missing)).toEqual([2000, 2000, 2000, 0]);
+    expect(list.map((m) => m.level)).toEqual([2000, 4000, 6000, 0]);
+  });
+
+  it("forgets overspending that the category doesn't carry", () => {
+    const list = forecast({
+      first,
+      count: 2,
+      items: [],
+      goal: { type: "fill", amount: 5000 },
+      real: (n) =>
+        n === first
+          ? { rolling: 0, balance: -8000, budget: 0, paid: 0 }
+          : { rolling: 0, balance: 0, budget: 0, paid: 0 },
+    });
+    expect(list[1].missing).toBe(5000);
+  });
+
+  it("knows how far the whole goal is", () => {
+    expect(progress(run([10000], { start: 20000 })[0])).toEqual({
+      saved: 30000,
+      target: 100000,
+      left: 70000,
+      part: 0.3,
+    });
+  });
+
+  it("measures planned ones by their next day, monthly ones by month", () => {
+    const rent = { repeat: "month" };
+    const base = { month: DEC, goal: null, budget: 0, carry: 0 };
+    const paidRent = progress({
+      ...base,
+      items: [{ plan: rent, date: "2027-01-03", amount: 80000 }],
+      paid: 80000,
+      balance: 0,
+    });
+    expect(paidRent.part).toBe(1);
+    const paidByHand = progress({
+      ...base,
+      items: [{ plan: rent, date: "2027-01-03", amount: 80000 }],
+      paid: 0,
+      balance: 0,
+      budget: 80000,
+    });
+    expect(paidByHand.part).toBe(1);
+    const yearly = { repeat: "year" };
+    const saving = progress({
+      ...base,
+      items: [{ plan: yearly, date: "2027-03-15", amount: 6000 }],
+      paid: 0,
+      balance: 3000,
+    });
+    expect(saving.part).toBe(0.5);
+  });
+
+  it("measures an amount every month by the budget of the month", () => {
+    const goal = { type: "month", amount: 5000 };
+    expect(progress(run([2500], { goal })[0]).part).toBe(0.5);
   });
 });
