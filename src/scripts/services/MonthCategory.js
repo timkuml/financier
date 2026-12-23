@@ -81,14 +81,44 @@ angular.module("financier").factory("MonthCategory", () => {
     }
 
     set budget(v) {
+      this.setBudget(v, false);
+    }
+
+    /**
+     * Whether 0 was entered on purpose, instead of leaving the cell empty
+     * (fork, for the goals: src/scripts/fork/goals).
+     *
+     * @type {boolean}
+     */
+    get forkZero() {
+      return !!this.data.forkZero;
+    }
+
+    /**
+     * Set the budget, together with the difference between "0" and nothing.
+     *
+     * @param {currency} v
+     * @param {boolean} zero - 0 was entered; without meaning for other amounts
+     */
+    setBudget(v, zero) {
       const old = this.data.budget;
+      const isZero = !!zero && v === 0;
 
       // do not re-update the database if the same
-      if (v !== old) {
+      if (v !== old || isZero !== this.forkZero) {
         this.data.budget = v;
+        this._setForkZero(isZero);
 
         this._emitChange();
         this._emitBudgetChange(v - old);
+      }
+    }
+
+    _setForkZero(zero) {
+      if (zero) {
+        this.data.forkZero = true;
+      } else {
+        delete this.data.forkZero;
       }
     }
 
@@ -145,6 +175,7 @@ angular.module("financier").factory("MonthCategory", () => {
       // Set budget
       const oldBudget = this.data.budget;
       this.data.budget = data.budget;
+      this._setForkZero(data.forkZero);
       this._emitBudgetChange(data.budget - oldBudget);
 
       // Set note

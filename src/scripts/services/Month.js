@@ -133,12 +133,13 @@ angular.module("financier").factory("month", (MonthCategory) => {
        * @param {string} catId - The category's ID.
        * @param {currency} amount - The absolute amount to set the category's
        * budget to.
+       * @param {boolean} [zero] - 0 was entered, the cell is not just empty.
        */
-      setBudget(catId, amount) {
+      setBudget(catId, amount, zero) {
         this.createCategoryCacheIfEmpty(catId);
         this.createCategoryIfEmpty(catId);
 
-        this.categories[catId].budget = amount;
+        this.categories[catId].setBudget(amount, zero);
       }
 
       /**

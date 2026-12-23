@@ -9,9 +9,11 @@ angular
     function link(scope, element, attrs) {
       let oldValue;
 
-      scope.$watch("viewModel", (val) => {
+      // fork: with the locale, its separators arrive after the first amounts
+      const locale = () => $locale.id;
+      scope.$watchGroup(["viewModel", "viewZero", locale], ([val, zero]) => {
         if (document.activeElement !== element[0]) {
-          setView(val);
+          setView(val, zero);
         }
       });
 
@@ -59,13 +61,16 @@ angular
         if (event.which === 13 || event.type == "blur") {
           // enter or blur
           const val = parse();
+          // fork: "0" is an amount too, an empty field is none
+          const zero = val === 0 && /\d/.test(element.val());
 
           scope.onUpdate({
             model: val, // float $2.50123 ==> int 250
+            zero,
           });
 
           // 20.20 => 20.2 goes to 20.20
-          setView(val);
+          setView(val, zero && "viewZero" in attrs);
 
           scope.$apply();
         }
@@ -85,13 +90,13 @@ angular
         scope.onValidate({ isValid });
       }
 
-      function setView(val) {
+      function setView(val, zero) {
         oldValue = numberFilter(
           intCurrencyFilter(val, true, scope.$parent.dbCtrl.currencyDigits),
           scope.$parent.dbCtrl.currencyDigits,
         );
 
-        if (attrs.required || val !== 0) {
+        if (attrs.required || val !== 0 || zero) {
           element.val(oldValue);
         } else {
           element.val("");
@@ -103,6 +108,7 @@ angular
       restrict: "A",
       scope: {
         viewModel: "=",
+        viewZero: "<?",
         onUpdate: "&",
         onValidate: "&",
       },

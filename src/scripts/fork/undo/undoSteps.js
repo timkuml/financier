@@ -42,7 +42,7 @@ function comparable(text) {
   }
   const doc = JSON.parse(text);
   if (doc._id.includes("_m_category_")) {
-    if (!doc.budget && doc.overspending == null && !doc.note) {
+    if (!doc.budget && !doc.forkZero && doc.overspending == null && !doc.note) {
       return null;
     }
   }

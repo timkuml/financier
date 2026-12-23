@@ -296,8 +296,9 @@
               <input
                 type="text"
                 class="budget__cell-input"
-                on-update="month.setBudget(category.id, model)"
+                on-update="month.setBudget(category.id, model, zero)"
                 view-model="month.categories[category.id].budget"
+                view-zero="month.categories[category.id].forkZero"
                 ng-attr-tabindex="{{$index + 2}}"
                 on-enter-go-next
                 calc-input

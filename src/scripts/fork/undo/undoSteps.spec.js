@@ -14,6 +14,8 @@ describe("undo steps", () => {
     const id = "b_1_m_category_2026-12-01_x";
     expect(same(null, text(id, { budget: 0, overspending: null }))).toBe(true);
     expect(same(null, text(id, { budget: 5 }))).toBe(false);
+    // 0 entered on purpose
+    expect(same(null, text(id, { budget: 0, forkZero: true }))).toBe(false);
   });
 
   it("joins writes of one action and separates actions", () => {
