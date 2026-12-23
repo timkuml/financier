@@ -27,8 +27,11 @@ AddDefaultCharset utf-8
   RewriteRule ^(db|manage|api|docs)(/|$) - [R=404,L]
 
   # 3) SPA-Fallback: alles, was keine echte Datei ist, -> index.html
+  #    (fehlende Build-Dateien geben 404, sonst landet index.html als Skript
+  #    im Offline-Speicher der App)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
+  RewriteRule ^assets/ - [R=404,L]
   RewriteRule ^ index.html [L]
 </IfModule>
 

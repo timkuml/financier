@@ -1,6 +1,7 @@
 // Version label ("v1.23 · 16.12.26 - 18:20") in the header of the budget
 // overview (start screen). Clicking it opens the fork changelog, so it is easy
-// to see whether the latest deploy is running or the PWA needs a restart.
+// to see whether the latest deploy is running. A dot marks that a newer version
+// is ready, the button to load it is at the top of the changelog (update.js).
 //
 // Used as <li class="budgets-header__action" fork-version></li> in
 // src/views/budgets.html. FORK_BUILD comes from buildInfo.js via Vite define.
@@ -29,31 +30,37 @@ angular
       })),
     };
   })
-  .directive("forkVersion", (forkVersion, ngDialog, $rootScope, $timeout) => ({
-    restrict: "EA",
-    scope: {},
-    template: `v{{ v.number }} <small class="fork-version__build">· {{ v.buildShort }}</small>`,
-    link(scope, element) {
-      scope.v = forkVersion;
-      element.addClass("fork-version");
-      element.attr("title", "Changelog");
+  .directive(
+    "forkVersion",
+    (forkVersion, forkUpdate, ngDialog, $rootScope, $timeout) => ({
+      restrict: "EA",
+      scope: {},
+      template: `<span class="fork-version__dot" ng-if="update.state === 'ready'" title="{{ 'FORK_UPDATE_READY' | translate }}"></span>v{{ v.number }} <small class="fork-version__build">· {{ v.buildShort }}</small>`,
+      link(scope, element) {
+        scope.v = forkVersion;
+        scope.update = forkUpdate;
+        element.addClass("fork-version");
+        element.attr("title", "Changelog");
 
-      element.on("click", (event) => {
-        event.stopPropagation();
+        element.on("click", (event) => {
+          event.stopPropagation();
 
-        // Open inside a digest, so the dialog renders right away.
-        $timeout(() => {
-          const dialogScope = $rootScope.$new();
-          dialogScope.v = forkVersion;
+          // Open inside a digest, so the dialog renders right away.
+          $timeout(() => {
+            const dialogScope = $rootScope.$new();
+            dialogScope.v = forkVersion;
+            dialogScope.update = forkUpdate;
+            forkUpdate.check();
 
-          ngDialog.open({
-            template: changelogHtml,
-            plain: true,
-            scope: dialogScope,
-            className: "ngdialog-theme-default modal fork-changelog-dialog",
-            preCloseCallback: () => dialogScope.$destroy(),
+            ngDialog.open({
+              template: changelogHtml,
+              plain: true,
+              scope: dialogScope,
+              className: "ngdialog-theme-default modal fork-changelog-dialog",
+              preCloseCallback: () => dialogScope.$destroy(),
+            });
           });
         });
-      });
-    },
-  }));
+      },
+    }),
+  );

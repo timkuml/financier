@@ -2,6 +2,12 @@
 // the existing tables, so the upstream JSON files stay untouched.
 
 const en = {
+  FORK_UPDATE_READY: "New version available",
+  FORK_UPDATE_LOAD: "Load new version",
+  FORK_UPDATE_CHECKING: "Checking for a new version…",
+  FORK_UPDATE_LOADING: "Downloading the new version…",
+  FORK_UPDATE_LATEST: "You have the latest version",
+  FORK_UPDATE_FAILED: "Could not check for a new version. Are you online?",
   // Upstream uses AMOUNT (outflow popover) but has no translation for it.
   AMOUNT: "Amount",
   SETTINGS: "Settings",
@@ -235,6 +241,13 @@ const en = {
 };
 
 const de = {
+  FORK_UPDATE_READY: "Neue Version verfügbar",
+  FORK_UPDATE_LOAD: "Neue Version laden",
+  FORK_UPDATE_CHECKING: "Suche nach neuer Version …",
+  FORK_UPDATE_LOADING: "Neue Version wird heruntergeladen …",
+  FORK_UPDATE_LATEST: "Du hast die neueste Version",
+  FORK_UPDATE_FAILED:
+    "Prüfen auf eine neue Version hat nicht geklappt. Bist du online?",
   AMOUNT: "Betrag",
   SETTINGS: "Einstellungen",
   SETTINGS_SAVED: "Gespeichert.",

@@ -1,5 +1,28 @@
 <h2>{{ 'FORK_CHANGELOG' | translate }}</h2>
 
+<div class="fork-update" ng-switch="update.state" role="status">
+  <button
+    type="button"
+    class="fork-update__button"
+    ng-switch-when="ready"
+    ng-click="update.reload()"
+  >
+    <i class="fa fa-refresh"></i> {{ 'FORK_UPDATE_LOAD' | translate }}
+  </button>
+  <span ng-switch-when="checking">
+    <i class="fa fa-spinner fa-spin"></i> {{ 'FORK_UPDATE_CHECKING' | translate
+    }}
+  </span>
+  <span ng-switch-when="loading">
+    <i class="fa fa-spinner fa-spin"></i> {{ 'FORK_UPDATE_LOADING' | translate
+    }}
+  </span>
+  <span ng-switch-when="latest">
+    <i class="fa fa-check"></i> {{ 'FORK_UPDATE_LATEST' | translate }}
+  </span>
+  <span ng-switch-when="failed">{{ 'FORK_UPDATE_FAILED' | translate }}</span>
+</div>
+
 <dl class="fork-changelog__info">
   <dt>{{ 'FORK_VERSION' | translate }}</dt>
   <dd>

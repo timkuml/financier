@@ -11,10 +11,12 @@ This is a personal fork of [financier-io/financier](https://github.com/financier
 - **Better organization**: nameable flag colors, custom account groups, a budget view grouped by account, and hiding categories instead of deleting them.
 - **Filter and search** for transactions, plus math in amount fields (e.g. `12.50+3*2`).
 - **Screenshot import**: reads bookings from screenshots of a banking app with text recognition that runs locally in the browser. Rules assign categories.
+- **Goals**: save up for a category by a date or for upcoming bookings, with the monthly rate worked out and one button to fill all goals.
+- **Planned bookings** that repeat, including daily costs that book themselves.
 - **Undo and redo** for changes in a budget, several steps back.
 - **Lock per budget** with a code or password, optionally opened with Face ID or Touch ID.
 - **iPhone layout**: transactions as compact cards with swipe actions, editing in a popup, number keypad with calculator keys.
-- **Dark mode**, a settings page, and an in-app changelog (German).
+- **Dark mode**, a settings page, and an in-app changelog (German) that also shows and loads new versions.
 
 Fork-specific code lives mostly in `src/scripts/fork/` to keep merging upstream changes easy. Everything below is the original README.
 

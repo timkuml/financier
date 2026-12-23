@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.106",
+    date: "2026-12-23 18:30",
+    changes: [
+      "Neue Versionen kommen schneller an: Die App prüft beim Öffnen und bei jeder Rückkehr, ob es etwas Neues gibt, und lädt es im Hintergrund herunter. Ist es da, bekommt die Versionsnummer auf der Startseite einen gelben Punkt. Ein Tipp auf die Versionsnummer öffnet diese Übersicht, und ganz oben lädt ein Knopf die neue Version. Mehrfaches Neustarten entfällt.",
+    ],
+  },
+  {
     version: "1.105",
     date: "2026-12-23 18:15",
     changes: [

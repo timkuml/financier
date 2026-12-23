@@ -67,5 +67,6 @@ import "./rows/deleteTransaction.js";
 import "./accountHeader.js";
 import "./longPress.js";
 import "./mobileMenu.js";
+import "./update.js";
 import "./version.js";
 import "./reports/reports.js";
