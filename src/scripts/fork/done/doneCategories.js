@@ -12,13 +12,25 @@
 // Only while the current month is the leftmost one: a row runs through all
 // displayed months, and when planning the next one everything is needed.
 //
+// A new transaction in the current month brings back a category marked by
+// hand, see "fork:written" at the bottom.
+//
 // Groups with nothing left to show disappear too: fork-hidden-group in
 // hiddenCategories.js asks isGone().
 
 import "./done.scss";
 import "./doneTranslations.js";
 import { attachDoneSwipe } from "./doneSwipe.js";
-import { isAuto, isDone, mark, monthId, setAuto } from "./doneLogic.js";
+import {
+  isAuto,
+  isDone,
+  mark,
+  monthId,
+  newlyUsed,
+  reopen,
+  setAuto,
+} from "./doneLogic.js";
+import toast from "../toast.js";
 
 angular
   .module("financier")
@@ -90,6 +102,48 @@ angular
       // Writes into the record WITHOUT saving it (settings page).
       applyAuto: (budgetRecord, ids) => setAuto(budgetRecord.data, ids),
     };
+  })
+
+  // forkUndo reports every document written on this device. Changes from
+  // other devices have been handled there.
+  .run(($rootScope, $timeout, $translate) => {
+    const waiting = new Set();
+
+    $rootScope.$on("fork:written", (e, { type, before, after, dbCtrl }) => {
+      if (type !== "transaction") {
+        return;
+      }
+      const month = monthId(new Date());
+      const ids = newlyUsed(before, after, month);
+      if (!ids.length) {
+        return;
+      }
+      ids.forEach((id) => waiting.add(id));
+
+      // The balances are not final while an editor is still saving.
+      $timeout(() => {
+        const list = [...waiting];
+        waiting.clear();
+        const { data } = dbCtrl.budgetRecord;
+        const { categoryCache } = dbCtrl.manager.getMonth(new Date());
+        const opened = list.filter((id) =>
+          reopen(data, id, month, categoryCache[id]),
+        );
+        if (!opened.length) {
+          return;
+        }
+        dbCtrl.budgetRecord.emitChange();
+        toast.show(
+          $translate.instant(
+            opened.length === 1 ? "FORK_DONE_OPEN_AGAIN" : "FORK_DONE_OPEN_MANY",
+            {
+              name: (dbCtrl.categories[opened[0]] || {}).name,
+              count: opened.length,
+            },
+          ),
+        );
+      });
+    });
   })
 
   .directive("forkDoneToggle", (forkDone) => ({

@@ -140,6 +140,14 @@ angular
         const step = steps.add({ id, before, after, gesture, now: Date.now() });
         update();
         announce(step);
+        if (before !== after) {
+          $rootScope.$broadcast("fork:written", {
+            type: type(id),
+            before: JSON.parse(before),
+            after: JSON.parse(after),
+            dbCtrl,
+          });
+        }
         return step;
       }
 

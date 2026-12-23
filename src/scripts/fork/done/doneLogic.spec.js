@@ -1,4 +1,11 @@
-import { doneChange, isDone, mark, setAuto } from "./doneLogic.js";
+import {
+  doneChange,
+  isDone,
+  mark,
+  newlyUsed,
+  reopen,
+  setAuto,
+} from "./doneLogic.js";
 
 const DEC = "2026-12-01";
 const JAN = "2027-01-01";
@@ -74,5 +81,36 @@ describe("fork: categories done for this month", () => {
     expect(step((d) => setAuto(d, ["a"])).kind).toBe("AUTO_ON");
     expect(step((d) => setAuto(d, [])).kind).toBe("AUTO_OFF");
     expect(step((d) => (d.name = "x"))).toBe(null);
+  });
+
+  it("opens a marked category again unless exactly 0 is left", () => {
+    const data = {};
+    mark(data, "fun", DEC, true);
+    expect(reopen(data, "fun", DEC, { balance: 0 })).toBe(false);
+    expect(reopen(data, "fun", JAN, { balance: 5 })).toBe(false);
+    expect(reopen(data, "fun", DEC, { balance: 5 })).toBe(true);
+    expect(isDone(data, "fun", DEC, { balance: 5 })).toBe(false);
+    expect(reopen(data, "fun", DEC, { balance: 5 })).toBe(false);
+  });
+
+  it("finds the categories a transaction newly uses", () => {
+    const trans = (category, date = "2026-12-20", splits = []) => ({
+      category,
+      date,
+      splits,
+    });
+    expect(newlyUsed(null, trans("a"), DEC)).toEqual(["a"]);
+    expect(newlyUsed(trans(null), trans("a"), DEC)).toEqual(["a"]);
+    expect(newlyUsed(trans("a"), trans("a"), DEC)).toEqual([]);
+    expect(newlyUsed(null, trans("a", "2026-11-30"), DEC)).toEqual([]);
+    expect(newlyUsed(trans("a", "2026-11-30"), trans("a"), DEC)).toEqual(["a"]);
+    expect(newlyUsed(trans("a"), null, DEC)).toEqual([]);
+    expect(
+      newlyUsed(
+        null,
+        trans("split", "2026-12-20", [{ category: "a" }, { category: "b" }]),
+        DEC,
+      ),
+    ).toEqual(["a", "b"]);
   });
 });

@@ -49,6 +49,41 @@ export function mark(data, id, month, done) {
   data.doneMonth = { month, marks };
 }
 
+/**
+ * A new transaction uses a category that was marked as done by hand: it is
+ * open again, unless exactly 0 is left.
+ *
+ * @returns {boolean} whether the mark was taken away
+ */
+export function reopen(data, id, month, cache) {
+  if (marksOf(data, month)[id] !== "done" || !(cache && cache.balance)) {
+    return false;
+  }
+  const marks = { ...marksOf(data, month) };
+  delete marks[id];
+  data.doneMonth = { month, marks };
+  return true;
+}
+
+/**
+ * The categories a written transaction uses now but did not use before in
+ * this month: new transaction, category set afterwards, moved here by date.
+ *
+ * @param {?object} before - document, null if it is new
+ * @param {?object} after - document, null if it was deleted
+ * @param {string} month - "2026-12-01"
+ */
+export function newlyUsed(before, after, month) {
+  const used = (doc) =>
+    doc && String(doc.date).slice(0, 7) === month.slice(0, 7)
+      ? (doc.category === "split" ? doc.splits || [] : [doc])
+          .map((part) => part.category)
+          .filter(Boolean)
+      : [];
+  const known = used(before);
+  return [...new Set(used(after))].filter((id) => !known.includes(id));
+}
+
 // The categories with the automatic. Switching it (on or off) also forgets
 // that a category was brought back by hand.
 export function setAuto(data, ids) {
