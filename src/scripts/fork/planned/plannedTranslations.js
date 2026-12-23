@@ -27,7 +27,9 @@ const en = {
   FORK_DAILY_MONTH: "One row per month",
   FORK_DAILY_SINGLE: "Every day on its own",
   FORK_DAILY_RUNNING_HINT:
-    "Books itself every day. Changes count for all days since the date. New price: end it here with “Until” and add a new one.",
+    "Books itself every day. The amount is locked, a new one would also count for the days already booked. New price: end it here with “Until” and add a new one.",
+  FORK_DAILY_FIXED_HINT:
+    "The amount is locked, because days are booked already. New price: end this one with “Until” and add a new one.",
   FORK_DAILY_ASK: "End or delete {{name}}?",
   FORK_DAILY_ASK_HINT:
     "Deleting also takes away the days already booked, and the balance changes.",
@@ -85,7 +87,9 @@ const de = {
   FORK_DAILY_MONTH: "Eine Zeile pro Monat",
   FORK_DAILY_SINGLE: "Jeden Tag einzeln",
   FORK_DAILY_RUNNING_HINT:
-    "Bucht sich jeden Tag von selbst. Änderungen gelten für alle Tage seit dem Datum. Neuer Preis: hier mit „Bis“ beenden und neu anlegen.",
+    "Bucht sich jeden Tag von selbst. Der Betrag ist gesperrt, denn ein neuer würde auch für die schon gebuchten Tage gelten. Neuer Preis: hier mit „Bis“ beenden und neu anlegen.",
+  FORK_DAILY_FIXED_HINT:
+    "Der Betrag ist gesperrt, weil schon Tage gebucht sind. Neuer Preis: diese Buchung mit „Bis“ beenden und eine neue anlegen.",
   FORK_DAILY_ASK: "{{name}} beenden oder löschen?",
   FORK_DAILY_ASK_HINT:
     "Beim Löschen verschwinden auch die schon gebuchten Tage, und der Kontostand ändert sich.",

@@ -17,11 +17,13 @@
 // is in no account (forkPlan = the document), shown like a new transaction.
 //
 // Upstream hooks: transactionEditor.js (init, submit, finish),
-// transactionEditor.html (<fork-repeat>, <fork-plan-buttons>).
+// transactionEditor.html (<fork-repeat>, fork-plan-buttons,
+// fork-fixed-amount).
 
 import repeatHtml from "./repeat.html?raw";
 import { MATCH } from "./planned.js";
 import { shortId } from "../docs.js";
+import toast from "../toast.js";
 import {
   REPEATS,
   isDaily,
@@ -119,6 +121,8 @@ angular
             part(s.value, s.payee, s.memo, s.category),
           ),
           repeat,
+          // The field is locked, see forkFixedAmount.
+          ...(editor.plan.running ? { value: editor.plan.doc.value } : {}),
           single: repeat === "day" && editor.plan.single === true,
           until: repeat !== "none" && until ? toDay(until) : null,
         };
@@ -294,6 +298,29 @@ angular
         const { date } = scope.transactionCtrl;
         return !!date && toDay(date) > today();
       };
+    },
+  }))
+
+  // On the cells with the amount. A running daily booking keeps its amount:
+  // a new one would change all days that are booked already.
+  .directive("forkFixedAmount", ($translate) => ({
+    restrict: "A",
+    link(scope, element) {
+      const isFixed = () => scope.transactionCtrl.plan.running;
+      scope.$watch(isFixed, (fixed) => {
+        element.toggleClass("fork-fixed-amount", !!fixed);
+        const input = element[0].querySelector("input");
+        if (input) {
+          input.disabled = !!fixed;
+        }
+      });
+      element.on("click", () => {
+        if (isFixed()) {
+          toast.show($translate.instant("FORK_DAILY_FIXED_HINT"), {
+            ms: 7000,
+          });
+        }
+      });
     },
   }))
 

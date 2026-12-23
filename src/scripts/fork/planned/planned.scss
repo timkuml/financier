@@ -437,3 +437,31 @@ html.fork-dark .fork-repeat__fields {
   font-family: FontAwesome;
   font-size: 0.85em;
 }
+
+// The amount of a running daily booking (forkFixedAmount). Taps go to the
+// cell, which explains why.
+.fork-fixed-amount {
+  position: relative;
+  cursor: not-allowed;
+
+  input {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &.account__cell-outflow::after {
+    content: "\f023"; // lock
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+    color: #555;
+    font-family: FontAwesome;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .fork-fixed-amount.account__cell-outflow::after {
+    bottom: 7px;
+  }
+}

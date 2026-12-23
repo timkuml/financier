@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.105",
+    date: "2026-12-23 18:15",
+    changes: [
+      "Tägliche Buchungen: Sobald ein Tag gebucht ist, lässt sich der Betrag nicht mehr ändern, weil das rückwirkend für alle Tage gelten würde. Ein Hinweis erklärt, wie du einen neuen Preis einträgst: die alte Buchung mit „Bis“ beenden und eine neue anlegen.",
+      "Tägliche Buchungen: Nach einer Änderung, zum Beispiel an der Notiz, zeigte die Zeile im Konto noch den alten Stand. Behoben.",
+    ],
+  },
+  {
     version: "1.104",
     date: "2026-12-23 17:51",
     changes: [
