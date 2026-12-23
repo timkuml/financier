@@ -310,6 +310,7 @@ $fork-account-cell: ".account__td--large:not(.account__td--payee):not(.account__
       grid-template-areas:
         "account account account account"
         "date date flag flag"
+        "repeat repeat repeat repeat"
         "check check check check"
         "payee payee payee payee"
         "category category category category"

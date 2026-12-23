@@ -237,11 +237,16 @@ $selection-bottom: 25px;
       margin: 0;
     }
 
-    .account__editing-button:first-child:not(:has(~ .fork-save-more)) {
+    .fork-repeat-buttons
+      + .account__editing-button:not(:has(~ .fork-save-more)) {
       flex-basis: 100%;
     }
 
     .fork-save-rule {
+      order: 1;
+    }
+
+    .fork-plan-skip {
       order: 1;
     }
 

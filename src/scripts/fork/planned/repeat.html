@@ -1,0 +1,29 @@
+<div class="fork-repeat" ng-if="!transactionCtrl.plan.series">
+  <div class="fork-repeat__fields">
+    <label>
+      <span>{{'FORK_REPEAT' | translate}}</span>
+      <select
+        ng-model="transactionCtrl.plan.repeat"
+        ng-options="r as ('FORK_REPEAT_' + r | translate) for r in forkRepeats"
+      ></select>
+    </label>
+    <label ng-if="transactionCtrl.plan.repeat !== 'none'">
+      <span>{{'FORK_REPEAT_UNTIL' | translate}}</span>
+      <input type="date" ng-model="transactionCtrl.plan.until" />
+    </label>
+  </div>
+  <p
+    class="fork-repeat__hint"
+    ng-if="forkIsFuture() && !transactionCtrl.plan.doc"
+  >
+    {{'FORK_PLAN_FUTURE_HINT' | translate}}
+  </p>
+</div>
+<div class="fork-repeat" ng-if="transactionCtrl.plan.series">
+  <p class="fork-repeat__hint">
+    <i class="fa fa-repeat"></i>
+    {{'FORK_REPEAT_' + transactionCtrl.plan.series.repeat | translate}},
+    {{'FORK_PLAN_NEXT' | translate}} {{transactionCtrl.plan.series.date |
+    forkDay}}
+  </p>
+</div>

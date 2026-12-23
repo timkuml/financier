@@ -1,0 +1,120 @@
+<div
+  class="fork-planned"
+  ng-if="planned.entries.length"
+  ng-click="dbCtrl.stopPropagation($event)"
+>
+  <button type="button" class="fork-planned__head" ng-click="planned.toggle()">
+    <span>
+      <i
+        class="fa fa-angle-down fork-planned__arrow"
+        ng-class="{'fork-planned__arrow--closed': planned.folded}"
+      ></i>
+      {{'FORK_PLANNED' | translate}} ({{planned.entries.length}})
+    </span>
+    <span
+      >{{'FORK_PLAN_AFTER' | translate}} {{planned.after() |
+      forkMoney:dbCtrl}}</span
+    >
+  </button>
+
+  <div
+    class="account__tbody account__tbody--striped fork-planned__list"
+    ng-if="!planned.folded"
+  >
+    <div
+      class="account__tr fork-planned__row"
+      ng-repeat="entry in planned.entries track by entry.key"
+      ng-class="{'fork-planned__row--late': entry.state === 'late', 'fork-planned__row--today': entry.state === 'today'}"
+      ng-click="planned.open(entry)"
+    >
+      <div class="account__td account__td--select"></div>
+      <div
+        class="account__td account__td--large"
+        ng-if="!accountCtrl.accountId"
+      >
+        <span><span>{{dbCtrl.getAccountName(entry.plan.account)}}</span></span>
+      </div>
+      <div class="account__td account__td--flag">
+        <div class="account__flag" ng-style="{color: entry.plan.flag}">
+          <div></div>
+        </div>
+      </div>
+      <div class="account__td account__td--date">
+        <span><span>{{entry.date | forkDay}}</span></span>
+      </div>
+      <div
+        class="account__td account__td--check"
+        ng-if="accountCtrl.checkNumber"
+      ></div>
+      <div class="account__td account__td--large account__td--payee">
+        <span>
+          <span
+            >{{planned.transfer(entry) ?
+            dbCtrl.getAccountName(planned.transfer(entry)) :
+            dbCtrl.getPayeeName(entry.plan.payee)}}</span
+          >
+          <i class="fa fa-exchange" ng-show="planned.transfer(entry)"></i>
+        </span>
+      </div>
+      <div
+        class="account__td account__td--category account__td--large"
+        ng-if="accountCtrl.account.onBudget"
+      >
+        <span
+          ><span
+            >{{dbCtrl.getCategoryName(entry.plan.category, entry.date)}}</span
+          ></span
+        >
+      </div>
+      <div class="account__td account__cell-memo">
+        <span
+          ><span
+            ><b class="fork-planned__state" ng-if="entry.state"
+              >{{(entry.state === 'late' ? 'FORK_PLAN_LATE' : 'FORK_PLAN_TODAY')
+              | translate}}</b
+            ><span ng-if="entry.plan.repeat !== 'none'"
+              ><i class="fa fa-repeat"></i> {{'FORK_REPEAT_' + entry.plan.repeat
+              | translate}}</span
+            ><span ng-if="entry.plan.memo"
+              ><span ng-if="entry.plan.repeat !== 'none'"> · </span
+              >{{entry.plan.memo}}</span
+            ></span
+          ></span
+        >
+      </div>
+      <div class="account__td account__td--small account__cell-outflow">
+        <span
+          ><span
+            ><span ng-if="entry.value < 0"
+              >{{-entry.value | forkMoney:dbCtrl}}</span
+            ></span
+          ></span
+        >
+      </div>
+      <div class="account__td account__td--small account__cell-inflow">
+        <span
+          ><span
+            ><span ng-if="entry.value > 0"
+              >{{entry.value | forkMoney:dbCtrl}}</span
+            ></span
+          ></span
+        >
+      </div>
+      <div class="account__td account__cell-cleared">
+        <button
+          type="button"
+          class="fork-planned__book"
+          ng-if="entry.state && entry.next"
+          ng-click="$event.stopPropagation(); planned.book(entry)"
+          title="{{'FORK_PLAN_BOOK' | translate}}"
+        >
+          <i class="fa fa-check"></i>
+        </button>
+        <i class="fa fa-clock-o" ng-if="!(entry.state && entry.next)"></i>
+      </div>
+    </div>
+  </div>
+  <div class="fork-planned__head fork-planned__head--booked">
+    {{'FORK_PLAN_BOOKED_ONES' | translate}}
+  </div>
+</div>

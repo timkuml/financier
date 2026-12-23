@@ -65,6 +65,9 @@
       transaction-date="transactionCtrl.date"
     ></category-suggest>
   </div>
+  <div class="account__td fork-repeat-cell">
+    <fork-repeat></fork-repeat>
+  </div>
   <div class="account__td account__cell-memo">
     <memo-input
       ng-model="transactionCtrl.memo"
@@ -92,7 +95,7 @@
     <button
       type="button"
       class="fork-delete-transaction"
-      ng-if="!accountCtrl.newTransaction"
+      ng-if="!accountCtrl.newTransaction || transactionCtrl.plan.doc"
       fork-delete-transaction
       title="{{'FORK_DELETE' | translate}}"
     >
@@ -213,6 +216,7 @@
 </div>
 
 <ul class="account__editing-buttons">
+  <li class="fork-repeat-buttons"><fork-repeat></fork-repeat></li>
   <li
     class="account__editing-button account__editing-button--save"
     ng-click="transactionCtrl.submit(); accountCtrl.stopEditing()"
@@ -221,10 +225,31 @@
   </li>
   <li
     class="account__editing-button account__editing-button--save fork-save-more"
-    ng-if="accountCtrl.newTransaction"
+    ng-if="accountCtrl.newTransaction && !transactionCtrl.plan.doc"
     ng-click="transactionCtrl.submitAndAddAnother()"
   >
     {{'SAVE_AND_ADD_ANOTHER' | translate}}
+  </li>
+  <li
+    class="account__editing-button account__editing-button--save fork-plan-book"
+    ng-if="transactionCtrl.plan.doc"
+    fork-plan-buttons="book"
+  >
+    {{'FORK_PLAN_BOOK' | translate}}
+  </li>
+  <li
+    class="account__editing-button fork-plan-skip"
+    ng-if="transactionCtrl.plan.doc && transactionCtrl.plan.doc.repeat !== 'none'"
+    fork-plan-buttons="skip"
+  >
+    {{'FORK_PLAN_SKIP' | translate}}
+  </li>
+  <li
+    class="account__editing-button fork-plan-delete"
+    ng-if="transactionCtrl.plan.doc"
+    fork-plan-buttons="delete"
+  >
+    {{'FORK_DELETE' | translate}}
   </li>
   <li
     class="account__editing-button fork-cancel"
@@ -234,7 +259,7 @@
   </li>
   <li
     class="account__editing-button account__editing-button--save fork-save-rule"
-    ng-if="accountCtrl.account.onBudget"
+    ng-if="accountCtrl.account.onBudget && !transactionCtrl.plan.doc"
     fork-save-rule
   ></li>
 </ul>

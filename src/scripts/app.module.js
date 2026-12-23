@@ -330,13 +330,14 @@ financier.config(
         template: appViewHtml,
         controller: "dbCtrl as dbCtrl",
         resolve: {
-          data: function (myBudget, $q) {
+          data: function (myBudget, $q, $stateParams, forkDocs) {
             return $q
               .all([
                 myBudget.budget(),
                 myBudget.categories.all(),
                 myBudget.masterCategories.all(),
                 myBudget.payees.all(),
+                forkDocs.load($stateParams.budgetId),
               ])
               .then(([manager, categories, masterCategories, payees]) => {
                 manager.propagateRolling(Object.keys(categories));

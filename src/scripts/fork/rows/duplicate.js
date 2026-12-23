@@ -27,6 +27,7 @@ angular
       });
       forkImport.markConfirmed(copy); // removes the red flag of the import
       delete copy.data.forkImport;
+      delete copy.data.forkPlan;
       return copy;
     }
 

@@ -1,0 +1,19 @@
+<h2 class="fork-sheet__title">{{'FORK_PLAN_AMOUNT_ASK' | translate}}</h2>
+
+<div class="fork-sheet__list">
+  <label class="fork-sheet__row" ng-repeat="entry in list">
+    <input type="checkbox" ng-if="list.length > 1" ng-model="entry.keep" />
+    <span class="fork-sheet__name">{{label(entry.plan)}}</span>
+    <span class="fork-sheet__amount"
+      >{{entry.plan.value | forkMoney:dbCtrl:true}} → {{entry.value |
+      forkMoney:dbCtrl}}</span
+    >
+  </label>
+</div>
+
+<button type="button" class="fork-sheet__primary" ng-click="apply()">
+  {{'FORK_PLAN_AMOUNT_KEEP' | translate}}
+</button>
+<button type="button" class="fork-sheet__secondary" ng-click="close()">
+  {{'FORK_PLAN_AMOUNT_ONCE' | translate}}
+</button>

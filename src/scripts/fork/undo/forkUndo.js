@@ -54,6 +54,8 @@ angular
               "category",
               "account",
               "payee",
+              "forkplan",
+              "forkgoal",
             ].find((name) => rest.startsWith(`${name}_`));
       };
 
@@ -303,6 +305,28 @@ angular
               name: JSON.parse(entry.after || entry.before).name,
             })} ${t(`FORK_UNDO_${action}`)}`;
           }
+        }
+        const [planId, plan] = find("forkplan");
+        if (planId) {
+          const data = JSON.parse(plan.after || plan.before);
+          const { payees, categories } = dbCtrl;
+          const named = payees[data.payee] || categories[data.category] || {};
+          return `${t("FORK_UNDO_PLAN", {
+            name: named.name || data.memo || "",
+          })} ${t(
+            !plan.before
+              ? "FORK_UNDO_CREATED"
+              : !plan.after
+                ? "FORK_UNDO_DELETED"
+                : "FORK_UNDO_CHANGED",
+          )}`;
+        }
+        const [goal] = find("forkgoal");
+        if (goal) {
+          const category = dbCtrl.categories[shortId(goal)];
+          return `${t("FORK_UNDO_GOAL", {
+            name: category ? category.name : "",
+          })} ${t("FORK_UNDO_CHANGED")}`;
         }
         const [cell] = find("m_category");
         if (cell) {

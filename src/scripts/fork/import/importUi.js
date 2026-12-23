@@ -122,6 +122,7 @@ angular
           }
           const parts = [t("FORK_IMPORT_ADDED", r.added)];
           [
+            [r.planned, "FORK_IMPORT_PLANNED"],
             [r.known, "FORK_IMPORT_KNOWN"],
             [r.uncertain, "FORK_IMPORT_UNCERTAIN"],
             [r.maybeKnown, "FORK_IMPORT_MAYBE_KNOWN"],

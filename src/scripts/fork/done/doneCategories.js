@@ -34,7 +34,7 @@ import toast from "../toast.js";
 
 angular
   .module("financier")
-  .factory("forkDone", ($q, $rootScope, hiddenCategories) => {
+  .factory("forkDone", ($q, $rootScope, hiddenCategories, forkPlanned) => {
     // Per device, until the app is closed.
     const state = { showing: false };
 
@@ -53,6 +53,7 @@ angular
           id,
           current.date,
           current.categoryCache[id],
+          forkPlanned.isDue(id),
         )
       );
     }
@@ -135,7 +136,9 @@ angular
         dbCtrl.budgetRecord.emitChange();
         toast.show(
           $translate.instant(
-            opened.length === 1 ? "FORK_DONE_OPEN_AGAIN" : "FORK_DONE_OPEN_MANY",
+            opened.length === 1
+              ? "FORK_DONE_OPEN_AGAIN"
+              : "FORK_DONE_OPEN_MANY",
             {
               name: (dbCtrl.categories[opened[0]] || {}).name,
               count: opened.length,

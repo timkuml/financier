@@ -1,0 +1,97 @@
+<div class="settings fork-planned-page">
+  <h1 class="settings__title">{{'FORK_PLANNED_TITLE' | translate}}</h1>
+
+  <div class="fork-planned-page__switch">
+    <button
+      type="button"
+      ng-class="{'fork-planned-page__on': !plannedCtrl.byCategory}"
+      ng-click="plannedCtrl.setByCategory(false)"
+    >
+      {{'FORK_PLANNED_BY_MONTH' | translate}}
+    </button>
+    <button
+      type="button"
+      ng-class="{'fork-planned-page__on': plannedCtrl.byCategory}"
+      ng-click="plannedCtrl.setByCategory(true)"
+    >
+      {{'FORK_PLANNED_BY_CATEGORY' | translate}}
+    </button>
+  </div>
+
+  <p class="fork-planned-page__empty" ng-if="!plannedCtrl.groups.length">
+    {{'FORK_PLANNED_EMPTY' | translate}}
+  </p>
+
+  <section ng-repeat="group in plannedCtrl.groups track by group.id">
+    <button
+      type="button"
+      class="fork-planned__head"
+      aria-expanded="{{plannedCtrl.isOpen(group)}}"
+      ng-click="plannedCtrl.toggle(group)"
+    >
+      <span>
+        <i
+          class="fa fa-angle-down fork-planned__arrow"
+          ng-class="{'fork-planned__arrow--closed': !plannedCtrl.isOpen(group)}"
+        ></i>
+        {{group.name}} <small>({{group.entries.length}})</small>
+      </span>
+      <span>{{group.sum | forkMoney:dbCtrl}}</span>
+    </button>
+
+    <div ng-if="plannedCtrl.isOpen(group)">
+      <div
+        class="fork-planned-page__row"
+        ng-repeat="entry in plannedCtrl.visible(group) track by entry.key"
+        ng-class="{'fork-planned__row--late': entry.state === 'late', 'fork-planned__row--today': entry.state === 'today'}"
+        ng-click="plannedCtrl.edit(entry)"
+      >
+        <span class="fork-planned-page__date">{{entry.date | forkDay}}</span>
+        <span class="fork-planned-page__text">
+          <b>
+            <i class="fa fa-exchange" ng-if="entry.plan.transferAccount"></i>
+            {{plannedCtrl.title(entry)}}
+          </b>
+          <small>
+            <b class="fork-planned__state" ng-if="entry.state"
+              >{{(entry.state === 'late' ? 'FORK_PLAN_LATE' : 'FORK_PLAN_TODAY')
+              | translate}}</b
+            >
+            <span ng-if="entry.plan.repeat !== 'none'"
+              ><i class="fa fa-repeat"></i> {{'FORK_REPEAT_' + entry.plan.repeat
+              | translate}} · </span
+            ><span ng-if="dbCtrl.getPayeeName(entry.plan.payee)"
+              >{{dbCtrl.getPayeeName(entry.plan.payee)}} · </span
+            ><span ng-if="entry.plan.memo">{{entry.plan.memo}} · </span
+            >{{dbCtrl.getAccountName(entry.plan.account)}}
+          </small>
+        </span>
+        <span
+          class="fork-planned-page__amount"
+          ng-class="{'fork-planned-page__amount--in': entry.value > 0}"
+          >{{entry.value | forkMoney:dbCtrl}}</span
+        >
+        <span class="fork-planned-page__action">
+          <button
+            type="button"
+            class="fork-planned__book"
+            ng-if="entry.state && entry.next"
+            ng-click="$event.stopPropagation(); plannedCtrl.book(entry)"
+            title="{{'FORK_PLAN_BOOK' | translate}}"
+          >
+            <i class="fa fa-check"></i>
+          </button>
+          <i class="fa fa-clock-o" ng-if="!(entry.state && entry.next)"></i>
+        </span>
+      </div>
+      <button
+        type="button"
+        class="button button--link fork-planned-page__more"
+        ng-if="plannedCtrl.isShort(group)"
+        ng-click="plannedCtrl.showAll(group)"
+        translate="FORK_PLANNED_MORE"
+        translate-values="{count: group.hidden}"
+      ></button>
+    </div>
+  </section>
+</div>

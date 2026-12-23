@@ -83,6 +83,15 @@ describe("fork: categories done for this month", () => {
     expect(step((d) => (d.name = "x"))).toBe(null);
   });
 
+  it("does nothing by itself while a planned booking is open", () => {
+    const data = {};
+    setAuto(data, ["rent"]);
+    expect(isDone(data, "rent", DEC, paid)).toBe(true);
+    expect(isDone(data, "rent", DEC, paid, true)).toBe(false);
+    mark(data, "rent", DEC, true);
+    expect(isDone(data, "rent", DEC, paid, true)).toBe(true);
+  });
+
   it("opens a marked category again unless exactly 0 is left", () => {
     const data = {};
     mark(data, "fun", DEC, true);

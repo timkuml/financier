@@ -20,7 +20,7 @@ const RED = "#ff0000";
 
 angular
   .module("financier")
-  .factory("forkImport", ($q, transaction, forkImportRules) => {
+  .factory("forkImport", ($q, transaction, forkImportRules, forkPlanned) => {
     const info = (trans) => trans && trans.data && trans.data.forkImport;
 
     const isUnconfirmed = (trans) => !!(info(trans) || {}).unconfirmed;
@@ -54,6 +54,9 @@ angular
 
       remove(transactions, manager) {
         transactions.filter(isUnconfirmed).forEach((trans) => {
+          if (trans.data.forkPlan) {
+            forkPlanned.reopen(trans.data.forkPlan);
+          }
           manager.removeTransaction(trans);
           trans.remove();
         });
@@ -88,7 +91,42 @@ angular
           const { fresh, known } = splitKnown(rows, existing);
           const usedRules = [];
 
+          // The real booking replaces the planned one. Oldest first: a
+          // series is open for one day at a time.
+          const plannedAmounts = [];
+          const matched = new Set();
+          [...fresh]
+            .sort((a, b) => a.date.localeCompare(b.date))
+            .forEach((row) => {
+              const { date, cents, text } = row;
+              const hit = forkPlanned.match(account.id, {
+                date,
+                text,
+                value: cents * unit,
+              });
+              if (!hit) {
+                return;
+              }
+              const flagged = row.uncertain || row.maybeKnown;
+              forkPlanned.create(hit.plan, {
+                value: hit.value,
+                date,
+                imported: {
+                  account: account.id,
+                  flag: flagged ? RED : null,
+                  data: { text, date, cents, unconfirmed: true, flagged },
+                },
+              });
+              forkPlanned.advance(hit.plan);
+              plannedAmounts.push(hit);
+              matched.add(row);
+            });
+          forkPlanned.askAmounts(plannedAmounts);
+
           fresh.forEach((row) => {
+            if (matched.has(row)) {
+              return;
+            }
             const { date, cents, text } = row;
             const flagged = row.uncertain || row.maybeKnown;
             const rule =
@@ -133,6 +171,7 @@ angular
           return {
             found: rows.length,
             added: fresh.length,
+            planned: matched.size,
             known: known.length,
             uncertain: fresh.filter((r) => r.uncertain).length,
             maybeKnown: fresh.filter((r) => r.maybeKnown).length,

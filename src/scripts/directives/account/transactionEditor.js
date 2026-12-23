@@ -52,6 +52,8 @@ angular
       ngDialog,
       Hotkeys,
       forkImport,
+      forkPlanned,
+      forkPlannedEditor,
     ) => {
       return {
         template: transactionEditorHtml,
@@ -131,6 +133,8 @@ angular
 
             this.value = createValueGetterSetter(this.transaction.value);
 
+            forkPlannedEditor.init(this, $scope.dbCtrl);
+
             this.submit = () => {
               if (
                 this.splits.length &&
@@ -176,6 +180,10 @@ angular
 
                   throw new Error("Split transaction cannot also be transfer");
                 }
+              }
+
+              if (forkPlannedEditor.submit(this, $scope.dbCtrl)) {
+                return;
               }
 
               // Attempt reference to account and transferAccount
@@ -235,6 +243,7 @@ angular
               }
 
               forkImport.markConfirmed(this.transaction);
+              forkPlannedEditor.finish(this, $scope.dbCtrl);
 
               // Save transaction
               this.transaction.fn = saveFn;
@@ -437,6 +446,11 @@ angular
             }
 
             function removePayee(transaction) {
+              if (forkPlanned.usesPayee(transaction.payee)) {
+                transaction.payee = null;
+                return;
+              }
+
               const transactions = Object.keys(
                 $scope.accountCtrl.manager.transactions,
               ).map((k) => {

@@ -33,6 +33,7 @@ angular
       $filter,
       backup,
       forkLock,
+      forkPlanned,
     ) {
       const that = this;
 
@@ -202,6 +203,7 @@ angular
 
         const remove = () => {
           manager.removeAccount(account);
+          forkPlanned.removeAccount(account.id);
           this.filterAccounts();
 
           account.remove();
@@ -278,6 +280,7 @@ angular
       this.filterAccounts();
 
       this.budgetRecord = budgetRecord;
+      forkPlanned.attach(this);
       this.payees = payees;
 
       budgetOpenedRecord.open();

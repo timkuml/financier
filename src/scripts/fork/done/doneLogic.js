@@ -24,8 +24,10 @@ export const isAuto = (data, id) => !!((data && data.autoDone) || {})[id];
  * @param {string} id - of the category
  * @param {string} month - "2026-12-01"
  * @param {?object} cache - month.categoryCache[id]: balance, outflowCount
+ * @param {boolean} [due] - a planned booking of this month is still open:
+ *   nothing is done by itself then
  */
-export function isDone(data, id, month, cache) {
+export function isDone(data, id, month, cache, due = false) {
   const { balance = 0, outflowCount = 0 } = cache || {};
   if (balance < 0) {
     return false; // overspent: has to be seen
@@ -34,7 +36,7 @@ export function isDone(data, id, month, cache) {
   if (mark) {
     return mark === "done";
   }
-  return isAuto(data, id) && outflowCount > 0 && balance === 0;
+  return !due && isAuto(data, id) && outflowCount > 0 && balance === 0;
 }
 
 export function mark(data, id, month, done) {

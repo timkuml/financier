@@ -5,7 +5,7 @@ angular
   .module("financier")
   .controller(
     "bulkEditTransactionsCtrl",
-    function ($rootScope, $scope, ngDialog) {
+    function ($rootScope, $scope, ngDialog, forkPlanned) {
       this.removeAll = (transactions, event) => {
         $scope.stopPropagation(event);
 
@@ -60,6 +60,10 @@ angular
       };
 
       function removePayee(transaction) {
+        if (forkPlanned.usesPayee(transaction.payee)) {
+          return;
+        }
+
         const transactions = Object.keys($scope.manager.transactions).map(
           (k) => $scope.manager.transactions[k],
         );

@@ -1,0 +1,85 @@
+<div class="fork-rules">
+  <p class="settings__hint" ng-if="plannedUi && !plannedUi.groups.length">
+    {{'FORK_PLANNED_EMPTY' | translate}}
+  </p>
+
+  <div
+    class="fork-rules__group"
+    ng-repeat="group in plannedUi.groups track by group.id"
+  >
+    <h3 class="fork-rules__category">
+      <span>{{group.name}}</span>
+      <span class="fork-rules__count">{{group.plans.length}}</span>
+    </h3>
+
+    <div
+      class="fork-rules__rule"
+      ng-repeat="plan in group.plans track by plan._id"
+    >
+      <button
+        type="button"
+        class="fork-rules__row"
+        aria-expanded="{{plannedUi.draft._id === plan._id}}"
+        ng-click="plannedUi.toggle(plan)"
+      >
+        <span class="fork-rules__text">
+          {{plannedUi.label(plan)}}
+          <i
+            class="fa fa-link"
+            ng-if="plan.match.text"
+            title="{{plan.match.text}}"
+          ></i>
+        </span>
+        <span class="fork-rules__hits"
+          >{{'FORK_REPEAT_' + plan.repeat | translate}}</span
+        >
+        <i
+          class="fa"
+          ng-class="plannedUi.draft._id === plan._id ? 'fa-angle-up' : 'fa-angle-down'"
+        ></i>
+      </button>
+
+      <div class="fork-rules__editor" ng-if="plannedUi.draft._id === plan._id">
+        <label>
+          {{'FORK_MATCH_TEXT' | translate}}
+          <input
+            type="text"
+            class="form__textarea"
+            maxlength="100"
+            ng-model="plannedUi.draft.text"
+          />
+        </label>
+        <label>
+          {{'FORK_MATCH_PERCENT' | translate}}
+          <input
+            type="number"
+            min="0"
+            max="100"
+            class="form__textarea"
+            ng-model="plannedUi.draft.percent"
+          />
+        </label>
+        <label>
+          {{'FORK_MATCH_DAYS' | translate}}
+          <input
+            type="number"
+            min="0"
+            max="15"
+            class="form__textarea"
+            ng-model="plannedUi.draft.days"
+          />
+        </label>
+        <div class="fork-rules__actions">
+          <span></span>
+          <button
+            type="button"
+            class="button button--primary"
+            ng-click="plannedUi.done()"
+          >
+            <i class="fa fa-check"></i> {{'FORK_RULES_DONE' | translate}}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
