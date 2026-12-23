@@ -30,8 +30,9 @@ $fork-account-cell: ".account__td--large:not(.account__td--payee):not(.account__
   //   date | category (account · payee · memo below) | amount | lock
   // Date, amount and lock stay vertically centered; the second line only
   // appears when there is something to show.
+  // (planned bookings: one level deeper, planned/plannedAccount.html)
   .account:not(.outflow-tip)
-    > .account__tbody--striped
+    .account__tbody--striped
     .account__tr:not(.account__tr--editing) {
     position: relative;
     display: grid;

@@ -330,6 +330,14 @@ angular
         }
         const [cell] = find("m_category");
         if (cell) {
+          const cells = new Set(
+            [...step.docs.keys()]
+              .filter((id) => type(id) === "m_category")
+              .map((id) => id.slice(id.lastIndexOf("_") + 1)),
+          );
+          if (cells.size > 1) {
+            return `${t("FORK_UNDO_AMOUNTS", { count: cells.size })} ${t("FORK_UNDO_CHANGED")}`;
+          }
           const category =
             dbCtrl.categories[cell.slice(cell.lastIndexOf("_") + 1)];
           return `${t("FORK_UNDO_AMOUNT", {

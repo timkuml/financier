@@ -21,6 +21,7 @@
     border-radius: 10px;
     background: var(--fork-green, #{$primary});
     color: $white;
+    font-family: "Lato", serif; // ngDialog brings its own
     font-size: 15px;
     line-height: 1.35;
   }

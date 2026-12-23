@@ -31,6 +31,7 @@ angular
       $scope,
       $state,
       $filter,
+      $locale,
       $translate,
       forkDocs,
       forkPlanned,
@@ -49,7 +50,8 @@ angular
         build();
       };
 
-      const sum = (list) => list.reduce((total, e) => total + e.value, 0);
+      const sum = (list, field = "value") =>
+        list.reduce((total, e) => total + e[field], 0);
 
       const months = () =>
         Array.from({ length: MONTHS }, (_, i) => now + i)
@@ -69,7 +71,7 @@ angular
               id: start,
               name: $filter("date")(toDate(start), "MMMM yyyy"),
               entries: list,
-              sum: sum(list),
+              sum: sum(list, "effect"), // transfers cost nothing
               special: short
                 ? list.filter((e) => e.plan.repeat !== "month")
                 : null,
@@ -146,7 +148,9 @@ angular
       };
 
       $scope.$watch(
-        () => `${forkDocs.state.version} ${today()} ${$translate.use()}`,
+        // the names of the months are loaded a moment after the page
+        () =>
+          `${forkDocs.state.version} ${today()} ${$translate.use()} ${$locale.id}`,
         build,
       );
     },

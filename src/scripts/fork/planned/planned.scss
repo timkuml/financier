@@ -140,9 +140,15 @@ html.fork-dark {
 }
 
 .fork-planned-late.fork-planned-late {
-  padding: 0 7px;
+  align-self: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
   border-radius: 9px;
   background: #ffdf87;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
   color: #6b4c00;
   font-weight: 700;
 }
@@ -247,9 +253,25 @@ html.fork-dark .fork-planned-page__switch .fork-planned-page__on {
   display: none !important; // Mac: next to the buttons
 }
 
+// Narrow windows: the buttons go to a second line, away from the row above.
+@media (min-width: 601px) {
+  .account__editing-buttons {
+    bottom: auto;
+    top: 100%;
+    right: 1rem;
+    max-width: calc(100% - 2rem);
+    text-align: right;
+    white-space: normal;
+  }
+
+  .account__editing-button {
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+}
+
 .fork-repeat-buttons {
   display: inline-block;
-  max-width: 420px;
   margin-right: 10px;
   vertical-align: top;
   white-space: normal;
@@ -339,6 +361,24 @@ html.fork-dark .fork-planned-page__switch .fork-planned-page__on {
   }
 
   .fork-planned__row.account__tr.account__tr {
+    // one dot or sign in front of the cell, not one per part
+    .account__cell-memo,
+    .account__cell-outflow,
+    .account__cell-inflow {
+      span span span::before {
+        content: none !important;
+      }
+
+      span span span:not(:empty) {
+        margin-left: 0 !important;
+      }
+    }
+
+    // nothing planned to say about it: no dot either
+    .account__cell-memo:not(:has(span span > *)) {
+      display: none;
+    }
+
     .account__cell-outflow {
       color: var(--plan-out);
     }

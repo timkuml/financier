@@ -8,6 +8,54 @@
 
 export default [
   {
+    version: "1.99",
+    date: "2026-12-23 08:58",
+    changes: [
+      "Budget, Blitz-Menü: „Alle Ziele auffüllen“ verteilt das freie Geld auf alles, was diesen Monat noch fehlt. Zuerst kommt, was am frühesten fällig ist, und nie mehr, als frei ist. Vorher siehst du die Liste und kannst jeden Betrag ändern. Ein Schritt zurück macht alles rückgängig.",
+      "Budget, Blitz-Menü: neu „Benutze die Ausgaben des letzten Monats“. Wo schon ein Budget steht, bleibt es.",
+    ],
+  },
+  {
+    version: "1.98",
+    date: "2026-12-23 08:57",
+    changes: [
+      "Ziele: Ein Ring neben der Kategorie zeigt, wie viel vom Bedarf dieses Monats schon im Budget steht. Was fehlt, steht klein im Budgetfeld, zum Beispiel „+30“, und „Verfügbar“ ist so lange gelb.",
+      "Kategorien mit geplanten Buchungen haben von selbst ein Ziel: Der Betrag wird auf die Monate bis zur Fälligkeit verteilt. Ein Klick auf den Ring öffnet das Ziel. Dazu oder stattdessen geht ein eigenes: jeden Monat, auffüllen auf oder bis zu einem Datum.",
+      "Kategorien ohne Ring: auf den Namen klicken, dann „Ziel …“.",
+    ],
+  },
+  {
+    version: "1.97",
+    date: "2026-12-23 08:56",
+    changes: [
+      "Screenshot-Import erkennt geplante Buchungen: Die echte Buchung ersetzt die geplante, und der nächste Termin rückt vor. Den Suchtext und wie weit Betrag und Tag abweichen dürfen, stellst du unter Einstellungen → Ordnung ein. Ohne Suchtext wird nichts erkannt.",
+    ],
+  },
+  {
+    version: "1.96",
+    date: "2026-12-23 08:55",
+    changes: [
+      "Geplante Buchungen: Jede Buchung mit einem Datum in der Zukunft ist geplant und zählt noch nicht zum Kontostand. Neu ist das Feld „Wiederholung“ (monatlich, quartalsweise, jährlich, mit freiwilligem Ende), auch für Transfers.",
+      "Im Konto stehen die geplanten dieses Monats grau oben, mit dem „Stand danach“. Was nicht rechtzeitig gebucht wurde, bleibt gelb als „überfällig“ stehen. Von selbst wird nie gebucht. Weicht der Betrag ab, fragt die App, ob er ab jetzt gilt.",
+      "Neuer Punkt „Geplant“ unter „Konten“: alle geplanten Buchungen der nächsten zwölf Monate, nach Monaten oder nach Kategorien.",
+    ],
+  },
+  {
+    version: "1.95",
+    date: "2026-12-23 08:54",
+    changes: [
+      "Budget: „Differenz“ heißt jetzt „Verfügbar“ und hat Farben: grün ist Geld da, rot ist überzogen, grau ist null.",
+      "Ein Klick auf den Betrag verschiebt Geld in eine andere Kategorie. Bei einem Minus gleichst du es dort aus, mit freiem Geld oder aus einer anderen Kategorie.",
+    ],
+  },
+  {
+    version: "1.94",
+    date: "2026-12-23 08:53",
+    changes: [
+      "Eine als „erledigt“ markierte Kategorie geht von selbst wieder auf, wenn im aktuellen Monat etwas auf sie gebucht wird und danach nicht genau 0 € übrig sind.",
+    ],
+  },
+  {
     version: "1.93",
     date: "2026-12-22 21:14",
     changes: [
