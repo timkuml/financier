@@ -22,7 +22,18 @@ const en = {
   FORK_PLAN_FUTURE_HINT:
     "With a date in the future the transaction is planned and does not count towards the balance yet.",
   FORK_PLAN_DAILY_HINT:
-    "Enter the amount of one day. It becomes one booking per month, due on the last day.",
+    "Enter the amount of one day. From the date on, every day is booked by itself.",
+  FORK_DAILY_SHOW: "Show in the account",
+  FORK_DAILY_MONTH: "One row per month",
+  FORK_DAILY_SINGLE: "Every day on its own",
+  FORK_DAILY_RUNNING_HINT:
+    "Books itself every day. Changes count for all days since the date. New price: end it here with “Until” and add a new one.",
+  FORK_DAILY_ASK: "End or delete {{name}}?",
+  FORK_DAILY_ASK_HINT:
+    "Deleting also takes away the days already booked, and the balance changes.",
+  FORK_DAILY_END: "End today, keep what is booked",
+  FORK_DAILY_REMOVE: "Delete everything",
+  FORK_PLAN_ENDED: "{{name}} ended",
   FORK_PLAN_AMOUNT_ASK: "Does the new amount count from now on?",
   FORK_PLAN_AMOUNT_KEEP: "Yes, from now on",
   FORK_PLAN_AMOUNT_ONCE: "Only this time",
@@ -69,7 +80,18 @@ const de = {
   FORK_PLAN_FUTURE_HINT:
     "Liegt das Datum in der Zukunft, ist die Buchung geplant und zählt noch nicht zum Kontostand.",
   FORK_PLAN_DAILY_HINT:
-    "Trag den Betrag für einen Tag ein. Daraus wird eine einzige Buchung pro Monat, fällig am letzten Tag.",
+    "Trag den Betrag für einen Tag ein. Ab dem Datum bucht sich jeder Tag von selbst.",
+  FORK_DAILY_SHOW: "Im Konto zeigen",
+  FORK_DAILY_MONTH: "Eine Zeile pro Monat",
+  FORK_DAILY_SINGLE: "Jeden Tag einzeln",
+  FORK_DAILY_RUNNING_HINT:
+    "Bucht sich jeden Tag von selbst. Änderungen gelten für alle Tage seit dem Datum. Neuer Preis: hier mit „Bis“ beenden und neu anlegen.",
+  FORK_DAILY_ASK: "{{name}} beenden oder löschen?",
+  FORK_DAILY_ASK_HINT:
+    "Beim Löschen verschwinden auch die schon gebuchten Tage, und der Kontostand ändert sich.",
+  FORK_DAILY_END: "Heute beenden, Gebuchtes bleibt",
+  FORK_DAILY_REMOVE: "Alles löschen",
+  FORK_PLAN_ENDED: "{{name}} beendet",
   FORK_PLAN_AMOUNT_ASK: "Gilt der neue Betrag ab jetzt?",
   FORK_PLAN_AMOUNT_KEEP: "Ja, ab jetzt",
   FORK_PLAN_AMOUNT_ONCE: "Nur dieses Mal",

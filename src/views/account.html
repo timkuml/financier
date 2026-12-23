@@ -264,7 +264,7 @@
         class="account__tr"
         ng-if="accountCtrl.editingTransaction !== transaction"
         ng-click="accountCtrl.selectRow($event, $index+startIndex)"
-        ng-class="{'st-selected': accountCtrl.isTransactionSelected(transaction), 'account__tr--stripe': ($index + startIndex) % 2, 'fork-unconfirmed': forkIsUnconfirmed(transaction)}"
+        ng-class="{'st-selected': accountCtrl.isTransactionSelected(transaction), 'account__tr--stripe': ($index + startIndex) % 2, 'fork-unconfirmed': forkIsUnconfirmed(transaction), 'fork-daily': transaction.forkDaily}"
       >
         <div
           class="account__td account__td--select"

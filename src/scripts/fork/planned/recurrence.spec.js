@@ -1,4 +1,11 @@
-import { dayDistance, groups, monthEnd, nextDay } from "./recurrence.js";
+import {
+  bookedGroups,
+  dayDistance,
+  groups,
+  monthEnd,
+  nextDay,
+  openPart,
+} from "./recurrence.js";
 
 const dueDays = (plan, end) => groups(plan, end).map(({ date }) => date);
 
@@ -49,6 +56,28 @@ describe("fork: dates of planned bookings", () => {
       ["2027-01-10", 10],
     ]);
     expect(counts(plan, "2026-12-30")).toEqual([]);
+  });
+
+  it("splits a daily one into booked and open days", () => {
+    const plan = { date: "2026-11-29", repeat: "day", until: null };
+    const now = "2026-12-23";
+    const booked = [
+      { first: "2026-11-29", date: "2026-11-30", count: 2 },
+      { first: "2026-12-01", date: "2026-12-23", count: 23 },
+    ];
+    expect(bookedGroups(plan, now)).toEqual(booked);
+    expect(openPart(plan, now).date).toBe("2026-12-24");
+    expect(groups(openPart(plan, now), "2026-12-31")[0].count).toBe(8);
+
+    const single = bookedGroups({ ...plan, single: true }, now);
+    expect(single.length).toBe(25);
+    expect(single[24]).toEqual({ first: now, date: now, count: 1 });
+
+    const ended = { ...plan, until: "2026-12-10" };
+    expect(bookedGroups(ended, now)[1].count).toBe(10);
+    expect(openPart(ended, now)).toBe(null);
+    expect(bookedGroups({ ...plan, date: "2027-01-01" }, now)).toEqual([]);
+    expect(bookedGroups({ ...plan, until: "2026-11-01" }, now)).toEqual([]);
   });
 
   it("stops at the end date", () => {

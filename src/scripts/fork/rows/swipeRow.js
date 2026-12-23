@@ -201,6 +201,7 @@ angular
             !isPhone() ||
             event.touches.length !== 1 ||
             !target ||
+            list()[0].forkDaily || // books itself
             target.parentElement !== wrap ||
             target.closest("transaction-editor")
           ) {

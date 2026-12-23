@@ -29,6 +29,7 @@ angular
             // These have their own question (or cannot be deleted here).
             if (
               transaction.reconciled ||
+              forkPlanned.asks(transaction.forkPlan) ||
               (transaction.transfer && transaction.transfer.transaction)
             ) {
               remove();

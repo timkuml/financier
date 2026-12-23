@@ -11,17 +11,29 @@
       <span>{{'FORK_REPEAT_UNTIL' | translate}}</span>
       <input type="date" ng-model="transactionCtrl.plan.until" />
     </label>
-  </div>
-  <p class="fork-repeat__hint" ng-if="forkDays()">
-    {{'FORK_PLAN_DAILY_HINT' | translate}}
-    <span ng-if="forkAmount()"
-      >{{forkDays()}} × {{forkAmount() | forkMoney:dbCtrl}} = {{forkDays() *
-      forkAmount() | forkMoney:dbCtrl}}</span
+    <label
+      class="fork-repeat__show"
+      ng-if="transactionCtrl.plan.repeat === 'day'"
     >
+      <span>{{'FORK_DAILY_SHOW' | translate}}</span>
+      <select
+        ng-model="transactionCtrl.plan.single"
+        ng-options="s as ((s ? 'FORK_DAILY_SINGLE' : 'FORK_DAILY_MONTH') | translate) for s in [false, true]"
+      ></select>
+    </label>
+  </div>
+  <p class="fork-repeat__hint" ng-if="transactionCtrl.plan.running">
+    {{'FORK_DAILY_RUNNING_HINT' | translate}}
   </p>
   <p
     class="fork-repeat__hint"
-    ng-if="!forkDays() && forkIsFuture() && !transactionCtrl.plan.doc"
+    ng-if="transactionCtrl.plan.repeat === 'day' && !transactionCtrl.plan.running"
+  >
+    {{'FORK_PLAN_DAILY_HINT' | translate}}
+  </p>
+  <p
+    class="fork-repeat__hint"
+    ng-if="transactionCtrl.plan.repeat !== 'day' && forkIsFuture() && !transactionCtrl.plan.doc"
   >
     {{'FORK_PLAN_FUTURE_HINT' | translate}}
   </p>
@@ -30,6 +42,7 @@
   <p class="fork-repeat__hint">
     <i class="fa fa-repeat"></i>
     {{'FORK_REPEAT_' + transactionCtrl.plan.series.repeat | translate}},
-    {{'FORK_PLAN_NEXT' | translate}} {{forkSeriesDate() | forkDay}}
+    {{'FORK_PLAN_NEXT' | translate}} {{transactionCtrl.plan.series.date |
+    forkDay}}
   </p>
 </div>

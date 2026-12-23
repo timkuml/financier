@@ -5,6 +5,7 @@
 import plannedSettingsHtml from "./plannedSettings.html?raw";
 import { SAVE_EVENT } from "../import/rulesSettings.js";
 import { MATCH } from "./planned.js";
+import { isDaily } from "./recurrence.js";
 
 angular
   .module("financier")
@@ -56,7 +57,9 @@ angular
         () => forkDocs.state.version,
         () => {
           const groups = {};
-          forkPlanned.all().forEach((plan) => {
+          // a daily one is never on a screenshot
+          const plans = forkPlanned.all().filter((plan) => !isDaily(plan));
+          plans.forEach((plan) => {
             const id = plan.category || "none";
             const name =
               dbCtrl.getCategoryName(plan.category, new Date()) ||

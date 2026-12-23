@@ -7,9 +7,9 @@
 //                                          transaction
 // - today or earlier, with a repetition -> transaction, and a plan for the
 //                                          next day
-// - repeated daily                      -> only a plan, whatever the date:
-//                                          its amount is that of one day,
-//                                          booked is the sum of a month
+// - repeated daily                      -> only a plan, whatever the date;
+//                                          its days book themselves
+//                                          (dailyBookings.js)
 // - open plan                           -> changes the plan, whatever the
 //                                          date; only "Jetzt buchen" books it
 //
@@ -25,8 +25,8 @@ import { shortId } from "../docs.js";
 import {
   REPEATS,
   isDaily,
+  isRunning,
   nextDay,
-  nextGroup,
   toDate,
   toDay,
   today,
@@ -119,6 +119,7 @@ angular
             part(s.value, s.payee, s.memo, s.category),
           ),
           repeat,
+          single: repeat === "day" && editor.plan.single === true,
           until: repeat !== "none" && until ? toDay(until) : null,
         };
       }
@@ -174,12 +175,16 @@ angular
             // booked from a series that goes on
             series: (link && forkPlanned.get(link.id)) || null,
             repeat: doc ? doc.repeat : "none",
+            single: !!doc && doc.single === true, // daily: a row per day
             until: doc && doc.until ? toDate(doc.until) : null,
             booking: false,
+            running: isRunning(doc),
             // An existing booking can't become a daily one: that would
-            // replace it by a plan.
-            repeats:
-              !doc && dbCtrl.manager.transactions[trans.id]
+            // replace it by a plan. A running one stays daily, or its
+            // transactions would disappear.
+            repeats: isRunning(doc)
+              ? ["day"]
+              : !doc && dbCtrl.manager.transactions[trans.id]
                 ? REPEATS.filter((repeat) => repeat !== "day")
                 : REPEATS,
           };
@@ -285,20 +290,6 @@ angular
     restrict: "E",
     template: repeatHtml,
     link(scope) {
-      // Days of a daily one in its first month
-      scope.forkDays = () => {
-        const { date, plan } = scope.transactionCtrl;
-        return date && isDaily(plan)
-          ? nextGroup({
-              repeat: plan.repeat,
-              date: toDay(date),
-              until: plan.until ? toDay(plan.until) : null,
-            }).count
-          : 0;
-      };
-      scope.forkAmount = () => Math.abs(scope.transactionCtrl.value.value || 0);
-      scope.forkSeriesDate = () =>
-        nextGroup(scope.transactionCtrl.plan.series).date;
       scope.forkIsFuture = () => {
         const { date } = scope.transactionCtrl;
         return !!date && toDay(date) > today();
@@ -314,13 +305,7 @@ angular
         const editor = scope.transactionCtrl;
         const { doc } = editor.plan;
         scope.$apply(() => {
-          if (
-            attrs.forkPlanButtons === "book" &&
-            (isDaily(doc) || isDaily(editor.plan))
-          ) {
-            editor.submit(); // saves the plan, then the sum is booked
-            forkPlanned.book(forkPlanned.get(shortId(doc._id)));
-          } else if (attrs.forkPlanButtons === "book") {
+          if (attrs.forkPlanButtons === "book") {
             const now = new Date();
             now.setHours(0, 0, 0, 0);
             if (editor.date > now) {

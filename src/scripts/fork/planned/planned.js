@@ -7,11 +7,11 @@
 //     splits: [{ value, category, payee, transferAccount, memo }],
 //     match: { text, percent, days } }        recognized by the import
 // One document stands for the whole series; `date` is the next open day.
-// The app never books by itself: a day that has passed stays "überfällig"
-// until it is booked, moved or skipped.
+// The app does not book it by itself: a day that has passed stays
+// "überfällig" until it is booked, moved or skipped.
 //
-// A daily one ("day") has the amount of one day, but is shown and booked as
-// one sum per month, due on its last day.
+// Only a daily one ("day") does without a click, see dailyBookings.js. It has
+// the amount of one day. What is still to come is shown as one sum per month.
 //
 // The transaction made from it carries forkPlan: { id, due }, so the goals
 // still count it in its month (goals/goals.js).
@@ -23,14 +23,17 @@
 import { normalize } from "../import/bankScreenshot.js";
 import { shortId } from "../docs.js";
 import toast from "../toast.js";
+import askEndHtml from "./askEnd.html?raw";
 import askAmountsHtml from "./askAmounts.html?raw";
 import {
   dayDistance,
   groups,
   isDaily,
+  isRunning,
   monthEnd,
   nextDay,
   nextGroup,
+  openPart,
   toDate,
   today,
 } from "./recurrence.js";
@@ -39,7 +42,7 @@ const KIND = "forkplan";
 export const MATCH = { text: "", percent: 10, days: 5 };
 
 // The sum of several days
-const times = (plan, count) => ({
+export const times = (plan, count) => ({
   ...plan,
   value: plan.value * count,
   splits: plan.splits.map((s) => ({ ...s, value: s.value * count })),
@@ -70,8 +73,9 @@ angular
 
       // Everything calculated from the documents, until one changes.
       function cached(key, create) {
-        if (cache.version !== forkDocs.state.version) {
-          cache = { version: forkDocs.state.version, values: new Map() };
+        const version = `${forkDocs.state.version} ${today()}`;
+        if (cache.version !== version) {
+          cache = { version, values: new Map() };
         }
         if (!cache.values.has(key)) {
           cache.values.set(key, create());
@@ -86,13 +90,9 @@ angular
 
       const save = (plan) => forkDocs.save(KIND, plan);
 
-      // The day after the next one, of a daily one the 1st of the next month
-      const following = (plan) =>
-        nextDay({ ...plan, date: nextGroup(plan).date });
-
       // On to the next day; the last one takes the document along.
       function advance(plan) {
-        const date = following(plan);
+        const date = nextDay(plan);
         return date ? save({ ...plan, date }).saved : forkDocs.remove(plan);
       }
 
@@ -145,9 +145,10 @@ angular
         return all()
           .flatMap((plan) => {
             const value = valueFor(plan, accountId);
-            return value === null
+            const open = openPart(plan);
+            return value === null || !open
               ? []
-              : (onlyNext ? [nextGroup(plan)] : groups(plan, end)).map(
+              : (onlyNext ? [nextGroup(open)] : groups(open, end)).map(
                   ({ first, date, count }) => ({
                     key: `${plan._id}|${first}`,
                     plan,
@@ -156,7 +157,7 @@ angular
                     single: Math.abs(value),
                     value: value * count,
                     effect: effect(plan, accountId) * count,
-                    next: first === plan.date,
+                    next: first === open.date,
                     state: date < now ? "late" : date === now ? "today" : "",
                   }),
                 );
@@ -177,10 +178,11 @@ angular
             const parts = (plan.splits.length ? plan.splits : [plan]).filter(
               (part) => part.category && part.value,
             );
-            if (!parts.length) {
+            const open = openPart(plan);
+            if (!parts.length || !open) {
               return;
             }
-            groups(plan, end).forEach(({ date, count }) =>
+            groups(open, end).forEach(({ date, count }) =>
               parts.forEach(({ category, value }) => {
                 if (!map.has(category)) {
                   map.set(category, []);
@@ -202,10 +204,9 @@ angular
 
       const Transaction = () => transaction(dbCtrl.budgetRecord.id);
 
-      // Real transaction(s) from a plan, saved. `imported`: { account, data,
-      // flag } marks the side of the transfer that came from a screenshot.
-      function create(plan, { value, date, imported }) {
-        const { manager } = dbCtrl;
+      // The transaction(s) of a plan, not in any account yet: the one itself
+      // and the other sides of its transfers.
+      function build(plan, { value, date }) {
         const T = Transaction();
         const main = new T({
           value,
@@ -246,6 +247,15 @@ angular
           connect(main.splits[i], s.transferAccount),
         );
 
+        return created;
+      }
+
+      // Real transaction(s) from a plan, saved. `imported`: { account, data,
+      // flag } marks the side of the transfer that came from a screenshot.
+      function create(plan, { value, date, imported }) {
+        const { manager } = dbCtrl;
+        const created = build(plan, { value, date });
+        const [main] = created;
         if (imported) {
           const side =
             created.find((t) => t.account === imported.account) || main;
@@ -291,7 +301,10 @@ angular
           cache = { version: -1 };
         },
 
+        budget: () => dbCtrl,
+
         all,
+        build,
         entries,
         spending,
         isDue,
@@ -308,22 +321,50 @@ angular
         // Number of days that should have been booked already
         late: () => entries(today()).filter((e) => e.state === "late").length,
 
-        /**
-         * Books the next day of a plan as it is; not later than today. A
-         * daily one: the sum of the month.
-         */
+        /** Books the next day of a plan as it is; not later than today. */
         book(plan) {
           const now = today();
-          const { date, count } = nextGroup(plan);
-          const sum = times(plan, count);
-          create(sum, { value: sum.value, date: date > now ? now : date });
+          create(plan, {
+            value: plan.value,
+            date: plan.date > now ? now : plan.date,
+          });
           return notify(advance(plan), "FORK_PLAN_BOOKED", plan);
         },
 
         skip: (plan) => notify(advance(plan), "FORK_PLAN_SKIPPED", plan),
 
-        remove: (plan) =>
-          notify(forkDocs.remove(plan), "FORK_PLAN_DELETED", plan),
+        // Has remove() a question of its own?
+        asks: (plan) => isRunning(plan),
+
+        // Deleting a daily one takes its transactions along, so ask first.
+        remove(plan) {
+          const remove = () =>
+            notify(forkDocs.remove(plan), "FORK_PLAN_DELETED", plan);
+          if (!isRunning(plan)) {
+            remove();
+            return;
+          }
+          const sheet = forkSheet.open({
+            template: askEndHtml,
+            dbCtrl,
+            values: {
+              name: label(plan),
+              ended: !openPart(plan),
+              end() {
+                sheet.close();
+                notify(
+                  save({ ...plan, until: today() }).saved,
+                  "FORK_PLAN_ENDED",
+                  plan,
+                );
+              },
+              remove() {
+                sheet.close();
+                remove();
+              },
+            },
+          });
+        },
 
         // A deleted account takes its plans along.
         removeAccount(id) {
@@ -341,8 +382,7 @@ angular
         /**
          * The plan a booking from a screenshot belongs to.
          * @param {{date: string, value: number, text: string}} row
-         * @returns {?{plan: object, value: number}} value as the plan sees
-         *   it; plan of a daily one: with the sum of the month
+         * @returns {?{plan: object, value: number}} value as the plan sees it
          */
         match(accountId, row) {
           const text = normalize(row.text);
@@ -353,6 +393,7 @@ angular
                 const search = normalize(match.text);
                 const own = plan.account === accountId;
                 if (
+                  isDaily(plan) ||
                   !search ||
                   !text.includes(search) ||
                   !(own || plan.transferAccount === accountId)
@@ -360,15 +401,13 @@ angular
                   return null;
                 }
                 const value = own ? row.value : -row.value;
-                const { date, count } = nextGroup(plan);
-                const sum = times(plan, count);
-                const days = Math.abs(dayDistance(date, row.date));
+                const days = Math.abs(dayDistance(plan.date, row.date));
                 const fits =
-                  value < 0 === sum.value < 0 &&
-                  Math.abs(value - sum.value) <=
-                    (Math.abs(sum.value) * match.percent) / 100 &&
+                  value < 0 === plan.value < 0 &&
+                  Math.abs(value - plan.value) <=
+                    (Math.abs(plan.value) * match.percent) / 100 &&
                   days <= match.days;
-                return fits ? { plan: sum, value, days } : null;
+                return fits ? { plan, value, days } : null;
               })
               .filter(Boolean)
               .sort((a, b) => a.days - b.days)[0] || null
@@ -378,7 +417,7 @@ angular
         // An unconfirmed import was thrown away: its day is open again.
         reopen({ id, due }) {
           const plan = forkDocs.get(KIND, id);
-          if (plan && following({ ...plan, date: due }) === plan.date) {
+          if (plan && nextDay({ ...plan, date: due }) === plan.date) {
             save({ ...plan, date: due });
           }
         },
@@ -394,11 +433,7 @@ angular
               plan: forkDocs.get(KIND, shortId(entry.plan._id)),
               keep: true,
             }))
-            // the sum of a month says nothing about the amount per day
-            .filter(
-              ({ plan, value }) =>
-                plan && !isDaily(plan) && plan.value !== value,
-            );
+            .filter(({ plan, value }) => plan && plan.value !== value);
           if (!changed.length) {
             return;
           }

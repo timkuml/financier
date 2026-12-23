@@ -23,6 +23,7 @@ import "./sheet.js";
 import "./planned/plannedTranslations.js";
 import "./planned/planned.scss";
 import "./planned/planned.js";
+import "./planned/dailyBookings.js";
 import "./planned/plannedEditor.js";
 import "./planned/plannedAccount.js";
 import "./planned/plannedPage.js";

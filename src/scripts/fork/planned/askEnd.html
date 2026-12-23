@@ -1,0 +1,19 @@
+<h2 class="fork-sheet__title">
+  {{(ended ? 'FORK_DELETE' : 'FORK_DAILY_ASK') | translate : {name: name} }}
+</h2>
+<p class="fork-sheet__hint">{{'FORK_DAILY_ASK_HINT' | translate}}</p>
+
+<button
+  type="button"
+  class="fork-sheet__primary"
+  ng-if="!ended"
+  ng-click="end()"
+>
+  {{'FORK_DAILY_END' | translate}}
+</button>
+<button type="button" class="fork-sheet__secondary" ng-click="remove()">
+  {{'FORK_DAILY_REMOVE' | translate}}
+</button>
+<button type="button" class="fork-sheet__secondary" ng-click="close()">
+  {{'CANCEL' | translate}}
+</button>

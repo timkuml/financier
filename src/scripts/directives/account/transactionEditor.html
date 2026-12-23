@@ -232,14 +232,14 @@
   </li>
   <li
     class="account__editing-button account__editing-button--save fork-plan-book"
-    ng-if="transactionCtrl.plan.doc"
+    ng-if="transactionCtrl.plan.doc && transactionCtrl.plan.repeat !== 'day'"
     fork-plan-buttons="book"
   >
     {{'FORK_PLAN_BOOK' | translate}}
   </li>
   <li
     class="account__editing-button fork-plan-skip"
-    ng-if="transactionCtrl.plan.doc && transactionCtrl.plan.doc.repeat !== 'none'"
+    ng-if="transactionCtrl.plan.doc && transactionCtrl.plan.doc.repeat !== 'none' && transactionCtrl.plan.repeat !== 'day'"
     fork-plan-buttons="skip"
   >
     {{'FORK_PLAN_SKIP' | translate}}

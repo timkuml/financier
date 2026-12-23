@@ -18,6 +18,7 @@ angular
       myBudget,
       budgetRecord,
       Hotkeys,
+      forkPlannedEditor,
     ) {
       const that = this;
 
@@ -227,8 +228,11 @@ angular
         }
       };
 
+      // Not those that book themselves (fork/planned/dailyBookings.js)
+      const selectable = (list) => list.filter((t) => t && !t.forkDaily);
+
       this.selectAll = () => {
-        this.selectedTransactions = $scope.displayedTransactions;
+        this.selectedTransactions = selectable($scope.displayedTransactions);
       };
 
       this.isAllSelected = (val) => {
@@ -242,7 +246,7 @@ angular
 
         return (
           this.selectedTransactions.length ===
-          ($scope.displayedTransactions || []).length
+          selectable($scope.displayedTransactions || []).length
         );
       };
 
@@ -299,6 +303,12 @@ angular
       this.selectRow = function (event, rowIndex) {
         $scope.dbCtrl.stopPropagation(event);
 
+        const { forkDaily } = $scope.displayedTransactions[rowIndex] || {};
+        if (forkDaily) {
+          forkPlannedEditor.open(this, $scope.dbCtrl, forkDaily);
+          return;
+        }
+
         this.editingTransaction = null;
         that.newTransaction = null;
 
@@ -348,8 +358,10 @@ angular
           }
         }
 
-        that.selectedTransactions = that.selectedTransactionIndexes.map(
-          (i) => $scope.displayedTransactions[i],
+        that.selectedTransactions = selectable(
+          that.selectedTransactionIndexes.map(
+            (i) => $scope.displayedTransactions[i],
+          ),
         );
 
         $rootScope.$broadcast("vsRepeatTrigger");
@@ -443,8 +455,10 @@ angular
 
         changeSelectionStatus(index);
 
-        that.selectedTransactions = that.selectedTransactionIndexes.map(
-          (i) => $scope.displayedTransactions[i],
+        that.selectedTransactions = selectable(
+          that.selectedTransactionIndexes.map(
+            (i) => $scope.displayedTransactions[i],
+          ),
         );
       };
 

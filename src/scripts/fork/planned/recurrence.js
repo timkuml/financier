@@ -4,8 +4,9 @@
 // A plan has: date (next due day), day (day of the month it is meant for,
 // e.g. 31), repeat (REPEATS), until (last possible day or null).
 //
-// A daily one appears once per month, with the number of its open days:
-// see groups().
+// A daily one books itself: `date` is its first day and stays. The days up to
+// today are transactions (bookedGroups), the later ones appear once per month
+// with their number (openPart, groups).
 
 const MONTHS = { month: 1, bimonth: 2, quarter: 3, year: 12 };
 
@@ -108,4 +109,39 @@ export function groups(plan, end) {
     date = nextDay({ ...plan, date: group.date });
   }
   return list;
+}
+
+/** A daily one that has begun, so it has transactions. */
+export const isRunning = (plan, now = today()) =>
+  isDaily(plan) && plan.date <= now;
+
+/** The plan without the days that are booked; null if none is left. */
+export function openPart(plan, now = today()) {
+  if (!isRunning(plan, now)) {
+    return plan;
+  }
+  const date = addDays(now, 1);
+  return plan.until && plan.until < date ? null : { ...plan, date };
+}
+
+/**
+ * The transactions of a daily one up to today: one per month, or one per day
+ * with `single`. Depends on nothing but the plan and the day, so every device
+ * gets the same.
+ * @returns {Array<{first: string, date: string, count: number}>}
+ */
+export function bookedGroups(plan, now = today()) {
+  if (!isRunning(plan, now)) {
+    return [];
+  }
+  const until = plan.until && plan.until < now ? plan.until : now;
+  const list = until < plan.date ? [] : groups({ ...plan, until }, until);
+  return plan.single
+    ? list.flatMap(({ first, count }) =>
+        Array.from({ length: count }, (_, i) => {
+          const date = addDays(first, i);
+          return { first: date, date, count: 1 };
+        }),
+      )
+    : list;
 }

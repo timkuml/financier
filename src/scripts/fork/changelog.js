@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.104",
+    date: "2026-12-23 17:51",
+    changes: [
+      "Geplante Buchungen: Eine tägliche Buchung läuft jetzt von selbst, ohne „Jetzt buchen“. Jeder Tag bis heute zählt sofort zum Kontostand und zur Kategorie, auch wenn die App tagelang zu war.",
+      "Bei „Täglich“ wählst du, wie es im Konto aussieht: eine Zeile pro Monat, die jeden Tag wächst, oder jeden Tag einzeln. Tippst du auf so eine Zeile, öffnet sich die tägliche Buchung selbst.",
+      "Löschen fragt bei einer laufenden täglichen Buchung nach: heute beenden und das Gebuchte behalten, oder alles löschen.",
+    ],
+  },
+  {
     version: "1.103",
     date: "2026-12-23 16:40",
     changes: [
