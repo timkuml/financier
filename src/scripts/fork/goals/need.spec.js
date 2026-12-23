@@ -46,7 +46,7 @@ describe("fork: need of a category", () => {
     const goal = { type: "month", amount: 1000 };
     expect(
       needWithGoal({ month: DEC, items: insurance, carry: 3000, goal }),
-    ).toEqual({ need: 5000, planned: 4000, own: 1000 });
+    ).toEqual({ need: 5000, even: 5000, least: 0, planned: 4000, own: 1000 });
   });
 
   it("fills up to an amount, on top of the planned ones", () => {
@@ -206,5 +206,116 @@ describe("fork: months in a row", () => {
   it("measures an amount every month by the budget of the month", () => {
     const goal = { type: "month", amount: 5000 };
     expect(progress(run([2500], { goal })[0]).part).toBe(0.5);
+  });
+});
+
+describe("fork: somebody else pays a share", () => {
+  const first = monthNumber(DEC);
+  const charge = { repeat: "month" };
+  const share = { repeat: "month" };
+  // 16.99 on the 5th, 8.50 come in on the 8th
+  const planned = (months, withShare = true) =>
+    months.flatMap((month) => [
+      { plan: charge, date: `${month}-05`, amount: 1699 },
+      ...(withShare
+        ? [{ plan: share, date: `${month}-08`, amount: -850 }]
+        : []),
+    ]);
+  const run = (december, items) =>
+    forecast({
+      first,
+      count: 3,
+      items,
+      goal: null,
+      real: (n) => (n === first ? { rolling: 0, ...december } : null),
+    });
+  const later = ["2027-01", "2027-02", "2027-03"];
+
+  it("needs only the own half, booked or planned", () => {
+    const booked = { balance: 0, budget: 849, paid: 1699, received: 850 };
+    const open = { balance: -850, budget: 849, paid: 1699, received: 0 };
+    const none = { balance: 849, budget: 849, paid: 0, received: 0 };
+    [
+      run(booked, planned(later)),
+      run(open, [
+        { plan: share, date: "2026-12-28", amount: -850 },
+        ...planned(later),
+      ]),
+      run(none, planned(["2026-12", ...later])),
+    ].forEach((list) => {
+      expect(list[0].need).toBe(849);
+      expect(list.map((m) => m.missing)).toEqual([0, 849, 849]);
+      expect(progress(list[0])).toEqual({
+        saved: 849,
+        target: 849,
+        left: 0,
+        part: 1,
+      });
+    });
+  });
+
+  it("counts a share that isn't planned in its month only", () => {
+    const booked = { balance: 0, budget: 849, paid: 1699, received: 850 };
+    const list = run(booked, planned(later, false));
+    expect(list.map((m) => m.missing)).toEqual([0, 1699, 1699]);
+  });
+
+  it("lowers an own amount every month only once", () => {
+    const need = (received, items = []) =>
+      needWithGoal({
+        month: DEC,
+        items,
+        carry: 0,
+        received,
+        goal: { type: "month", amount: 1000 },
+      }).need;
+    expect(need(300)).toBe(700);
+    expect(need(300, [{ date: DEC, amount: 500 }])).toBe(1200);
+    expect(need(300, [{ date: "2027-01-01", amount: 500 }])).toBe(950);
+  });
+});
+
+describe("fork: own rate", () => {
+  const first = monthNumber(DEC);
+  const run = (
+    rate,
+    { goal = null, items = [], count = 4, balance = 0 } = {},
+  ) =>
+    forecast({
+      first,
+      count,
+      items,
+      goal,
+      rate,
+      real: (n) =>
+        n === first ? { rolling: balance, balance, budget: 0, paid: 0 } : null,
+    });
+  const needs = (...args) => run(...args).map((m) => m.need);
+  const march = { type: "date", amount: 6376, date: "2027-03-31" };
+
+  it("leaves the cents to the last month", () => {
+    expect(needs(0, { goal: march })).toEqual([1594, 1594, 1594, 1594]);
+    expect(needs(1500, { goal: march })).toEqual([1500, 1500, 1500, 1876]);
+    const items = [{ date: "2027-03-15", amount: 6376 }];
+    expect(needs(1500, { items })).toEqual([1500, 1500, 1500, 1876]);
+    expect(run(1500, { goal: march })[0].even).toBe(1594);
+  });
+
+  it("stops when a higher rate has saved everything", () => {
+    expect(needs(3000, { goal: march })).toEqual([3000, 3000, 376, 0]);
+    expect(needs(3000, { goal: march, balance: 6000 })[0]).toBe(376);
+  });
+
+  it("never falls below what is due in the month", () => {
+    const items = [
+      { date: "2026-12-10", amount: 2000 },
+      { date: "2027-03-15", amount: 3000 },
+    ];
+    expect(needs(500, { items })).toEqual([2000, 500, 500, 2000]);
+  });
+
+  it("fills up step by step", () => {
+    const goal = { type: "fill", amount: 10000 };
+    expect(needs(4000, { goal })).toEqual([4000, 4000, 2000, 0]);
   });
 });

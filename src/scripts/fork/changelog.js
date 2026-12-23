@@ -8,6 +8,20 @@
 
 export default [
   {
+    version: "1.102",
+    date: "2026-12-23 14:42",
+    changes: [
+      "Ziel-Fenster: neues Feld „Eigene Rate pro Monat“, zum Beispiel 15 € statt 15,94 €. Ein Knopf rundet den Vorschlag auf ganze Euro ab. Was dadurch fehlt, kommt im Monat der Fälligkeit dazu, und das Fenster sagt vorher, wie viel das ist. Ohne eigene Rate bleibt alles wie bisher.",
+    ],
+  },
+  {
+    version: "1.101",
+    date: "2026-12-23 14:42",
+    changes: [
+      "Ziele: Kommt in einer Kategorie Geld herein, zum Beispiel der Anteil einer anderen Person an einem Abo, senkt das den Bedarf. Das gilt für gebuchte und für geplante Gutschriften.",
+    ],
+  },
+  {
     version: "1.100",
     date: "2026-12-23 14:18",
     changes: [

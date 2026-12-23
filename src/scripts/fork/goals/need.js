@@ -51,39 +51,87 @@ export function needOf({ month, items, carry, floor = 0 }) {
  * @param {string} options.month - "2026-12-01"
  * @param {Array} options.items - planned bookings, see needOf()
  * @param {number} options.carry
+ * @param {number} [options.received] - what came into the category this month,
+ *   e.g. somebody's share
  * @param {?object} options.goal - own goal: { type, amount, date }
  *   - "month": the amount every month
  *   - "fill":  fill up to the amount
  *   - "date":  have the amount by that day
- * @returns {{need: number, planned: number, own: number}}
+ * @param {number} [options.rate] - own sum per month instead of the even one.
+ *   What is due this month still has to be there, so the rest of the
+ *   difference lands in the last month.
+ * @returns {{need: number, even: number, least: number, planned: number,
+ *   own: number}} even = need without the own rate
  */
-export function needWithGoal({ month, items, carry, goal }) {
-  const planned = needOf({ month, items, carry });
-  let need = planned;
-
+export function needWithGoal({
+  month,
+  items,
+  carry,
+  received = 0,
+  goal,
+  rate = 0,
+}) {
+  // It pays what is due this month first. That part lowers this month only:
+  // spread over the next ones, something would still be missing here.
+  const covered = Math.min(received, Math.max(0, dueIn(items, month)));
+  let rest = received - covered;
+  let more = 0;
   if (goal && goal.type === "month") {
-    need = planned + goal.amount;
-  } else if (goal && goal.type === "fill") {
-    need = needOf({ month, items, carry, floor: goal.amount });
+    const lowered = Math.min(goal.amount, rest);
+    more = goal.amount - lowered;
+    rest -= lowered;
+  }
+
+  const there = carry + rest;
+  const planned = needOf({ month, items, carry: there });
+  let need = planned + more;
+  let all = items;
+  let total = 0; // everything that is still to be saved
+
+  if (goal && goal.type === "fill") {
+    need = needOf({ month, items, carry: there, floor: goal.amount });
+    total = goal.amount - there;
   } else if (goal && goal.type === "date" && isOpen(goal, month)) {
     const months = monthNumber(goal.date) - monthNumber(month) + 1;
     const until = items.filter(
       ({ date }) => monthNumber(date) <= monthNumber(goal.date),
     );
     const before = until.reduce((sum, { amount }) => sum + amount, 0);
+    all = [...items, { date: goal.date, amount: goal.amount }];
     // A day far away is beyond HORIZON, so it is calculated here.
+    total = before + goal.amount - there;
     need = Math.max(
       planned,
-      roundUp((before + goal.amount - carry) / months),
-      needOf({
-        month,
-        carry,
-        items: [...items, { date: goal.date, amount: goal.amount }],
-      }),
+      roundUp(total / months),
+      needOf({ month, carry: there, items: all }),
     );
   }
-  return { need, planned, own: need - planned };
+
+  const own = need - planned;
+  const left = Math.max(0, planned - covered);
+  const even = left + own;
+  // due this month, no own rate can lower that
+  const least = Math.max(0, dueIn(all, month) - there - covered);
+  if (!rate || (goal && goal.type === "month")) {
+    return { need: even, even, least, planned: left, own };
+  }
+
+  let sum = goal && goal.type === "fill" ? goal.amount : 0;
+  [...all]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .forEach(({ amount }) => {
+      sum += amount;
+      total = Math.max(total, sum - there);
+    });
+  const rated = Math.max(least, Math.min(rate, total - covered));
+  return { need: rated, even, least, planned: left, own };
 }
+
+// Planned ones up to the end of the month, what comes in taken off.
+const dueIn = (items, month) =>
+  items
+    .filter(({ date }) => monthNumber(date) <= monthNumber(month))
+    .reduce((sum, { amount }) => sum + amount, 0);
 
 /** An own goal with a day is over after its month. */
 export const isOpen = (goal, month) =>
@@ -97,16 +145,19 @@ export const isOpen = (goal, month) =>
  * @param {object} options
  * @param {number} options.first - monthNumber() of the current month
  * @param {number} options.count - how many months
- * @param {Array<{date: string, amount: number}>} options.items - planned
+ * @param {Array<{date: string, amount: number}>} options.items - planned,
+ *   money coming in with a negative amount
  * @param {?object} options.goal - see needWithGoal()
+ * @param {number} [options.rate] - see needWithGoal()
  * @param {function(number): ?object} options.real - what the budget says about
- *   a month: { rolling, balance, budget, zero, paid }; null if it isn't there
+ *   a month: { rolling, balance, budget, zero, paid, received }; null if it isn't there
  *   yet. zero = 0 was entered.
  *   paid = planned bookings of that month that are already booked
+ *   received = what came in that month, not used up by unplanned spending
  * @returns {Array<object>} per month also `level`: the balance if the empty
  *   months get their suggestion, before the open bookings are paid
  */
-export function forecast({ first, count, items, goal, real }) {
+export function forecast({ first, count, items, goal, rate, real }) {
   const list = [];
   let end = null; // assumed balance at the end of the month before
   let last = 0; // the real one
@@ -119,7 +170,7 @@ export function forecast({ first, count, items, goal, real }) {
       budget: 0,
       paid: 0,
     };
-    const { rolling, balance, budget, zero, paid } = data;
+    const { rolling, balance, budget, zero, paid, received = 0 } = data;
     // Overspending only comes along if the category carries it itself.
     const carry = end === null ? rolling : end < 0 && rolling >= 0 ? 0 : end;
 
@@ -133,7 +184,9 @@ export function forecast({ first, count, items, goal, real }) {
       month,
       items: paid ? [...open, { date: month, amount: paid }] : open,
       carry,
+      received,
       goal: ownOpen,
+      rate,
     });
     const missing = Math.max(0, need.need - budget);
     const entered = budget !== 0 || !!zero;
@@ -149,14 +202,11 @@ export function forecast({ first, count, items, goal, real }) {
       budget,
       zero: !!zero,
       paid,
+      received,
       items: open,
       goal: ownOpen,
     });
-    end =
-      level -
-      open
-        .filter(({ date }) => monthNumber(date) <= number)
-        .reduce((sum, { amount }) => sum + amount, 0);
+    end = level - dueIn(open, month);
     last = balance;
   }
   return list;
@@ -167,17 +217,28 @@ export function forecast({ first, count, items, goal, real }) {
  * - by a day, fill up to: the balance against the amount
  * - planned: the balance against the next day of each series. Monthly ones
  *   count with this month only; what is already booked counts as saved.
+ *   What others pay into the category is no part of the target.
  * - every month: has no end, so what is budgeted this month
  *
  * @param {object} entry - of forecast()
  * @returns {{saved: number, target: number, left: number, part: number}}
  */
-export function progress({ month, items, goal, paid, balance, budget, carry }) {
+export function progress({
+  month,
+  items,
+  goal,
+  paid,
+  received = 0,
+  balance,
+  budget,
+  carry,
+}) {
   const now = monthNumber(month);
-  const due = items.filter(({ date }) => monthNumber(date) <= now);
-  let target = paid + due.reduce((sum, { amount }) => sum + amount, 0);
+  const cost = Math.max(0, paid + dueIn(items, month));
+  const covered = Math.min(received, cost); // by somebody else
+  let target = cost - covered;
 
-  const thisMonth = target > 0;
+  const thisMonth = cost > 0;
   const seen = new Set();
   [...items]
     .sort((a, b) => a.date.localeCompare(b.date))
@@ -193,12 +254,14 @@ export function progress({ month, items, goal, paid, balance, budget, carry }) {
       }
     });
 
-  let saved = balance + paid;
+  target = Math.max(0, target);
+
+  let saved = balance + paid - covered;
   if (!thisMonth && items.every((i) => i.plan && i.plan.repeat === "month")) {
     saved = Math.max(saved, budget); // this month was paid without the plan
   }
   if (goal && goal.type === "month") {
-    saved = target ? carry + budget : budget;
+    saved = (target ? carry : 0) + budget + received - covered;
   }
   target += goal ? goal.amount : 0;
   saved = Math.max(0, saved);

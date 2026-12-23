@@ -251,3 +251,22 @@ html.fork-dark fork-goal-missing {
     margin-left: 10px;
   }
 }
+
+.fork-sheet .fork-goal__round {
+  flex: 1;
+  margin: 0;
+}
+
+.fork-goal__catch-up {
+  margin: 8px 0 0;
+  font-size: 0.87em;
+}
+
+// More than twice the rate: must not be overlooked.
+.fork-goal__catch-up--much {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #ffe09a;
+  color: #6b4c00;
+  font-weight: 700;
+}

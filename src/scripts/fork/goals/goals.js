@@ -4,8 +4,9 @@
 //
 // A category with planned spending has a goal by itself ("Geplante"). An own
 // one is stored in a document per category (docs.js):
-//   { mode: "planned" | "own" | "both" | "off", type, amount, date }
+//   { mode: "planned" | "own" | "both" | "off", type, amount, date, rate }
 //   type: "month" (every month) | "fill" (fill up to) | "date" (by a day)
+//   rate: own sum per month, null = the even one
 //
 // Upstream hooks in src/views/budget.html: <fork-goal-ring> next to the
 // note icon, <fork-goal-missing> in the budget cell, fork-goal-pill on the
@@ -25,7 +26,13 @@ const PATH_LENGTH = 12; // columns in the window
 angular
   .module("financier")
   .factory("forkGoals", ($rootScope, forkDocs, forkPlanned) => {
-    const NONE = { mode: "planned", type: "month", amount: 0, date: null };
+    const NONE = {
+      mode: "planned",
+      type: "month",
+      amount: 0,
+      date: null,
+      rate: null,
+    };
 
     const get = (id) => ({ ...NONE, ...forkDocs.get(KIND, id) });
 
@@ -49,18 +56,29 @@ angular
       return kept.get(key);
     }
 
-    // Booked planned spending: month and category -> amount.
+    // What is booked, month and category -> { planned, spent, received }:
+    // spending that was planned, other spending, money that came in.
     const booked = (dbCtrl) =>
       keep("booked", () => {
         const sums = new Map();
         Object.values(dbCtrl.manager.transactions).forEach((trans) => {
           const parent = trans.transaction || trans; // split -> transaction
-          if (!parent.data.forkPlan || !trans.category || trans.value >= 0) {
+          if (!trans.category || !trans.value) {
             return;
           }
           const { month: date } = trans;
           const key = `${date.getFullYear() * 12 + date.getMonth()} ${trans.category}`;
-          sums.set(key, (sums.get(key) || 0) - trans.value);
+          if (!sums.has(key)) {
+            sums.set(key, { planned: 0, spent: 0, received: 0 });
+          }
+          const sum = sums.get(key);
+          if (trans.value > 0) {
+            sum.received += trans.value;
+          } else if (parent.data.forkPlan) {
+            sum.planned -= trans.value;
+          } else {
+            sum.spent -= trans.value;
+          }
         });
         return sums;
       });
@@ -74,12 +92,13 @@ angular
       );
       const offset = all.length ? monthNumber(all[0].date) : first;
       const withPlanned = goal.mode !== "own";
-      const paid = withPlanned ? booked(dbCtrl) : new Map();
+      const sums = booked(dbCtrl);
 
       return forecast({
         first,
         count: last - first + 1,
         goal: goal.mode !== "planned" && goal.amount > 0 ? goal : null,
+        rate: goal.rate,
         items: withPlanned
           ? forkPlanned
               .spending(monthEnd(monthStart(last + HORIZON - 1)))
@@ -91,12 +110,22 @@ angular
             return null;
           }
           const { rolling = 0, balance = 0 } = month.categoryCache[id] || {};
+          const {
+            planned = 0,
+            spent = 0,
+            received = 0,
+          } = sums.get(`${number} ${id}`) || {};
           return {
             rolling,
             balance,
             budget: (month.categories[id] || {}).budget || 0,
             zero: (month.categories[id] || {}).forkZero,
-            paid: paid.get(`${number} ${id}`) || 0,
+            paid: withPlanned ? planned : 0,
+            // unplanned spending uses it up first
+            received: Math.max(
+              0,
+              received - spent - (withPlanned ? 0 : planned),
+            ),
           };
         },
       });
@@ -120,23 +149,31 @@ angular
       const create = () =>
         months(dbCtrl, monthNumber(month.date), id, goal).pop();
       const entry = draft ? create() : keep(`${month.date} ${id}`, create);
-      if (!entry || !(entry.items.length || entry.paid || entry.goal)) {
+      if (
+        !entry ||
+        !(entry.items.some((i) => i.amount > 0) || entry.paid || entry.goal)
+      ) {
         return null;
       }
 
       const { goal: own, items, balance, missing } = entry;
       return {
         need: entry.need,
+        even: entry.even,
+        least: entry.least,
         planned: entry.planned,
         own: entry.own,
         carry: entry.carry,
+        received: entry.received,
         missing,
         zero: entry.zero,
         balance,
-        due: items.reduce(
-          (first, i) => (!first || i.date < first ? i.date : first),
-          own && own.type === "date" ? own.date : null,
-        ),
+        due: items
+          .filter((i) => i.amount > 0)
+          .reduce(
+            (first, i) => (!first || i.date < first ? i.date : first),
+            own && own.type === "date" ? own.date : null,
+          ),
         type: own ? own.type : null,
         progress: progress(entry),
         color: balance < 0 ? "red" : missing ? "yellow" : "green",
@@ -170,6 +207,32 @@ angular
         }));
     }
 
+    /**
+     * With an own rate: the first month that needs more than it.
+     * @returns {?{month: string, need: number, more: number}}
+     */
+    function catchUp(dbCtrl, month, id, goal) {
+      const first = monthNumber(month.date);
+      const last = Math.max(
+        first + HORIZON - 1,
+        goal.mode !== "planned" && goal.type === "date" && goal.date
+          ? monthNumber(goal.date)
+          : 0,
+      );
+      const entry =
+        goal.rate &&
+        months(dbCtrl, last, id, goal).find(
+          (e) => e.month >= month.date && e.need > goal.rate,
+        );
+      return entry
+        ? {
+            month: entry.month,
+            need: entry.need,
+            more: entry.need - goal.rate,
+          }
+        : null;
+    }
+
     // The ring belongs to the current month, or to the first one shown when
     // looking further ahead.
     function monthOf(dbCtrl, count) {
@@ -182,14 +245,15 @@ angular
       get,
       info,
       path,
+      catchUp,
       monthOf,
       hasOwn: (id) => !!forkDocs.get(KIND, id),
-      save(id, { mode, type, amount, date }) {
+      save(id, { mode, type, amount, date, rate }) {
         const known = forkDocs.get(KIND, id);
-        if (mode === "planned") {
+        if (mode === "planned" && !rate) {
           return known && forkDocs.remove(known);
         }
-        return forkDocs.save(KIND, { mode, type, amount, date }, id);
+        return forkDocs.save(KIND, { mode, type, amount, date, rate }, id);
       },
     };
   })

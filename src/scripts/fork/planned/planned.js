@@ -146,14 +146,15 @@ angular
           );
       }
 
-      // Money to be spent per category up to `end`:
+      // Money to be spent per category up to `end`, money coming in (someone
+      // else's share) with a negative amount:
       // Map category -> [{ date, amount, plan }]
       const spending = (end) =>
         cached(`spending ${end}`, () => {
           const map = new Map();
           all().forEach((plan) => {
             const parts = (plan.splits.length ? plan.splits : [plan]).filter(
-              (part) => part.category && part.value < 0,
+              (part) => part.category && part.value,
             );
             if (!parts.length) {
               return;
@@ -170,7 +171,7 @@ angular
           return map;
         });
 
-      // Is something still to be paid from the category this month?
+      // Is something still to be paid from the category this month, or to come?
       const isDue = (category) =>
         !!forkDocs.state.version &&
         !!dbCtrl &&

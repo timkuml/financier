@@ -77,7 +77,11 @@
           >
         </span>
         <span class="fork-sheet__amount"
-          >{{entry.amount | forkMoney:dbCtrl}}</span
+          ><span ng-if="entry.amount < 0"
+            >+ {{-entry.amount | forkMoney:dbCtrl}}</span
+          ><span ng-if="entry.amount >= 0"
+            >{{entry.amount | forkMoney:dbCtrl}}</span
+          ></span
         >
       </div>
     </div>
@@ -116,10 +120,47 @@
     </div>
   </div>
 
+  <div ng-if="ui.hasRate() && ui.result">
+    <p class="fork-sheet__label">{{'FORK_GOAL_RATE' | translate}}</p>
+    <div class="fork-sheet__fields">
+      <input
+        type="text"
+        inputmode="decimal"
+        class="fork-sheet__field fork-sheet__field--amount"
+        aria-label="{{'FORK_GOAL_RATE' | translate}}"
+        placeholder="{{ui.result.even | forkMoney:dbCtrl:true}}"
+        transaction-value
+        ng-model="ui.draft.rate"
+      />
+      <button
+        type="button"
+        class="fork-sheet__secondary fork-goal__round"
+        ng-if="ui.rounded && ui.draft.rate !== ui.rounded"
+        ng-click="ui.round()"
+        translate="FORK_GOAL_ROUND"
+        translate-values="{amount: (ui.rounded | forkMoney:dbCtrl)}"
+      ></button>
+    </div>
+    <p
+      class="fork-goal__catch-up"
+      ng-if="ui.catchUp"
+      ng-class="{'fork-goal__catch-up--much': ui.catchUp.isMuch}"
+      translate="FORK_GOAL_CATCH_UP"
+      translate-values="{month: ui.catchUp.name, need: (ui.catchUp.need | forkMoney:dbCtrl), more: (ui.catchUp.more | forkMoney:dbCtrl)}"
+    ></p>
+  </div>
+
   <div class="fork-sheet__box" ng-if="ui.result">
     <div>
       <span>{{'FORK_GOAL_CARRY' | translate}}</span>
       <span>{{ui.result.carry | forkMoney:dbCtrl}}</span>
+    </div>
+    <div ng-if="ui.result.received">
+      <span
+        translate="FORK_GOAL_RECEIVED"
+        translate-values="{month: ui.monthName}"
+      ></span>
+      <span>{{ui.result.received | forkMoney:dbCtrl}}</span>
     </div>
     <div ng-if="ui.draft.mode !== 'own'">
       <span>{{'FORK_GOAL_PLANNED_NEED' | translate}}</span>
@@ -130,6 +171,13 @@
       <span
         ><span ng-if="ui.draft.mode === 'both'">+ </span>{{ui.result.own |
         forkMoney:dbCtrl}}</span
+      >
+    </div>
+    <div ng-if="ui.result.need !== ui.result.even">
+      <span>{{'FORK_GOAL_BY_RATE' | translate}}</span>
+      <span
+        ><span ng-if="ui.result.need > ui.result.even">+ </span>{{ui.result.need
+        - ui.result.even | forkMoney:dbCtrl}}</span
       >
     </div>
     <div class="fork-sheet__sum">

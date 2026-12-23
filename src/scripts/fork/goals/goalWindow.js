@@ -34,7 +34,9 @@ angular
           ...values,
           amount: values.amount || 0,
           date: values.day ? toDay(values.day) : null,
+          rate: (ui.hasRate() && values.rate) || null,
         });
+        const unit = Math.pow(10, dbCtrl.currencyDigits);
 
         const ui = {
           category,
@@ -52,6 +54,7 @@ angular
             type: stored.type,
             amount: stored.amount || undefined,
             day: stored.date ? toDate(stored.date) : null,
+            rate: stored.rate || undefined,
           },
           modes: ["planned", "own", "both"],
           types: ["month", "fill", "date"],
@@ -59,6 +62,11 @@ angular
           info: () =>
             forkGoals.info(dbCtrl, month, category.id, goal(ui.draft)),
           hasOwn: () => ui.draft.mode !== "planned",
+          // "Jeden Monat" is a rate already.
+          hasRate: () => !ui.hasOwn() || ui.draft.type !== "month",
+          round() {
+            ui.draft.rate = ui.rounded;
+          },
           ready: () =>
             !ui.hasOwn() ||
             (ui.draft.amount > 0 &&
@@ -96,9 +104,19 @@ angular
               ui.hasOwn() && ui.ready()
                 ? forkGoals.path(dbCtrl, category.id, goal(ui.draft))
                 : null,
+              forkGoals.catchUp(dbCtrl, month, category.id, goal(ui.draft)),
             ]),
           (text) => {
-            const [result, path] = JSON.parse(text);
+            const [result, path, catchUp] = JSON.parse(text);
+            const even = result ? result.even : 0;
+            const rounded = even - (even % unit);
+            ui.rounded =
+              rounded !== even && rounded >= result.least ? rounded : 0;
+            ui.catchUp = catchUp && {
+              ...catchUp,
+              name: $filter("date")(toDate(catchUp.month), "MMMM yyyy"),
+              isMuch: catchUp.more > ui.draft.rate,
+            };
             ui.result = result;
             ui.percent = result && Math.floor(result.progress.part * 100);
             ui.path = path && {
