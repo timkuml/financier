@@ -169,7 +169,7 @@
           ng-class="{'budget__month-end': !$last}"
           ng-repeat-end
         >
-          {{'BALANCE' | translate}}
+          {{'FORK_AVAILABLE' | translate}}
           <div>
             {{month.cache.totalBalance | intCurrency : true :
             dbCtrl.currencyDigits | currency : dbCtrl.currencySymbol :
@@ -346,14 +346,12 @@
               ng-class="{'budget__month-end': !$last,
                             'budget__month-row--zero': !month.categoryCache[category.id].balance,
                             'budget__month-row--none': !month.categoryCache[category.id].balance && !month.categoryCache[category.id].outflow && !month.categoryCache[category.id].outflowCount && !month.categories[category.id].budget}"
-              overspending-select
-              overspending-disabled="!(month.categoryCache[category.id] && month.categoryCache[category.id].balance < 0)"
-              ng-model="month.categories[category.id].overspending"
-              propagated-model="month.categoryCache[category.id].overspending"
+              fork-move-money="category"
               ng-repeat-end
             >
               <span
-                ng-class="{'budget__month-row--negative': month.categoryCache[category.id].balance < 0}"
+                class="fork-available__pill"
+                ng-class="{'fork-available__pill--plus': month.categoryCache[category.id].balance > 0, 'fork-available__pill--minus': month.categoryCache[category.id].balance < 0}"
               >
                 {{(month.categoryCache[category.id].balance || 0) | intCurrency
                 : true : dbCtrl.currencyDigits | currency : '' :

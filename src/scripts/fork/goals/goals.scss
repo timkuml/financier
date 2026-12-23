@@ -1,0 +1,38 @@
+// "Verfügbar" (moveMoney.js) in the budget view.
+@import "../../../styles/core/variables";
+
+.fork-available {
+  cursor: pointer;
+}
+
+.fork-available__pill {
+  display: inline-block;
+  height: 17px;
+  padding: 0 5px;
+  margin-right: -3px;
+  border-radius: 9px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.fork-available__pill--plus {
+  background-color: #d9efc8;
+  color: #2f5c17;
+}
+
+.fork-available__pill--minus {
+  background-color: #f9cdca;
+  color: #a51712;
+}
+
+html.fork-dark {
+  .fork-available__pill--plus {
+    background-color: #2c4420;
+    color: #bfe5a5;
+  }
+
+  .fork-available__pill--minus {
+    background-color: #5a2422;
+    color: #ffb3ae;
+  }
+}

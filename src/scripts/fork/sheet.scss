@@ -1,0 +1,270 @@
+// Green window (sheet.js), looks like the edit popup on the iPhone.
+@import "../../styles/core/variables";
+
+.ngdialog.ngdialog-theme-default.fork-sheet {
+  --sheet-dark: color-mix(in srgb, var(--fork-green, #{$primary}) 65%, black);
+  --sheet-box: color-mix(in srgb, var(--fork-green, #{$primary}) 82%, black);
+  --sheet-line: #e2e2e2;
+  --sheet-paper: #{$white};
+  --sheet-ink: #222;
+  --sheet-muted: #777;
+  --sheet-chosen: #e4f1db;
+
+  padding: 24px 8px;
+
+  .ngdialog-content {
+    box-sizing: border-box;
+    width: 420px;
+    max-width: 100%;
+    padding: 18px 14px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--fork-green, #{$primary});
+    color: $white;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  form {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .ngdialog.ngdialog-theme-default.fork-sheet {
+    padding: calc(env(safe-area-inset-top) + 8px) 8px 24px;
+  }
+}
+
+.fork-sheet {
+  .fork-sheet__title {
+    margin: 0 0 14px;
+    font-size: 1.25em;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .fork-sheet__label {
+    margin: 14px 0 4px;
+    font-size: 0.87em;
+  }
+
+  .fork-sheet__hint {
+    margin: 8px 0 0;
+    font-size: 0.87em;
+  }
+
+  .fork-sheet__list {
+    border-radius: 5px;
+    background: var(--sheet-paper);
+    color: var(--sheet-ink);
+    overflow: hidden;
+  }
+
+  .fork-sheet__list--scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fork-sheet__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+
+    & + .fork-sheet__row {
+      border-top: 1px solid var(--sheet-line);
+    }
+
+    small {
+      display: block;
+      color: var(--sheet-muted);
+    }
+  }
+
+  button.fork-sheet__row,
+  label.fork-sheet__row {
+    cursor: pointer;
+  }
+
+  .fork-sheet__row--chosen {
+    background: var(--sheet-chosen);
+    font-weight: 700;
+  }
+
+  .fork-sheet__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fork-sheet__amount {
+    white-space: nowrap;
+  }
+
+  // Sums on the darker green
+  .fork-sheet__box {
+    margin-top: 14px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background: var(--sheet-box);
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+    }
+  }
+
+  .fork-sheet__sum {
+    margin-top: 4px;
+    border-top: 1px solid rgba($white, 0.4);
+    font-weight: 700;
+  }
+
+  .fork-sheet__tabs {
+    display: flex;
+    gap: 8px;
+
+    .fork-sheet__secondary {
+      min-height: 38px;
+      margin: 0;
+      padding: 4px;
+    }
+
+    .fork-sheet__secondary--on {
+      background: $white;
+      color: darken($dark-primary, 8%);
+      font-weight: 700;
+    }
+  }
+
+  .fork-sheet__primary,
+  .fork-sheet__secondary {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin: 10px 0 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--sheet-dark);
+    color: $white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .fork-sheet__secondary {
+    background: none;
+    box-shadow: inset 0 0 0 2px $white;
+    font-weight: 400;
+  }
+
+  // Fields, also against ".modal form input"
+  input.fork-sheet__field,
+  select.fork-sheet__field {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--sheet-paper);
+    color: var(--sheet-ink);
+    font: inherit;
+    font-size: 16px; // keeps iOS from zooming in
+    line-height: 40px;
+  }
+
+  input.fork-sheet__field--amount {
+    text-align: right;
+  }
+
+  .fork-sheet__fields {
+    display: flex;
+    gap: 8px;
+
+    > * {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .fork-sheet__row input.fork-sheet__field--amount {
+    flex: none;
+    width: 110px;
+    height: 32px;
+    box-shadow: inset 0 0 0 1px var(--sheet-line);
+  }
+
+  .fork-sheet__row input[type="radio"],
+  .fork-sheet__row input[type="checkbox"] {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: $dark-primary;
+  }
+}
+
+html.fork-dark .ngdialog.ngdialog-theme-default.fork-sheet {
+  --sheet-dark: #{$dark-primary};
+  --sheet-box: #1b2219;
+  --sheet-line: #2f3539;
+  --sheet-paper: #101315;
+  --sheet-ink: #eef0f1;
+  --sheet-muted: #9aa3a8;
+  --sheet-chosen: #2c3f22;
+
+  .ngdialog-content {
+    background: var(--fork-green);
+    color: #eef0f1;
+  }
+
+  // against ".modal button" of the dark mode
+  .fork-sheet__row {
+    background: none;
+    color: inherit;
+  }
+
+  .fork-sheet__row--chosen {
+    background: var(--sheet-chosen);
+  }
+
+  .fork-sheet__primary {
+    background: var(--sheet-dark);
+  }
+
+  .fork-sheet__secondary {
+    background: none;
+    border: 0;
+  }
+
+  .fork-sheet__secondary--on {
+    background: #eef0f1;
+    color: #1b2219;
+  }
+}

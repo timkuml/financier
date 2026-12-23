@@ -1,0 +1,107 @@
+<h2
+  class="fork-sheet__title"
+  ng-if="move.balance < 0"
+  translate="FORK_MOVE_MINUS"
+  translate-values="{name: move.category.name, amount: (-move.balance | forkMoney:dbCtrl)}"
+></h2>
+<h2
+  class="fork-sheet__title"
+  ng-if="move.balance >= 0"
+  translate="FORK_MOVE_TITLE"
+  translate-values="{name: move.category.name, amount: (move.balance | forkMoney:dbCtrl)}"
+></h2>
+
+<form ng-submit="move.submit()" autocomplete="off">
+  <p class="fork-sheet__label">
+    {{(move.giving ? 'FORK_MOVE_TO' : move.balance < 0 ? 'FORK_MOVE_COVER' :
+    'FORK_MOVE_FROM') | translate}}
+  </p>
+
+  <p class="fork-sheet__hint" ng-if="!move.list.length">
+    {{'FORK_MOVE_NOTHING' | translate}}
+  </p>
+
+  <div class="fork-sheet__list fork-sheet__list--scroll">
+    <button
+      type="button"
+      class="fork-sheet__row"
+      ng-repeat="entry in move.list track by entry.id"
+      ng-class="{'fork-sheet__row--chosen': move.chosen === entry}"
+      ng-click="move.choose(entry)"
+    >
+      <span class="fork-sheet__name">
+        <i class="fa fa-check" ng-if="move.chosen === entry"></i>
+        {{entry.free ? ('FORK_FREE_MONEY' | translate) : entry.name}}
+      </span>
+      <span class="fork-sheet__amount">
+        <span ng-if="move.chosen === entry"
+          >{{entry.balance | forkMoney:dbCtrl:true}} → {{move.after() |
+          forkMoney:dbCtrl}}</span
+        >
+        <span ng-if="move.chosen !== entry"
+          >{{entry.balance | forkMoney:dbCtrl}}</span
+        >
+      </span>
+    </button>
+  </div>
+
+  <div ng-if="move.list.length">
+    <label class="fork-sheet__label">{{'AMOUNT' | translate}}</label>
+    <input
+      type="text"
+      inputmode="decimal"
+      class="fork-sheet__field fork-sheet__field--amount"
+      aria-label="{{'AMOUNT' | translate}}"
+      transaction-value
+      ng-model="move.amount"
+    />
+
+    <button
+      type="submit"
+      class="fork-sheet__primary"
+      ng-disabled="!move.ready()"
+      translate="FORK_MOVE_SUBMIT"
+      translate-values="{amount: (move.amount | forkMoney:dbCtrl)}"
+    ></button>
+  </div>
+
+  <div ng-if="move.balance < 0">
+    <p
+      class="fork-sheet__label"
+      translate="FORK_MOVE_LEAVE"
+      translate-values="{month: move.nextMonth}"
+    ></p>
+    <div class="fork-sheet__list">
+      <label class="fork-sheet__row">
+        <input
+          type="radio"
+          name="overspending"
+          value="deny"
+          ng-model="move.overspending"
+          ng-change="move.setOverspending()"
+        />
+        <span class="fork-sheet__name"
+          >{{'FORK_MOVE_LEAVE_FREE' | translate}}</span
+        >
+      </label>
+      <label class="fork-sheet__row">
+        <input
+          type="radio"
+          name="overspending"
+          value="allow"
+          ng-model="move.overspending"
+          ng-change="move.setOverspending()"
+        />
+        <span
+          class="fork-sheet__name"
+          translate="FORK_MOVE_LEAVE_CATEGORY"
+          translate-values="{name: move.category.name}"
+        ></span>
+      </label>
+    </div>
+  </div>
+
+  <button type="button" class="fork-sheet__secondary" ng-click="close()">
+    {{'CLOSE' | translate}}
+  </button>
+</form>
