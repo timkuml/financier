@@ -265,19 +265,6 @@ html.fork-dark {
     }
   }
 
-  .budget__categories-label {
-    color: $dark-muted;
-  }
-
-  .fork-done-toggle {
-    border-color: #5f676c;
-    color: $dark-muted;
-  }
-
-  .fork-done-toggle--open {
-    background: $dark-raised;
-  }
-
   // ---- Popovers (tether-drop) and dropdowns ----
   .drop-element.drop-theme-arrows-bounce .drop-content {
     background: $dark-surface;

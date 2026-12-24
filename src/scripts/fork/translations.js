@@ -44,8 +44,7 @@ const en = {
   // Short labels for the action row of the account view.
   FORK_ADD_TRANSACTION: "Transaction",
   FORK_MAKE_TRANSFER: "Transfer",
-  FORK_ADD_ACCOUNT: "Account",
-  FORK_ADD_ACCOUNT_TITLE: "Add account",
+  FORK_ADD_ACCOUNT: "Add account",
   FORK_HOME: "Budget overview",
   FORK_SYNC_SETUP_HINT: "Sync is not set up yet",
   FORK_RECONCILE: "Reconcile",
@@ -74,8 +73,6 @@ const en = {
   FORK_DESELECT: "Deselect",
   FORK_ACCOUNT: "Account",
   NO_ACCOUNT: "No account",
-  BUDGET_BY_CATEGORIES: "Group by categories",
-  BUDGET_BY_ACCOUNTS: "Group by accounts",
   HIDE_CATEGORY: "Hide category",
   SHOW_CATEGORY: "Show category again",
   HIDE_CATEGORY_REST_MESSAGE:
@@ -299,8 +296,7 @@ const de = {
   UNCLEAR_ALL_TRANSACTIONS: "Abgleich aufheben",
   FORK_ADD_TRANSACTION: "Transaktion",
   FORK_MAKE_TRANSFER: "Transfer",
-  FORK_ADD_ACCOUNT: "Konto",
-  FORK_ADD_ACCOUNT_TITLE: "Konto hinzufügen",
+  FORK_ADD_ACCOUNT: "Konto hinzufügen",
   FORK_HOME: "Budget-Übersicht",
   FORK_SYNC_SETUP_HINT: "Sync ist noch nicht eingerichtet",
   FORK_RECONCILE: "Abgleich",
@@ -329,8 +325,6 @@ const de = {
   FORK_DESELECT: "Abwählen",
   FORK_ACCOUNT: "Konto",
   NO_ACCOUNT: "Ohne Konto",
-  BUDGET_BY_CATEGORIES: "Nach Kategorien gruppieren",
-  BUDGET_BY_ACCOUNTS: "Nach Konten gruppieren",
   HIDE_CATEGORY: "Kategorie ausblenden",
   SHOW_CATEGORY: "Kategorie wieder einblenden",
   HIDE_CATEGORY_REST_MESSAGE:

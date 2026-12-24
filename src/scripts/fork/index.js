@@ -69,6 +69,7 @@ import "./accountHeader.js";
 import "./longPress.js";
 import "./mobileMenu.js";
 import "./header/appHeader.js";
+import "./viewMenu/viewMenu.js";
 import "./update.js";
 import "./version.js";
 import "./reports/reports.js";

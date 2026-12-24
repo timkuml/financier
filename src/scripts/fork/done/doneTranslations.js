@@ -1,10 +1,6 @@
 const en = {
   FORK_DONE: "Done",
   FORK_DONE_REOPEN: "Bring back",
-  FORK_DONE_SHOW: "Show",
-  FORK_DONE_HIDE: "Hide",
-  FORK_DONE_ONE: "1 is done",
-  FORK_DONE_COUNT: "{{count}} are done",
   FORK_DONE_OPEN_AGAIN: "{{name}} is open again",
   FORK_DONE_OPEN_MANY: "{{count}} categories are open again",
   FORK_DONE_MONTH: "Done for this month",
@@ -26,10 +22,6 @@ const en = {
 const de = {
   FORK_DONE: "Erledigt",
   FORK_DONE_REOPEN: "Zurückholen",
-  FORK_DONE_SHOW: "Einblenden",
-  FORK_DONE_HIDE: "Ausblenden",
-  FORK_DONE_ONE: "1 ist erledigt",
-  FORK_DONE_COUNT: "{{count}} sind erledigt",
   FORK_DONE_OPEN_AGAIN: "{{name}} ist wieder offen",
   FORK_DONE_OPEN_MANY: "{{count}} Kategorien sind wieder offen",
   FORK_DONE_MONTH: "Erledigt für diesen Monat",

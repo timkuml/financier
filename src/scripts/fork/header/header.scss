@@ -3,8 +3,8 @@
 @import "../../../styles/core/variables";
 
 $bar-height: 48px;
+$menu-width: 48px;
 $phone: "(max-width: 600px)";
-$phone-offset: 82px; // undo, redo and cloud against the menu button
 $narrow: "(max-width: 980px)"; // number of months moves into the year panel
 
 // ---- The bar ----
@@ -49,7 +49,7 @@ $narrow: "(max-width: 980px)"; // number of months moves into the year panel
 }
 
 .fork-bar__menu {
-  width: 48px;
+  width: $menu-width;
 }
 
 .fork-bar__settings {
@@ -60,13 +60,20 @@ $narrow: "(max-width: 980px)"; // number of months moves into the year panel
   position: relative;
   flex: 0 1 auto;
   min-width: 90px;
-  max-width: 260px;
+
+  // Keeps the place up to the first month (months.js), so the month control
+  // starts right above it. Gives way when the window is too narrow.
+  &::after {
+    content: "";
+    display: block;
+    width: calc(var(--fork-months-left, 0px) - #{$menu-width});
+  }
 }
 
 .fork-bar__name {
   display: flex;
   align-items: center;
-  max-width: 100%;
+  max-width: min(260px, 100%);
   height: $bar-height - 1px;
   padding: 0 8px;
   border: 0;
@@ -94,12 +101,10 @@ $narrow: "(max-width: 980px)"; // number of months moves into the year panel
 .fork-bar__undo {
   flex: none;
   display: flex;
-  margin-left: 12px;
 }
 
 .fork-bar__middle {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
 }
 
 .fork-bar .fork-bar__phone-only {
@@ -110,7 +115,6 @@ $narrow: "(max-width: 980px)"; // number of months moves into the year panel
 fork-month-control {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
 }
 
@@ -421,14 +425,19 @@ fork-sync-button {
 }
 
 .fork-add-account {
-  margin: -4px 0 -4px 4px;
-  padding: 4px 8px;
+  display: block;
+  width: 100%;
+  padding: 12px 0.5rem;
   border: 0;
-  border-radius: 4px;
   background: none;
   color: inherit;
   font: inherit;
+  text-align: left;
   cursor: pointer;
+
+  .fa {
+    margin-right: 4px;
+  }
 
   &:hover {
     background: rgba(0, 0, 0, 0.15);
@@ -509,42 +518,6 @@ fork-sync-button {
   }
 }
 
-// Upstream gives that cell a fixed 20px height; let it fill the row.
-.budget__category-label:has(> fork-column-switch) {
-  height: auto;
-  align-self: stretch;
-}
-
-.fork-column-switch {
-  position: absolute;
-  top: 6px;
-  left: 8px;
-  z-index: 12;
-
-  // The head of the table would cut it off. Fixed without a place of its own
-  // it stays right below the button.
-  .fork-panel {
-    position: fixed;
-    top: auto;
-    left: auto;
-    min-width: 0;
-    margin-top: 4px;
-  }
-}
-
-.fork-column-switch__button {
-  height: 26px;
-  padding: 0 9px;
-  border: 1px solid $primary;
-  border-radius: 6px;
-  background: none;
-  color: $dark-primary;
-  font: inherit;
-  font-size: 13px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
 // ---- iPhone: months in a row of their own ----
 @media #{$phone} {
   .fork-bar {
@@ -559,25 +532,18 @@ fork-sync-button {
     justify-content: center;
     max-width: none;
 
-    // The right side holds more buttons than the left. This evens it out, so
-    // the name sits in the middle of the screen; a long name takes the room.
-    &::before {
-      content: "";
-      flex: 0 1000 $phone-offset;
+    &::after {
+      content: none;
     }
 
     > .fork-panel {
-      left: calc(50% + #{$phone-offset * 0.5});
+      left: 50%;
       transform: translateX(-50%);
     }
   }
 
   .fork-bar__name {
     min-width: 0;
-  }
-
-  .fork-bar__undo {
-    margin-left: 0;
   }
 
   .fork-bar__middle {
@@ -641,9 +607,5 @@ html.fork-dark {
 
   .fork-sync-button__panel--problem {
     color: #ffb3ae;
-  }
-
-  .fork-column-switch__button {
-    color: #9ccb80;
   }
 }

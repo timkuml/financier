@@ -6,9 +6,7 @@
           class="budget__th budget__category-label"
           resize-categories
           ng-style="styles"
-        >
-          <fork-column-switch></fork-column-switch>
-        </div>
+        ></div>
         <div
           class="budget__th month-overview__month-overview"
           colspan="3"
@@ -122,15 +120,7 @@
           resize-categories
           ng-style="styles"
         >
-          <div class="budget__categories-label">
-            <fork-budget-view-switch></fork-budget-view-switch>
-            <div
-              class="budget__add-master-category"
-              add-category="budgetCtrl.addMasterCategory(name)"
-              add-label="{{'ADD_MASTER_CATEGORY' | translate}}"
-            ></div>
-            <fork-done-toggle></fork-done-toggle>
-          </div>
+          <fork-view-menu></fork-view-menu>
         </div>
         <div
           class="budget__th budget__month-row month-overview__cell-head fork-col--budget"

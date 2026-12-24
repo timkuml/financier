@@ -1,0 +1,149 @@
+// Button "Ansicht" above the categories and its panel (viewMenu.js). The
+// panel itself, its colors and the dark mode: .fork-panel in header.scss.
+@import "../../../styles/core/variables";
+
+fork-view-menu {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  left: 8px;
+  z-index: 12;
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.fork-view-menu__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  padding: 0 4px;
+  border: 1px solid $primary;
+  border-radius: 6px;
+  background: none;
+  color: $dark-primary;
+  overflow: hidden;
+
+  html.fork-dark & {
+    color: #9ccb80;
+  }
+}
+
+// The head of the table would cut it off. Fixed without a place of its own
+// it stays right below the button.
+.fork-panel.fork-view-menu__panel {
+  position: fixed;
+  top: auto;
+  left: auto;
+  width: 270px;
+  margin-top: 4px;
+  padding: 12px 14px 6px;
+  font-size: 14px;
+}
+
+.fork-view-menu__title {
+  margin-bottom: 4px;
+  color: var(--panel-muted);
+  font-size: 12.5px;
+}
+
+.fork-segments {
+  display: flex;
+  height: 34px;
+  margin-bottom: 12px;
+  border: 1px solid var(--panel-green);
+  border-radius: 6px;
+  overflow: hidden;
+
+  button {
+    flex: 1 1 auto;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--panel-green);
+  }
+
+  .fork-segments__on {
+    background: $dark-primary;
+    color: $white;
+  }
+}
+
+.fork-view-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.fork-view-menu__row--add {
+  justify-content: flex-start;
+  gap: 8px;
+  color: var(--panel-green);
+}
+
+.fork-view-menu__toggle {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: #aaa;
+  transition: background 150ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $white;
+    transition: transform 150ms ease;
+  }
+}
+
+.fork-view-menu__toggle--on {
+  background: $dark-primary;
+
+  &::after {
+    transform: translateX(14px);
+  }
+}
+
+.fork-view-menu__form {
+  display: flex;
+  gap: 6px;
+  padding: 4px 0 8px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 16px; // smaller makes the iPhone zoom in
+  }
+}
+
+.fork-view-menu__create {
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: $dark-primary;
+  color: $white;
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}

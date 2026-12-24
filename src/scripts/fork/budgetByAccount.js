@@ -1,6 +1,6 @@
 // Budget view "nach Konten": every category can be assigned to an account
-// (select in the category's rename popover), and a switch above the category
-// list groups the budget rows by account instead of by category group.
+// (select in the category's rename popover), and the menu "Ansicht" above the
+// categories (viewMenu/) groups the budget rows by account instead of by category group.
 //
 // The assignment is stored in the budget record as
 // `categoryAccount: { <categoryId>: <accountId> }` (see accountGroups.js), so
@@ -227,30 +227,6 @@ angular
         );
       },
     },
-  }))
-
-  // Switch in the header of the category column: two icons (by category /
-  // by account) and the name of the active view.
-  .directive("forkBudgetViewSwitch", () => ({
-    restrict: "E",
-    template: `
-      <span class="fork-budget-switch">
-        <i
-          class="fa fa-tags fork-budget-switch__option"
-          ng-class="{'fork-budget-switch__option--active': !forkBudgetView.byAccount}"
-          ng-click="forkBudgetView.set(false)"
-          title="{{'BUDGET_BY_CATEGORIES' | translate}}"
-        ></i>
-        <i
-          class="fa fa-credit-card fork-budget-switch__option"
-          ng-class="{'fork-budget-switch__option--active': forkBudgetView.byAccount}"
-          ng-click="forkBudgetView.set(true)"
-          title="{{'BUDGET_BY_ACCOUNTS' | translate}}"
-        ></i>
-        <span class="fork-budget-switch__label">{{
-          (forkBudgetView.byAccount ? 'ACCOUNTS' : 'CATEGORIES') | translate
-        }}</span>
-      </span>`,
   }))
 
   // `fork-category-account="category.id"` next to `rename` on a category

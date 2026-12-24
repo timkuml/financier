@@ -44,16 +44,16 @@
     </div>
   </div>
 
-  <div class="fork-bar__undo">
-    <fork-undo direction="undo"></fork-undo>
-    <fork-undo direction="redo"></fork-undo>
-  </div>
-
   <div class="fork-bar__middle">
     <fork-month-control
       ng-if="onBudgetPage()"
       db-ctrl="dbCtrl"
     ></fork-month-control>
+  </div>
+
+  <div class="fork-bar__undo">
+    <fork-undo direction="undo"></fork-undo>
+    <fork-undo direction="redo"></fork-undo>
   </div>
 
   <fork-sync-button></fork-sync-button>

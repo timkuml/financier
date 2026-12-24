@@ -78,7 +78,6 @@
                   ng-class="{'app-view__accounts-angle--collapsed': dbCtrl.collapsed.onBudgetAccounts}"
                 ></i>
                 {{'ON_BUDGET' | translate}}
-                <fork-add-account place="on"></fork-add-account>
               </span>
               <span class="app-view__accounts-value"
                 >{{dbCtrl.totalAccountsBalance(dbCtrl.forkOnBudgetAccounts) |
@@ -127,7 +126,6 @@
                   ng-class="{'app-view__accounts-angle--collapsed': dbCtrl.collapsed.offBudgetAccounts}"
                 ></i>
                 {{'OFF_BUDGET' | translate}}
-                <fork-add-account place="off"></fork-add-account>
               </span>
               <span class="app-view__accounts-value"
                 >{{dbCtrl.totalAccountsBalance(dbCtrl.forkOffBudgetAccounts) |
@@ -212,7 +210,13 @@
             </ul>
           </div>
 
-          <fork-add-account place="none"></fork-add-account>
+          <button
+            type="button"
+            class="fork-add-account"
+            ng-click="dbCtrl.createAccount()"
+          >
+            <i class="fa fa-plus"></i> {{'FORK_ADD_ACCOUNT' | translate}}
+          </button>
         </div>
       </div>
 

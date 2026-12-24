@@ -128,7 +128,7 @@ test("creates a budget, adds an account with math input, and renders Net Worth C
   );
 
   // Add an on-budget account using arithmetic expression in on-update (evaluateMath)
-  await page.locator(".app-view__add-account").click();
+  await page.locator(".fork-add-account").click();
   await page
     .locator('form[name="createAccountForm"] input[name="name"]')
     .fill("Checking");

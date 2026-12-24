@@ -8,6 +8,16 @@
 
 export default [
   {
+    version: "1.113",
+    date: "2026-12-24 17:12",
+    changes: [
+      "Budget: Über den Kategorien sitzt nur noch ein Knopf „Ansicht“. Darin wählst du die Gruppierung nach Kategorien oder Konten, bei vielen Monaten die Spalte, blendest Erledigte ein und legst eine neue Hauptkategorie an.",
+      "Seitenleiste: „Konto hinzufügen“ steht unter allen Kontengruppen.",
+      "Kopf am Mac: Rückgängig und Wiederholen liegen rechts bei Wolke und Einstellungen, die Monatsauswahl beginnt über dem ersten Monat.",
+      "iPhone: Der Budgetname steht mittig zwischen Menü und Rückgängig.",
+    ],
+  },
+  {
     version: "1.112",
     date: "2026-12-24 16:52",
     changes: [

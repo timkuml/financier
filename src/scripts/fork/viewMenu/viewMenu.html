@@ -1,0 +1,97 @@
+<button
+  type="button"
+  class="fork-view-menu__button"
+  ng-click="panel.toggle()"
+  aria-expanded="{{panel.open}}"
+>
+  <i class="fa fa-sliders"></i>
+  {{'FORK_VIEW' | translate}}
+  <i class="fa fa-angle-down"></i>
+</button>
+
+<div class="fork-panel fork-view-menu__panel" ng-if="panel.open">
+  <div class="fork-view-menu__title">{{'FORK_VIEW_GROUP' | translate}}</div>
+  <div class="fork-segments">
+    <button
+      type="button"
+      ng-class="{'fork-segments__on': !forkBudgetView.byAccount}"
+      ng-click="forkBudgetView.set(false)"
+      aria-pressed="{{!forkBudgetView.byAccount}}"
+    >
+      {{'CATEGORIES' | translate}}
+    </button>
+    <button
+      type="button"
+      ng-class="{'fork-segments__on': forkBudgetView.byAccount}"
+      ng-click="forkBudgetView.set(true)"
+      aria-pressed="{{!!forkBudgetView.byAccount}}"
+    >
+      {{'ACCOUNTS' | translate}}
+    </button>
+  </div>
+
+  <div ng-if="months.state.columns < 3">
+    <div class="fork-view-menu__title">
+      {{(months.state.columns === 2 ? 'FORK_VIEW_COLUMN_BESIDE' :
+      'FORK_VIEW_COLUMN') | translate}}
+    </div>
+    <div class="fork-segments">
+      <button
+        type="button"
+        ng-repeat="column in months.columnChoices() track by column"
+        ng-class="{'fork-segments__on': column === months.shownColumn()}"
+        ng-click="months.showColumn(column)"
+        aria-pressed="{{column === months.shownColumn()}}"
+      >
+        {{columnLabels[column] | translate}}
+      </button>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="fork-view-menu__row"
+    ng-if="doneCount()"
+    ng-click="done.showing = !done.showing"
+    role="switch"
+    aria-checked="{{done.showing}}"
+  >
+    {{(doneCount() === 1 ? 'FORK_VIEW_DONE_ONE' : 'FORK_VIEW_DONE') | translate
+    : {count: doneCount()} }}
+    <i
+      class="fork-view-menu__toggle"
+      ng-class="{'fork-view-menu__toggle--on': done.showing}"
+    ></i>
+  </button>
+
+  <div ng-if="!forkBudgetView.byAccount">
+    <button
+      type="button"
+      class="fork-view-menu__row fork-view-menu__row--add"
+      ng-if="adding.name === null"
+      ng-click="startAdding()"
+    >
+      <i class="fa fa-plus"></i> {{'FORK_VIEW_ADD' | translate}}
+    </button>
+    <form
+      class="fork-view-menu__form"
+      ng-if="adding.name !== null"
+      ng-submit="add()"
+    >
+      <input
+        type="text"
+        class="form__textarea"
+        ng-model="adding.name"
+        placeholder="{{'FORK_VIEW_ADD_NAME' | translate}}"
+        aria-label="{{'FORK_VIEW_ADD_NAME' | translate}}"
+      />
+      <button
+        type="submit"
+        class="fork-view-menu__create"
+        ng-disabled="!adding.name"
+      >
+        {{'CREATE' | translate}}
+      </button>
+    </form>
+  </div>
+</div>
