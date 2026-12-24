@@ -1,0 +1,92 @@
+// Two flags on one transaction (twoFlags.js): one flag, split horizontally.
+// --fork-flag2 is set by the directive; the upper half keeps the color of
+// ng-style (the first flag).
+@import "../../styles/core/variables";
+
+.account__flag--two div {
+  box-shadow: inset 0 -6px 0 var(--fork-flag2); // ribbon is 12px high
+
+  &::after {
+    border-bottom-color: var(--fork-flag2);
+  }
+}
+
+// Flag popup: what is set has a check mark; with two set, the others are
+// greyed out until one of them is taken away.
+.flag__check {
+  visibility: hidden;
+  margin-left: 0.6em;
+  font-size: 0.8em;
+  line-height: 1.8;
+}
+
+.flag__option--on {
+  .flag__label {
+    font-weight: 500;
+  }
+
+  .flag__check {
+    visibility: visible;
+  }
+}
+
+// A tap does nothing there (twoFlags.js) and keeps the popup open.
+.flag__option--full {
+  opacity: 0.35;
+  cursor: default;
+
+  &:hover {
+    background-color: transparent;
+
+    .flag__label {
+      font-weight: 300;
+      color: inherit;
+    }
+
+    .account__flag {
+      color: inherit !important; // over the hover of flag.scss
+    }
+  }
+}
+
+// Same in the popup of the swipe on the iPhone.
+.fork-flag-dialog__flag--on {
+  font-weight: 500;
+}
+
+.fork-flag-dialog__flag--full {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.fork-flag-dialog__check {
+  margin-left: auto;
+}
+
+// iPhone: the flag is a stripe on the left edge of the card (mobileRows.scss),
+// the lower half in the second color.
+@media (max-width: 600px) {
+  .account:not(.outflow-tip)
+    .account__tbody--striped
+    .account__tr:not(.account__tr--editing)
+    .account__flag--two::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background-color: var(--fork-flag2);
+  }
+
+  // Swipe button "Flaggen": text readable on both colors.
+  .fork-swipe__button--flags {
+    left: 0;
+    line-height: 1.25;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.45);
+
+    span {
+      margin-left: auto;
+    }
+  }
+}

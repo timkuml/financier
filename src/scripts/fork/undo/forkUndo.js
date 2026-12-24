@@ -244,14 +244,17 @@ angular
           (before.forkImport || {}).unconfirmed &&
           !(after.forkImport || {}).unconfirmed;
 
-        // Only the flag was added or taken away, nothing else changed.
+        // Only a flag was added or taken away, nothing else changed. Up to
+        // two flags: `flag` and `flag2` (twoFlags.js).
+        const flagCount = (doc) => [doc.flag, doc.flag2].filter(Boolean).length;
         const flagOnly = ({ before, after }) =>
           before &&
           after &&
-          !before.flag !== !after.flag &&
+          flagCount(before) !== flagCount(after) &&
           Object.keys({ ...before, ...after }).every(
             (key) =>
               key === "flag" ||
+              key === "flag2" ||
               key === "_rev" ||
               angular.equals(before[key], after[key]),
           );
@@ -265,7 +268,10 @@ angular
           } else if (list.every(confirmed)) {
             kind = "CONFIRMED";
           } else if (list.every(flagOnly)) {
-            kind = list[0].after.flag ? "FLAGGED" : "UNFLAGGED";
+            kind =
+              flagCount(list[0].after) > flagCount(list[0].before)
+                ? "FLAGGED"
+                : "UNFLAGGED";
           }
         }
         return { count: list.length, kind, first: list[0] };

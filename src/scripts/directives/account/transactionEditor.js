@@ -74,6 +74,7 @@ angular
 
             this.account = this.transaction.account;
             this.flag = this.transaction.flag;
+            this.flag2 = this.transaction.flag2; // fork: second flag (twoFlags.js)
             this.date = this.transaction.date;
             this.cleared = this.transaction.cleared;
             this.checkNumber = this.transaction.checkNumber;
@@ -212,6 +213,7 @@ angular
               // Save all relevant data
               this.transaction.account = this.account;
               this.transaction.flag = this.flag;
+              this.transaction.flag2 = this.flag2; // fork: twoFlags.js
               this.transaction.date = this.date;
 
               saveCategory(

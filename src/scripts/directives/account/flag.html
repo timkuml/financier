@@ -1,16 +1,21 @@
 <div class="flag__options">
   <div
     class="flag__option"
-    ng-repeat="flag in flagCtrl.flags | visibleFlags:dbCtrl.budgetRecord:forkCurrentFlag()"
-    ng-click="submit(flag.color)"
+    ng-repeat="flag in flagCtrl.flags | visibleFlags:dbCtrl.budgetRecord:forkCurrentFlags()"
+    ng-click="forkToggleFlag(flag.color, $event)"
+    ng-class="{
+      'flag__option--on': forkHasFlag(flag.color),
+      'flag__option--full': forkFlagsFull() && !forkHasFlag(flag.color)
+    }"
     ng-style="{color: flag.color}"
   >
     <div class="flag__example">
       <div class="account__flag"><div></div></div>
     </div>
     <div class="flag__label">{{flag.color | flagName:dbCtrl.budgetRecord}}</div>
+    <i class="fa fa-check flag__check"></i>
   </div>
-  <div class="flag__option" ng-click="submit(null)">
+  <div class="flag__option" ng-click="forkToggleFlag(null, $event)">
     <div class="flag__example">
       <div class="account__flag"><div></div></div>
     </div>

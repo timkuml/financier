@@ -62,10 +62,12 @@ angular
           )
           .map((trans) => {
             const account = _getAccount(trans.account, accounts);
-            const flag = _getFlagColor(
-              trans.transaction ? trans.transaction.flag : trans.flag,
-              budgetRecord,
-            );
+            // fork: up to two flags (twoFlags.js), "Teilen, Prüfen"
+            const flagged = trans.transaction || trans;
+            const flag = [flagged.flag, flagged.flag2]
+              .filter(Boolean)
+              .map((color) => _getFlagColor(color, budgetRecord))
+              .join(", ");
             const date = dateFilter(trans.date, "shortDate");
 
             let payee = trans.transaction

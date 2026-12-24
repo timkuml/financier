@@ -13,6 +13,7 @@ import "./popoverViewport.js";
 import "./touchDrops.js";
 import "./keepFieldVisible.js";
 import "./flagNames.js";
+import "./twoFlags.js";
 import "./accountGroups.js";
 import "./budgetByAccount.js";
 import "./accountPickers.js";

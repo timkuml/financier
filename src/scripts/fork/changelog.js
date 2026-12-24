@@ -8,6 +8,16 @@
 
 export default [
   {
+    version: "1.109",
+    date: "2026-12-24 14:47",
+    changes: [
+      "Flaggen: Eine Buchung kann jetzt zwei Flaggen haben, zum Beispiel „teilen“ und „prüfen“. Im Flaggen-Menü tippst du sie nacheinander an, ein Häkchen zeigt, was gesetzt ist. Nochmal antippen nimmt nur diese eine weg. Sind zwei gesetzt, sind die übrigen ausgegraut. „Keine“ nimmt beide weg.",
+      "Zwei Flaggen erscheinen als eine, waagerecht geteilt: oben die erste Farbe, unten die zweite. Am iPhone ist der Streifen links an der Karte genauso geteilt.",
+      "iPhone: Wischst du bei zwei Flaggen nach rechts, steht dort „Flaggen“ und das Menü öffnet sich. Ein Tipp auf eine Flagge nimmt nur diese weg. Bei einer Flagge bleibt es bei „Flagge entfernen“.",
+      "Filter: Eine Buchung mit zwei Flaggen erscheint unter beiden. Der Import nimmt beim Bestätigen nur seine rote Flagge weg, deine andere bleibt. Im CSV-Export stehen beide Namen.",
+    ],
+  },
+  {
     version: "1.108",
     date: "2026-12-24 10:08",
     changes: [

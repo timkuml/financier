@@ -6,7 +6,7 @@
 // Flags can also be hidden: `hiddenFlags: ["#b852a9", ...]` in the budget
 // record. Hidden flags are left out wherever a flag is set (flag popup, swipe
 // popup). Transactions that already have one keep showing it, and the filter
-// still offers it.
+// still offers it. The popup gets the current flags from twoFlags.js.
 
 angular
   .module("financier")
@@ -47,12 +47,13 @@ angular
         return map;
       },
 
-      // The flags to offer when setting one. `keep` (the current flag of the
-      // transaction) stays in the list even if it is hidden.
+      // The flags to offer when setting one. `keep` (the current flag or
+      // flags of the transaction) stays in the list even if it is hidden.
       visible(budgetRecord, keep) {
         const hidden = hiddenList(budgetRecord);
+        const kept = [].concat(keep || []);
         return flags.filter(
-          (f) => f.color === keep || hidden.indexOf(f.color) === -1,
+          (f) => kept.indexOf(f.color) !== -1 || hidden.indexOf(f.color) === -1,
         );
       },
 
@@ -88,7 +89,7 @@ angular
     return filter;
   })
 
-  // ng-repeat="flag in flagCtrl.flags | visibleFlags:dbCtrl.budgetRecord:forkCurrentFlag()"
+  // ng-repeat="flag in flagCtrl.flags | visibleFlags:dbCtrl.budgetRecord:forkCurrentFlags()"
   // Stateful, because hiding a flag changes the result for the same input.
   .filter("visibleFlags", (flagNames) => {
     const filter = (list, budgetRecord, keep) => {
@@ -106,10 +107,6 @@ angular
     restrict: "A",
     require: "ngModel",
     link(scope, element, attrs, ngModelCtrl) {
-      // The current flag of this transaction, for the visibleFlags filter in
-      // the flag popup: a hidden flag that is already set stays selectable.
-      scope.forkCurrentFlag = () => ngModelCtrl.$modelValue;
-
       scope.$watch(
         () =>
           flagNames.label(

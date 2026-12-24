@@ -8,7 +8,7 @@ This is a personal fork of [financier-io/financier](https://github.com/financier
 
 - **Self-hosting on plain web space**: the static build runs on Apache, no Node server needed. A GitHub Action deploys it.
 - **Own sync server**: a small PHP + MySQL script syncs all budgets between devices, works offline and catches up later. Optional end-to-end encryption in the browser, also for backup files. Setup guide (German): `public/sync/SYNC-EINRICHTUNG.md`.
-- **Better organization**: nameable flag colors, custom account groups, a budget view grouped by account, and hiding categories instead of deleting them.
+- **Better organization**: nameable flag colors, up to two flags per transaction (shown as one split flag), custom account groups, a budget view grouped by account, and hiding categories instead of deleting them.
 - **Filter and search** for transactions, plus math in amount fields (e.g. `12.50+3*2`).
 - **Screenshot import**: reads bookings from screenshots of a banking app with text recognition that runs locally in the browser. Rules assign categories. Pending card payments count right away and are matched once the bank has booked them.
 - **Goals**: save up for a category by a date or for upcoming bookings, with the monthly rate worked out and one button to fill all goals.

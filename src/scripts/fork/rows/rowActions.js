@@ -13,10 +13,14 @@ angular
       $rootScope,
       forkDuplicate,
       forkImport,
+      forkFlags,
       flagNames,
       ngDialog,
     ) => ({
       canConfirm: (list) => list.some(forkImport.isUnconfirmed),
+
+      // The flags of a transaction (up to two, twoFlags.js).
+      flagsOf: (transaction) => forkFlags.list(transaction),
 
       // False when every flag is hidden in the settings.
       canFlag: (budgetRecord) => flagNames.visible(budgetRecord).length > 0,
@@ -27,9 +31,7 @@ angular
       },
 
       unflag(list) {
-        list.forEach((transaction) => {
-          transaction.flag = null;
-        });
+        list.forEach((transaction) => forkFlags.clear(transaction));
       },
 
       // Marks the copy: the next tap opens it.
@@ -38,11 +40,17 @@ angular
         $rootScope.$broadcast("vsRepeatTrigger");
       },
 
-      // Asks which one; a tap next to the popup changes nothing.
+      // Asks which one; a tap next to the popup changes nothing. A tap on a
+      // flag sets it, or takes it away when the (first) transaction has it.
+      // With two flags already set, the others are greyed out.
       flag(list, budgetRecord) {
         const scope = $rootScope.$new(true);
-        scope.flags = flagNames.visible(budgetRecord);
+        const first = list[0];
+        scope.flags = flagNames.visible(budgetRecord, forkFlags.list(first));
         scope.budgetRecord = budgetRecord;
+        scope.current = forkFlags.list(first);
+        scope.has = (color) => forkFlags.has(first, color);
+        scope.full = (color) => forkFlags.full(first) && !scope.has(color);
         ngDialog
           .openConfirm({
             template: flagDialogHtml,
@@ -51,10 +59,14 @@ angular
             closeByDocument: true,
           })
           .then(
-            (color) =>
+            (color) => {
+              const remove = forkFlags.has(first, color);
               list.forEach((transaction) => {
-                transaction.flag = color;
-              }),
+                if (forkFlags.has(transaction, color) === remove) {
+                  forkFlags.toggle(transaction, color);
+                }
+              });
+            },
             () => {},
           )
           .finally(() => scope.$destroy());

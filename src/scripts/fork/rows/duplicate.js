@@ -80,6 +80,7 @@ angular
             memo,
             value,
             flag: null,
+            flag2: null,
             checkNumber: null,
           });
           created.push(plain);

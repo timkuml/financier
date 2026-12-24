@@ -1,16 +1,22 @@
-<h2>{{'FORK_FLAG_ADD' | translate}}</h2>
+<h2>{{(current.length ? 'FORK_FLAGS' : 'FORK_FLAG_ADD') | translate}}</h2>
 
 <div class="fork-flag-dialog__list">
   <button
     type="button"
     class="fork-flag-dialog__flag"
     ng-repeat="flag in flags"
+    ng-class="{
+      'fork-flag-dialog__flag--on': has(flag.color),
+      'fork-flag-dialog__flag--full': full(flag.color)
+    }"
+    ng-disabled="full(flag.color)"
     ng-click="confirm(flag.color)"
   >
     <span class="account__flag" ng-style="{color: flag.color}"
       ><div></div
     ></span>
     {{flag.color | flagName:budgetRecord}}
+    <i class="fa fa-check fork-flag-dialog__check" ng-if="has(flag.color)"></i>
   </button>
 </div>
 

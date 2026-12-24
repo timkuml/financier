@@ -166,7 +166,13 @@ angular
         return false;
       }
 
-      if (flags.length && !flagSet[t.flag || "none"]) {
+      // Two flags (twoFlags.js): either one matches.
+      if (
+        flags.length &&
+        !(t.flag || t.flag2
+          ? flagSet[t.flag] || flagSet[t.flag2]
+          : flagSet.none)
+      ) {
         return false;
       }
 
@@ -275,9 +281,11 @@ angular
         function offeredFlags() {
           const keep = {};
           (scope.transactions || []).forEach((t) => {
-            if (t.flag) {
-              keep[t.flag] = true;
-            }
+            [t.flag, t.flag2].forEach((color) => {
+              if (color) {
+                keep[color] = true;
+              }
+            });
           });
           const chosen = service.state.criteria.flags;
           const visible = flagNames.visible(dbCtrl.budgetRecord);

@@ -16,7 +16,7 @@ import { times } from "./planned.js";
 
 // What the upstream code sets for whole lists of transactions, e.g. when
 // an account is reconciled.
-const FIXED = ["cleared", "reconciled", "flag"];
+const FIXED = ["cleared", "reconciled", "flag", "flag2"];
 
 angular
   .module("financier")

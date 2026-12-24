@@ -43,7 +43,8 @@ angular
     const isPending = (trans) => !!(info(trans) || {}).pending;
 
     // Changes the data only; the caller saves (editor: with everything else).
-    // The red flag has done its job then, unless it got another color.
+    // The red flag has done its job then, unless it got another color. A
+    // second flag of the user stays (twoFlags.js).
     function markConfirmed(trans) {
       if (!isUnconfirmed(trans)) {
         return false;
@@ -53,8 +54,12 @@ angular
       if (pending) {
         trans.data.forkImport.pending = true;
       }
-      if (flagged && trans.data.flag === RED) {
-        trans.data.flag = null;
+      if (flagged && [trans.data.flag, trans.data.flag2].includes(RED)) {
+        const rest = [trans.data.flag, trans.data.flag2].filter(
+          (color) => color && color !== RED,
+        );
+        trans.data.flag = rest[0] || null;
+        delete trans.data.flag2;
       }
       return true;
     }

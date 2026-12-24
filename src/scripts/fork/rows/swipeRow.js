@@ -6,6 +6,8 @@
 //   second is always "Duplizieren", the first
 //   - unconfirmed imports: "Bestätigen"
 //   - others with a flag: "Flagge entfernen", in the color of the flag
+//   - others with two flags: "Flaggen", opens the popup to tap the one to
+//     take away (or another one instead)
 //   - others without: "Flagge hinzufügen", opens a popup with the flags
 //     (missing when every flag is hidden in the settings)
 // - long press: starts selecting several (selectionBar.js)
@@ -28,6 +30,7 @@ const LABELS = {
   delete: "FORK_DELETE",
   confirm: "FORK_CONFIRM",
   unflag: "FORK_UNFLAG",
+  flags: "FORK_FLAGS",
   flag: "FORK_FLAG_ADD",
   duplicate: "FORK_DUPLICATE",
 };
@@ -80,6 +83,9 @@ angular
         if (forkRowActions.canConfirm(list())) {
           return ["confirm", "duplicate"];
         }
+        if (forkRowActions.flagsOf(list()[0]).length > 1) {
+          return ["flags", "duplicate"];
+        }
         if (list()[0].flag) {
           return ["unflag", "duplicate"];
         }
@@ -98,7 +104,7 @@ angular
         scope.$apply(() => {
           if (action === "delete") {
             forkRowActions.remove(list(), scope.dbCtrl, event);
-          } else if (action === "flag") {
+          } else if (action === "flag" || action === "flags") {
             forkRowActions.flag(list(), scope.dbCtrl.budgetRecord);
           } else if (action === "duplicate") {
             forkRowActions.duplicate(
@@ -180,6 +186,14 @@ angular
           const { flag } = list()[0];
           button.style.background = flag;
           button.classList.toggle("fork-swipe__button--light", isLight(flag));
+        } else if (action === "flags") {
+          // Split like the flag: upper half first color, lower half second.
+          const [a, b] = forkRowActions.flagsOf(list()[0]);
+          button.style.background = `linear-gradient(${a} 50%, ${b} 50%)`;
+          button.classList.toggle(
+            "fork-swipe__button--light",
+            isLight(a) && isLight(b),
+          );
         }
         const label = document.createElement("span");
         label.textContent = $translate.instant(LABELS[action]);
