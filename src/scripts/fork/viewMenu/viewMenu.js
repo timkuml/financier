@@ -13,6 +13,9 @@ import "./viewMenuTranslations.js";
 import { attachPanel } from "../header/panel.js";
 import viewMenuHtml from "./viewMenu.html?raw";
 
+// Gap between the button and the panel plus the one to the edge of the window.
+const GAPS = 6 + 8;
+
 const COLUMN_LABELS = {
   budget: "BUDGETED",
   outflow: "OUTFLOWS",
@@ -46,7 +49,7 @@ angular
   .module("financier")
   .directive(
     "forkViewMenu",
-    (forkMonths, forkDone, forkRingFilter, $timeout) => ({
+    (forkMonths, forkDone, forkRingFilter, $animate, $timeout) => ({
       restrict: "E",
       scope: true,
       template: viewMenuHtml,
@@ -54,6 +57,27 @@ angular
         const { dbCtrl, budgetCtrl } = scope;
 
         scope.panel = attachPanel(scope, element[0]);
+        // The row of the table switches animations off, the panel has one.
+        const place = element[0].querySelector(".fork-view-menu__place");
+        $animate.enabled(angular.element(place), true);
+
+        // Space right of the button, limits the width of the panel. Set
+        // directly, because ng-style of Angular 1 can't set variables.
+        scope.$watch(
+          () =>
+            Math.round(
+              window.innerWidth -
+                element[0].getBoundingClientRect().right -
+                GAPS,
+            ),
+          (room) => place.style.setProperty("--fork-view-room", `${room}px`),
+        );
+        const onResize = () => scope.$applyAsync();
+        window.addEventListener("resize", onResize);
+        scope.$on("$destroy", () =>
+          window.removeEventListener("resize", onResize),
+        );
+
         scope.months = forkMonths;
         scope.columnLabels = COLUMN_LABELS;
         scope.rings = RINGS;

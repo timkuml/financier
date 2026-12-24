@@ -1,4 +1,4 @@
-// Open state of a small panel (menu, month picker, sync status) below its
+// Open state of a small panel (menu, month picker, sync status) at its
 // button. Closes on a click or tap elsewhere, on Escape and when the page
 // changes. `root` holds the button and the panel.
 

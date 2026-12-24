@@ -8,124 +8,126 @@
 >
   <i class="fa" ng-class="isFiltered() ? 'fa-filter' : 'fa-sliders'"></i>
   {{'FORK_VIEW' | translate}}
-  <i class="fa fa-angle-down"></i>
+  <i class="fa fa-angle-right"></i>
 </button>
 
-<div class="fork-panel fork-view-menu__panel" ng-if="panel.open">
-  <div class="fork-view-menu__title">{{'FORK_VIEW_GROUP' | translate}}</div>
-  <div class="fork-segments">
-    <button
-      type="button"
-      ng-class="{'fork-segments__on': !forkBudgetView.byAccount}"
-      ng-click="forkBudgetView.set(false)"
-      aria-pressed="{{!forkBudgetView.byAccount}}"
-    >
-      {{'CATEGORIES' | translate}}
-    </button>
-    <button
-      type="button"
-      ng-class="{'fork-segments__on': forkBudgetView.byAccount}"
-      ng-click="forkBudgetView.set(true)"
-      aria-pressed="{{!!forkBudgetView.byAccount}}"
-    >
-      {{'ACCOUNTS' | translate}}
-    </button>
-  </div>
-
-  <div ng-if="months.state.columns < 3">
-    <div class="fork-view-menu__title">
-      {{(months.state.columns === 2 ? 'FORK_VIEW_COLUMN_BESIDE' :
-      'FORK_VIEW_COLUMN') | translate}}
-    </div>
+<div class="fork-view-menu__place">
+  <div class="fork-panel fork-view-menu__panel" ng-if="panel.open">
+    <div class="fork-view-menu__title">{{'FORK_VIEW_GROUP' | translate}}</div>
     <div class="fork-segments">
       <button
         type="button"
-        ng-repeat="column in months.columnChoices() track by column"
-        ng-class="{'fork-segments__on': column === months.shownColumn()}"
-        ng-click="months.showColumn(column)"
-        aria-pressed="{{column === months.shownColumn()}}"
+        ng-class="{'fork-segments__on': !forkBudgetView.byAccount}"
+        ng-click="forkBudgetView.set(false)"
+        aria-pressed="{{!forkBudgetView.byAccount}}"
       >
-        {{columnLabels[column] | translate}}
+        {{'CATEGORIES' | translate}}
+      </button>
+      <button
+        type="button"
+        ng-class="{'fork-segments__on': forkBudgetView.byAccount}"
+        ng-click="forkBudgetView.set(true)"
+        aria-pressed="{{!!forkBudgetView.byAccount}}"
+      >
+        {{'ACCOUNTS' | translate}}
       </button>
     </div>
-  </div>
 
-  <div class="fork-view-menu__title">{{'FORK_VIEW_RINGS' | translate}}</div>
-  <div class="fork-view-rings">
-    <button
-      type="button"
-      ng-repeat="kind in ringFilter.KINDS track by kind"
-      ng-class="{'fork-view-rings__on': ringFilter.isOn(kind)}"
-      ng-disabled="!ringsPossible()"
-      ng-click="ringFilter.toggle(kind)"
-      aria-pressed="{{ringFilter.isOn(kind)}}"
-      title="{{rings[kind].title | translate}}"
-    >
-      <i class="fork-view-rings__none" ng-if="kind === 'none'"></i>
-      <i
-        class="fork-ring fork-ring--{{rings[kind].color}}"
-        ng-if="kind !== 'none'"
-      >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <circle class="fork-ring__back" cx="8" cy="8" r="5.5" />
-          <circle
-            class="fork-ring__part"
-            cx="8"
-            cy="8"
-            r="5.5"
-            pathLength="100"
-            ng-attr-stroke-dasharray="{{rings[kind].percent}} 200"
-          />
-        </svg>
-      </i>
-      <div>{{rings[kind].label | translate}}</div>
-    </button>
-  </div>
+    <div ng-if="months.state.columns < 3">
+      <div class="fork-view-menu__title">
+        {{(months.state.columns === 2 ? 'FORK_VIEW_COLUMN_BESIDE' :
+        'FORK_VIEW_COLUMN') | translate}}
+      </div>
+      <div class="fork-segments">
+        <button
+          type="button"
+          ng-repeat="column in months.columnChoices() track by column"
+          ng-class="{'fork-segments__on': column === months.shownColumn()}"
+          ng-click="months.showColumn(column)"
+          aria-pressed="{{column === months.shownColumn()}}"
+        >
+          {{columnLabels[column] | translate}}
+        </button>
+      </div>
+    </div>
 
-  <button
-    type="button"
-    class="fork-view-menu__row"
-    ng-if="doneCount()"
-    ng-click="done.showing = !done.showing"
-    role="switch"
-    aria-checked="{{done.showing}}"
-  >
-    {{(doneCount() === 1 ? 'FORK_VIEW_DONE_ONE' : 'FORK_VIEW_DONE') | translate
-    : {count: doneCount()} }}
-    <i
-      class="fork-view-menu__toggle"
-      ng-class="{'fork-view-menu__toggle--on': done.showing}"
-    ></i>
-  </button>
-
-  <div ng-if="!forkBudgetView.byAccount">
-    <button
-      type="button"
-      class="fork-view-menu__row fork-view-menu__row--add"
-      ng-if="adding.name === null"
-      ng-click="startAdding()"
-    >
-      <i class="fa fa-plus"></i> {{'FORK_VIEW_ADD' | translate}}
-    </button>
-    <form
-      class="fork-view-menu__form"
-      ng-if="adding.name !== null"
-      ng-submit="add()"
-    >
-      <input
-        type="text"
-        class="form__textarea"
-        ng-model="adding.name"
-        placeholder="{{'FORK_VIEW_ADD_NAME' | translate}}"
-        aria-label="{{'FORK_VIEW_ADD_NAME' | translate}}"
-      />
+    <div class="fork-view-menu__title">{{'FORK_VIEW_RINGS' | translate}}</div>
+    <div class="fork-view-rings">
       <button
-        type="submit"
-        class="fork-view-menu__create"
-        ng-disabled="!adding.name"
+        type="button"
+        ng-repeat="kind in ringFilter.KINDS track by kind"
+        ng-class="{'fork-view-rings__on': ringFilter.isOn(kind)}"
+        ng-disabled="!ringsPossible()"
+        ng-click="ringFilter.toggle(kind)"
+        aria-pressed="{{ringFilter.isOn(kind)}}"
+        title="{{rings[kind].title | translate}}"
       >
-        {{'CREATE' | translate}}
+        <i class="fork-view-rings__none" ng-if="kind === 'none'"></i>
+        <i
+          class="fork-ring fork-ring--{{rings[kind].color}}"
+          ng-if="kind !== 'none'"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle class="fork-ring__back" cx="8" cy="8" r="5.5" />
+            <circle
+              class="fork-ring__part"
+              cx="8"
+              cy="8"
+              r="5.5"
+              pathLength="100"
+              ng-attr-stroke-dasharray="{{rings[kind].percent}} 200"
+            />
+          </svg>
+        </i>
+        <div>{{rings[kind].label | translate}}</div>
       </button>
-    </form>
+    </div>
+
+    <button
+      type="button"
+      class="fork-view-menu__row"
+      ng-if="doneCount()"
+      ng-click="done.showing = !done.showing"
+      role="switch"
+      aria-checked="{{done.showing}}"
+    >
+      {{(doneCount() === 1 ? 'FORK_VIEW_DONE_ONE' : 'FORK_VIEW_DONE') |
+      translate : {count: doneCount()} }}
+      <i
+        class="fork-view-menu__toggle"
+        ng-class="{'fork-view-menu__toggle--on': done.showing}"
+      ></i>
+    </button>
+
+    <div ng-if="!forkBudgetView.byAccount">
+      <button
+        type="button"
+        class="fork-view-menu__row fork-view-menu__row--add"
+        ng-if="adding.name === null"
+        ng-click="startAdding()"
+      >
+        <i class="fa fa-plus"></i> {{'FORK_VIEW_ADD' | translate}}
+      </button>
+      <form
+        class="fork-view-menu__form"
+        ng-if="adding.name !== null"
+        ng-submit="add()"
+      >
+        <input
+          type="text"
+          class="form__textarea"
+          ng-model="adding.name"
+          placeholder="{{'FORK_VIEW_ADD_NAME' | translate}}"
+          aria-label="{{'FORK_VIEW_ADD_NAME' | translate}}"
+        />
+        <button
+          type="submit"
+          class="fork-view-menu__create"
+          ng-disabled="!adding.name"
+        >
+          {{'CREATE' | translate}}
+        </button>
+      </form>
+    </div>
   </div>
 </div>

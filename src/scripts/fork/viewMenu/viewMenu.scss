@@ -42,16 +42,53 @@ html.fork-dark .fork-view-menu__button--filtered {
   color: $white;
 }
 
+// Where the panel starts: right of the button with the same top edge.
+.fork-view-menu__place {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 6px);
+}
+
 // The head of the table would cut it off. Fixed without a place of its own
-// it stays right below the button.
+// it stays where .fork-view-menu__place is.
 .fork-panel.fork-view-menu__panel {
   position: fixed;
   top: auto;
   left: auto;
-  width: 270px;
-  margin-top: 4px;
+  // As wide as the window allows (--fork-view-room: viewMenu.js). With
+  // almost no room it covers a part of the button instead of leaving the
+  // window.
+  width: clamp(200px, var(--fork-view-room, 270px), 270px);
+  margin-left: min(0px, var(--fork-view-room, 270px) - 200px);
   padding: 12px 14px 6px;
   font-size: 14px;
+}
+
+// Slides out of the button and back into it. The clip moves along, so
+// nothing shows left of the button's edge; -40px leaves room for the shadow.
+.fork-view-menu__place > .fork-view-menu__panel {
+  &.ng-enter,
+  &.ng-leave {
+    transition:
+      transform 200ms ease-out,
+      clip-path 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &.ng-enter,
+  &.ng-leave.ng-leave-active {
+    transform: translateX(calc(-100% - 6px));
+    clip-path: inset(-40px -40px -40px calc(100% + 6px));
+  }
+
+  &.ng-leave,
+  &.ng-enter.ng-enter-active {
+    transform: none;
+    clip-path: inset(-40px -40px -40px 0);
+  }
 }
 
 .fork-view-menu__title {
@@ -206,5 +243,26 @@ html.fork-dark .fork-view-menu__button--filtered {
 
   &:disabled {
     opacity: 0.4;
+  }
+}
+
+// Next to the button the iPhone has little room.
+@media (max-width: 480px) {
+  .fork-segments button {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+
+  .fork-view-menu__form {
+    flex-wrap: wrap;
+
+    input {
+      flex-basis: 100%;
+    }
+
+    .fork-view-menu__create {
+      flex: 1;
+      height: 34px;
+    }
   }
 }

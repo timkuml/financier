@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.121",
+    date: "2026-12-25 00:35",
+    changes: [
+      "Budget: Das Fenster von „Ansicht“ fährt jetzt rechts aus dem Knopf heraus und wieder hinein, oben auf einer Linie mit ihm. Das gilt auch am iPhone, dort ist es etwas schmaler. Der Pfeil im Knopf zeigt nach rechts.",
+    ],
+  },
+  {
     version: "1.120",
     date: "2026-12-25 00:21",
     changes: [
