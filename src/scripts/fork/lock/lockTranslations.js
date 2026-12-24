@@ -32,6 +32,7 @@ const en = {
     "Works for everyone whose face or finger is stored on this device.",
   FORK_LOCK_OFFER_ON: "Turn on",
   FORK_LOCK_OFFER_NEVER: "Don't ask again",
+  FORK_LOCK_USE: "Unlock with {{name}}",
   FORK_LOCK_OPEN: "Open",
   FORK_LOCK_FORGOTTEN: "Forgotten?",
   FORK_LOCK_RESET_HINT:
@@ -81,6 +82,7 @@ const de = {
     "Gilt für jeden, dessen Gesicht oder Finger auf diesem Gerät hinterlegt ist.",
   FORK_LOCK_OFFER_ON: "Einschalten",
   FORK_LOCK_OFFER_NEVER: "Nicht mehr fragen",
+  FORK_LOCK_USE: "Mit {{name}} entsperren",
   FORK_LOCK_OPEN: "Öffnen",
   FORK_LOCK_FORGOTTEN: "Vergessen?",
   FORK_LOCK_RESET_HINT:

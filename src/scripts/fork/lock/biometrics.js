@@ -73,10 +73,11 @@ async function enable(budgetId, lock, name) {
 const disable = (budgetId) => save(budgetId, null);
 
 // true if the system has recognized face or finger (or the device code, its
-// own fallback); throws if that was cancelled.
-async function check(budgetId) {
+// own fallback); throws if that was cancelled. The signal closes the question.
+async function check(budgetId, signal) {
   const challenge = random(32);
   const answer = await navigator.credentials.get({
+    signal,
     publicKey: {
       challenge,
       allowCredentials: [

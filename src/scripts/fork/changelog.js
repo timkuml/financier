@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.110",
+    date: "2026-12-24 14:52",
+    changes: [
+      "Sperre am Mac: Läuft die Zeit ab, während du in einer anderen App bist, sperrt das Budget still. Touch ID meldet sich erst, wenn du zurückkommst. Ist die App vorne und du bist nicht da, wartet sie auf einen Klick oder eine Taste.",
+      "Sperre am Mac: Brichst du Touch ID ab, fragt es nicht von selbst noch einmal. Der Knopf heißt jetzt „Mit Touch ID entsperren“.",
+      "Seitenleiste: „Geplant“ steht jetzt über „Konten“.",
+    ],
+  },
+  {
     version: "1.109",
     date: "2026-12-24 14:47",
     changes: [

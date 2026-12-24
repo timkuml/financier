@@ -3,6 +3,11 @@
 //
 // Appears before a budget is opened (nothing of it is loaded yet), and over
 // the open budget after the set time without use. Unsaved input stays.
+//
+// Face ID / Touch ID is asked for by itself, once per lock screen. On a
+// computer only while somebody is there: the lock may come up behind another
+// app or during a break, then it waits until the window is in front again, or
+// for a click or key.
 
 import "./lock.scss";
 import toast from "../toast.js";
@@ -12,6 +17,18 @@ import lockScreenHtml from "./lockScreen.html?raw";
 
 const CHECK_EVERY = 5000; // ms
 const KEYS = ["keydown", "keypress", "keyup"];
+
+// The iPhone stops the app in the background, there it can always ask.
+const isComputer = () =>
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const inFront = () =>
+  document.visibilityState === "visible" && document.hasFocus();
+// Not ⌘Tab, ⌘Q and the like.
+const isTyping = (event) =>
+  !event.metaKey &&
+  !event.ctrlKey &&
+  !event.altKey &&
+  (event.key.length === 1 || ["Enter", "Escape", "Tab"].includes(event.key));
 
 angular
   .module("financier")
@@ -40,8 +57,9 @@ angular
       };
 
       function hide() {
-        const { element, scope } = shown;
+        const { element, scope, stopAsking } = shown;
         shown = null;
+        stopAsking();
         KEYS.forEach((k) => window.removeEventListener(k, blockKeys, true));
         document.documentElement.classList.remove("fork-locked");
         element.remove();
@@ -60,7 +78,8 @@ angular
         }
       }
 
-      function show(budgetId, lock) {
+      // present: somebody is using the app right now
+      function show(budgetId, lock, present) {
         if (shown) {
           finish(false);
         }
@@ -78,6 +97,11 @@ angular
           canReset: false,
           biometrics: biometrics.enabled(budgetId, lock) && biometrics.label(),
         });
+        if (screen.biometrics && isComputer()) {
+          screen.biometrics = $translate.instant("FORK_LOCK_USE", {
+            name: screen.biometrics,
+          });
+        }
 
         const run = (test, done) => {
           if (screen.busy) {
@@ -122,10 +146,49 @@ angular
             },
           );
 
-        screen.useBiometrics = () =>
-          $q.when(biometrics.check(budgetId)).then(
-            (ok) => ok && finish(true),
-            () => {}, // cancelled: the password still works
+        const focusInput = () => {
+          const input = element.querySelector("input");
+          if (input) {
+            input.focus();
+          }
+        };
+
+        let question = null; // AbortController of the open system dialog
+        const closeQuestion = () => question && question.abort();
+
+        screen.useBiometrics = () => {
+          stopWaiting();
+          closeQuestion();
+          const { signal } = (question = new AbortController());
+          $q.when(biometrics.check(budgetId, signal)).then(
+            (ok) => ok && !signal.aborted && finish(true),
+            () => {
+              // cancelled: the password still works
+              if (!signal.aborted && isComputer()) {
+                focusInput();
+              }
+            },
+          );
+        };
+
+        // Asks as soon as somebody is there.
+        const onReturn = () => inFront() && screen.useBiometrics();
+        const onClick = (event) =>
+          !event.target.closest("button") && screen.useBiometrics();
+        const onKey = (event) => isTyping(event) && screen.useBiometrics();
+        const WAITING = [
+          [window, "focus", onReturn, false], // not the one of input fields
+          [document, "visibilitychange", onReturn, false],
+          [window, "click", onClick, true],
+          [window, "keydown", onKey, true],
+        ];
+        const startWaiting = () =>
+          WAITING.forEach(([target, ...rest]) =>
+            target.addEventListener(...rest),
+          );
+        const stopWaiting = () =>
+          WAITING.forEach(([target, ...rest]) =>
+            target.removeEventListener(...rest),
           );
 
         screen.leave = () => {
@@ -140,14 +203,17 @@ angular
         ["click", ...KEYS].forEach((name) =>
           element.addEventListener(name, (e) => e.stopPropagation()),
         );
-        shown = { budgetId, element, scope, answer };
+        const stopAsking = () => {
+          stopWaiting();
+          closeQuestion();
+        };
+        shown = { budgetId, element, scope, answer, stopAsking };
 
         if (document.activeElement) {
           document.activeElement.blur();
         }
         document.documentElement.classList.add("fork-locked");
         document.body.appendChild(element);
-        KEYS.forEach((k) => window.addEventListener(k, blockKeys, true));
 
         $q.when(forkLock.canReset(lock)).then((can) => {
           screen.canReset = can;
@@ -156,11 +222,15 @@ angular
           (record) => (screen.name = record.name),
           () => {},
         );
-        if (screen.biometrics) {
+        if (!screen.biometrics) {
+          $timeout(focusInput, 50, false);
+        } else if (present || !isComputer()) {
           screen.useBiometrics();
         } else {
-          $timeout(() => element.querySelector("input").focus(), 50, false);
+          startWaiting();
         }
+        // After startWaiting: it stops the keys for everything that follows.
+        KEYS.forEach((k) => window.addEventListener(k, blockKeys, true));
         return answer.promise;
       }
 
@@ -173,20 +243,22 @@ angular
           return $q
             .when(forkLock.get(budgetId))
             .then((lock) =>
-              (lock ? show(budgetId, lock) : $q.when())
+              (lock ? show(budgetId, lock, inFront()) : $q.when())
                 .then(() => forkLock.get(budgetId))
                 .then((now) => forkLock.opened(budgetId, now)),
             )
             .then(() => true);
         },
 
-        check(active) {
+        // active: the app is being used
+        // present: somebody is there, or has just come back
+        check(active, present) {
           const expired = !shown && forkLock.expired(active);
           if (expired) {
             const { id, lock } = expired;
             $rootScope.$evalAsync(() => {
               if (!shown) {
-                show(id, lock).then(
+                show(id, lock, present).then(
                   () => forkLock.get(id).then((l) => forkLock.opened(id, l)),
                   () => {},
                 );
@@ -227,14 +299,26 @@ angular
     );
 
     ["pointerdown", "keydown", "touchmove", "wheel"].forEach((name) =>
-      document.addEventListener(name, () => forkLockScreen.check(true), {
-        capture: true,
-        passive: true,
-      }),
+      document.addEventListener(
+        name,
+        () => forkLockScreen.check(true, inFront()),
+        {
+          capture: true,
+          passive: true,
+        },
+      ),
     );
     // Timers stand still in the background: check when coming back.
-    setInterval(() => forkLockScreen.check(false), CHECK_EVERY);
+    setInterval(() => forkLockScreen.check(false, false), CHECK_EVERY);
     ["visibilitychange", "pageshow"].forEach((name) =>
-      window.addEventListener(name, () => forkLockScreen.check(false), true),
+      window.addEventListener(
+        name,
+        () => forkLockScreen.check(false, inFront()),
+        true,
+      ),
+    );
+    // The window came to the front, e.g. from behind another app.
+    window.addEventListener("focus", () =>
+      forkLockScreen.check(false, inFront()),
     );
   });
