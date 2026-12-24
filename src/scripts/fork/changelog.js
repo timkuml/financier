@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.114",
+    date: "2026-12-24 18:25",
+    changes: [
+      "Sicherheit: Suchmaschinen sollen die App nicht mehr aufnehmen, die Dateiliste des automatischen Uploads ist von außen nicht mehr abrufbar, und der Sync-Server verrät ohne Anmeldung nicht mehr, ob er eingerichtet ist.",
+    ],
+  },
+  {
     version: "1.113",
     date: "2026-12-24 17:12",
     changes: [

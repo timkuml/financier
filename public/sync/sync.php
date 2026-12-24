@@ -40,23 +40,16 @@ function fs_fail(int $status, string $code, string $message = ''): void
 
 set_exception_handler(function ($e) {
     error_log('financier-sync: ' . $e->getMessage());
-    fs_fail(500, 'server_error', 'Interner Fehler auf dem Server.');
+    fs_fail(500, 'server_error');
 });
 
 // ---------------------------------------------------------------- Anfrage
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    fs_fail(405, 'method_not_allowed', 'Nur POST.');
-}
+// Bis zur Anmeldung bleiben alle Antworten allgemein: Fremde erfahren nicht,
+// ob und wie der Server eingerichtet ist. Der Grund steht im Fehlerprotokoll.
 
-$configFile = __DIR__ . '/config.php';
-if (!is_file($configFile)) {
-    fs_fail(503, 'not_configured', 'config.php fehlt auf dem Server.');
-}
-$config = require $configFile;
-if (!is_array($config) || empty($config['sync_password'])
-    || $config['sync_password'] === 'HIER-EIN-LANGES-SYNC-PASSWORT') {
-    fs_fail(503, 'not_configured', 'In config.php fehlt das Sync-Passwort.');
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    fs_fail(405, 'method_not_allowed');
 }
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -64,17 +57,32 @@ $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (($_SERVER['SERVER_PORT'] ?? '') === '443');
 $local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
 if (!$https && !$local) {
-    fs_fail(403, 'https_required', 'Nur über HTTPS.');
+    fs_fail(403, 'https_required');
 }
 
 $length = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
 if ($length > FS_MAX_BODY) {
-    fs_fail(413, 'too_large', 'Anfrage zu groß.');
+    fs_fail(413, 'too_large');
 }
 
 $input = json_decode((string)file_get_contents('php://input'), true);
 if (!is_array($input) || !isset($input['action']) || !is_string($input['action'])) {
-    fs_fail(400, 'bad_request', 'Ungültige Anfrage.');
+    fs_fail(400, 'bad_request');
+}
+
+// Gleiche Antwort für "falsches Passwort" und "nicht eingerichtet"
+function fs_unauthorized(): void
+{
+    usleep(500000);
+    fs_fail(401, 'unauthorized');
+}
+
+$configFile = __DIR__ . '/config.php';
+$config = is_file($configFile) ? require $configFile : null;
+if (!is_array($config) || empty($config['sync_password'])
+    || $config['sync_password'] === 'HIER-EIN-LANGES-SYNC-PASSWORT') {
+    error_log('financier-sync: config.php oder das Sync-Passwort darin fehlt.');
+    fs_unauthorized();
 }
 
 // ---------------------------------------------------------------- Datenbank
@@ -179,7 +187,7 @@ $row = $pdo->prepare('SELECT fails, last FROM fs_fail WHERE ip = ?');
 $row->execute([$ip]);
 $failRow = $row->fetch();
 if ($failRow && (int)$failRow['fails'] >= FS_LOCK_FAILS && $now - (int)$failRow['last'] < FS_LOCK_SECONDS) {
-    fs_fail(429, 'locked', 'Zu viele Fehlversuche. Bitte in 15 Minuten erneut versuchen.');
+    fs_fail(429, 'locked');
 }
 
 $given = (string)($_SERVER['HTTP_X_FINANCIER_SYNC'] ?? '');
@@ -189,8 +197,7 @@ if (!hash_equals(hash('sha256', $expected), hash('sha256', $given))) {
     $fails = ($failRow && $now - (int)$failRow['last'] < FS_LOCK_SECONDS) ? (int)$failRow['fails'] + 1 : 1;
     $pdo->prepare('DELETE FROM fs_fail WHERE ip = ?')->execute([$ip]);
     $pdo->prepare('INSERT INTO fs_fail (ip, fails, last) VALUES (?, ?, ?)')->execute([$ip, $fails, $now]);
-    usleep(500000);
-    fs_fail(401, 'unauthorized', 'Sync-Passwort falsch.');
+    fs_unauthorized();
 }
 if ($failRow) {
     $pdo->prepare('DELETE FROM fs_fail WHERE ip = ?')->execute([$ip]);

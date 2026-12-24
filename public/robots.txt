@@ -1,2 +1,4 @@
+# Not listed in search engines: see X-Robots-Tag in .htaccess.
+# Crawlers can only read that header if they may fetch the page.
 User-agent: *
-Disallow: /
+Disallow:

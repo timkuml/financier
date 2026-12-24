@@ -55,6 +55,7 @@ Wichtig: Dieses Passwort gut aufheben. Ohne es sind die Daten auf dem Server unb
 - Nur `sync.php` ist von außen erreichbar, `config.php` ist per `.htaccess` gesperrt und gibt als PHP-Datei
   ohnehin nichts aus.
 - Nur HTTPS, Passwortvergleich in konstanter Zeit, nach 5 Fehlversuchen 15 Minuten Sperre pro IP.
+- Ohne Anmeldung antwortet `sync.php` immer gleich allgemein: ob der Server eingerichtet ist, verrät es nicht.
 - Datenbankzugriff nur über vorbereitete Abfragen (kein SQL-Injection-Risiko).
 - Der Server legt täglich eine Sicherung an (Tabelle `fs_snapshots`, die letzten 30 Tage).
 - Beim Einschalten der Verschlüsselung werden unverschlüsselte Sicherungen auf dem Server gelöscht. Sind
@@ -65,9 +66,8 @@ Wichtig: Dieses Passwort gut aufheben. Ohne es sind die Daten auf dem Server unb
 
 ## Wenn etwas hakt
 
-| Anzeige unter dem Kreis                      | Bedeutung                                                          |
-| -------------------------------------------- | ------------------------------------------------------------------ |
-| Sync-Passwort falsch                         | Passwort in der App passt nicht zu `config.php`                    |
-| Server nicht eingerichtet (config.php fehlt) | `config.php` liegt nicht im Ordner `sync` oder Sync-Passwort fehlt |
-| Serverfehler (500)                           | meist falsche MySQL-Daten in `config.php`                          |
-| Offline · n Änderung(en) warten              | kein Netz, wird automatisch nachgeholt                             |
+| Anzeige unter dem Kreis                               | Bedeutung                                                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Sync-Passwort falsch (oder Server nicht eingerichtet) | Passwort in der App passt nicht zu `config.php`, oder `config.php` fehlt im Ordner `sync` (Fehlerprotokoll ansehen) |
+| Serverfehler (500)                                    | meist falsche MySQL-Daten in `config.php`                                                                           |
+| Offline · n Änderung(en) warten                       | kein Netz, wird automatisch nachgeholt                                                                              |

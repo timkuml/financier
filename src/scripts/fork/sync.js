@@ -147,7 +147,6 @@ angular
       const messages = {
         unauthorized: "FORK_SYNC_ERR_PASSWORD",
         locked: "FORK_SYNC_ERR_LOCKED",
-        not_configured: "FORK_SYNC_ERR_NOT_CONFIGURED",
         https_required: "FORK_SYNC_ERR_HTTPS",
       };
       const message = messages[code]

@@ -123,10 +123,9 @@ const en = {
   FORK_SYNC_OFFLINE: "Offline",
   FORK_SYNC_OFFLINE_PENDING: "Offline · {{count}} change(s) waiting to sync",
   FORK_SYNC_NEEDS_KEY: "Encryption password required",
-  FORK_SYNC_ERR_PASSWORD: "Wrong sync password",
+  FORK_SYNC_ERR_PASSWORD: "Wrong sync password (or server not set up)",
   FORK_SYNC_ERR_LOCKED:
     "Too many failed attempts, server locked for 15 minutes",
-  FORK_SYNC_ERR_NOT_CONFIGURED: "Server not set up (config.php missing)",
   FORK_SYNC_ERR_HTTPS: "The server only allows HTTPS",
   FORK_SYNC_ERR_SERVER: "Server error ({{status}})",
   FORK_SYNC_ERR_DECRYPT: "Data from the server could not be decrypted",
@@ -376,10 +375,10 @@ const de = {
   FORK_SYNC_OFFLINE_PENDING:
     "Offline · {{count}} Änderung(en) warten auf den Abgleich",
   FORK_SYNC_NEEDS_KEY: "Passwort für die Verschlüsselung nötig",
-  FORK_SYNC_ERR_PASSWORD: "Sync-Passwort falsch",
+  FORK_SYNC_ERR_PASSWORD:
+    "Sync-Passwort falsch (oder Server nicht eingerichtet)",
   FORK_SYNC_ERR_LOCKED:
     "Zu viele Fehlversuche, der Server ist 15 Minuten gesperrt",
-  FORK_SYNC_ERR_NOT_CONFIGURED: "Server nicht eingerichtet (config.php fehlt)",
   FORK_SYNC_ERR_HTTPS: "Der Server erlaubt nur HTTPS",
   FORK_SYNC_ERR_SERVER: "Serverfehler ({{status}})",
   FORK_SYNC_ERR_DECRYPT: "Daten vom Server ließen sich nicht entschlüsseln",
