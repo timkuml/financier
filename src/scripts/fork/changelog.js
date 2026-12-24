@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.116",
+    date: "2026-12-24 19:55",
+    changes: [
+      "Einstellungen am Mac: „Jetzt laden“ steht direkt neben „Neue Version verfügbar“ statt ganz rechts.",
+    ],
+  },
+  {
     version: "1.115",
     date: "2026-12-24 19:40",
     changes: [

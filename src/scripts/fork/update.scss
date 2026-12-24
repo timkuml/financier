@@ -21,13 +21,12 @@
 .fork-update-notice {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1em;
+  gap: clamp(1em, 3vw, 2em); // the button stays next to the text
   padding: 1em 2em 0;
 
   .fork-update__button {
     width: auto;
-    padding: 0 1.4em;
+    padding: 0 clamp(0.8em, 3vw, 1.4em); // iPhone: the text stays in one line
     white-space: nowrap;
   }
 }
