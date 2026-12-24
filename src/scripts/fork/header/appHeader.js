@@ -20,32 +20,37 @@ import appHeaderHtml from "./appHeader.html?raw";
 const HIDDEN_KEY = "forkHeader.sidebarHidden";
 const HIDDEN_CLASS = "fork-sidebar-hidden";
 
-angular.module("financier").directive("forkAppHeader", ($state) => ({
-  restrict: "E",
-  scope: { dbCtrl: "<", sidebarOpen: "=" },
-  template: appHeaderHtml,
-  link(scope, element) {
-    const app = angular.element(element[0].closest(".app-view"));
-    const hide = (hidden) => app.toggleClass(HIDDEN_CLASS, hidden);
+angular
+  .module("financier")
+  .directive("forkAppHeader", ($state, forkUpdate) => ({
+    restrict: "E",
+    scope: { dbCtrl: "<", sidebarOpen: "=" },
+    template: appHeaderHtml,
+    link(scope, element) {
+      scope.update = forkUpdate;
 
-    hide(localStorage.getItem(HIDDEN_KEY) === "true");
+      const app = angular.element(element[0].closest(".app-view"));
+      const hide = (hidden) => app.toggleClass(HIDDEN_CLASS, hidden);
 
-    scope.toggleSidebar = () => {
-      if (isSliding()) {
-        scope.sidebarOpen = !scope.sidebarOpen;
-        return;
-      }
-      const hidden = !app.hasClass(HIDDEN_CLASS);
-      hide(hidden);
-      localStorage.setItem(HIDDEN_KEY, hidden);
-      // Lists and charts measure themselves on resize only.
-      setTimeout(() => window.dispatchEvent(new Event("resize")));
-    };
+      hide(localStorage.getItem(HIDDEN_KEY) === "true");
 
-    scope.menu = attachPanel(
-      scope,
-      element[0].querySelector(".fork-bar__budget"),
-    );
-    scope.onBudgetPage = () => $state.includes("user.app.manager.view.budget");
-  },
-}));
+      scope.toggleSidebar = () => {
+        if (isSliding()) {
+          scope.sidebarOpen = !scope.sidebarOpen;
+          return;
+        }
+        const hidden = !app.hasClass(HIDDEN_CLASS);
+        hide(hidden);
+        localStorage.setItem(HIDDEN_KEY, hidden);
+        // Lists and charts measure themselves on resize only.
+        setTimeout(() => window.dispatchEvent(new Event("resize")));
+      };
+
+      scope.menu = attachPanel(
+        scope,
+        element[0].querySelector(".fork-bar__budget"),
+      );
+      scope.onBudgetPage = () =>
+        $state.includes("user.app.manager.view.budget");
+    },
+  }));

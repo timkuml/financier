@@ -1,0 +1,66 @@
+// A newer version is ready: dot, notice on the settings page (updateUi.js) and
+// the button in the changelog dialog (changelog.html).
+@import "../../styles/core/variables";
+
+// Like the dot of iOS. --dot-ring: color around it, cuts it out of an icon.
+.fork-update-dot {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #007aff;
+  box-shadow: 0 0 0 2px var(--dot-ring, transparent);
+}
+
+.fork-version .fork-update-dot,
+.fork-update-notice .fork-update-dot {
+  margin-right: 4px;
+}
+
+.fork-update-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 2em 0;
+
+  .fork-update__button {
+    width: auto;
+    padding: 0 1.4em;
+    white-space: nowrap;
+  }
+}
+
+.fork-update-notice__link {
+  display: block;
+  padding: 0.3em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// Top of the changelog dialog. Fixed height, so nothing jumps on a change.
+.fork-update {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 1em;
+}
+
+.fork-update__button {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: mix($primary, black, 65%);
+  color: $white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

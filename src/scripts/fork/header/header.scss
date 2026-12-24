@@ -53,7 +53,16 @@ $narrow: "(max-width: 980px)"; // number of months moves into the year panel
 }
 
 .fork-bar__settings {
+  position: relative;
   margin-right: 6px;
+
+  // Cuts into the gear at the top left.
+  .fork-update-dot {
+    --dot-ring: var(--bar-green);
+    position: absolute;
+    top: 11px;
+    left: 8px;
+  }
 }
 
 .fork-bar__budget {
@@ -90,6 +99,11 @@ $narrow: "(max-width: 980px)"; // number of months moves into the year panel
   &:hover {
     background: rgba(0, 0, 0, 0.12);
   }
+}
+
+// Only where the settings are in the menu of the name (iPhone).
+.fork-bar__name-dot {
+  display: none;
 }
 
 .fork-bar__angle {
@@ -381,6 +395,7 @@ fork-sync-button {
 
 .fork-sync-button {
   position: relative;
+  display: flex; // no line height below the button, else it sits too high
 }
 
 .fork-sync-button__cloud {
@@ -544,6 +559,14 @@ fork-sync-button {
 
   .fork-bar__name {
     min-width: 0;
+  }
+
+  .fork-bar__name-dot {
+    display: flex;
+
+    .fork-update-dot {
+      margin-right: 8px;
+    }
   }
 
   .fork-bar__middle {

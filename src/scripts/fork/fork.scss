@@ -165,7 +165,8 @@
   min-height: 0;
 
   .settings__top,
-  .settings__body {
+  .settings__body,
+  .fork-update-notice {
     max-width: 800px;
     margin: 0 auto;
   }
@@ -194,10 +195,6 @@
 
   .budgets-header__action {
     padding: 0 0.6em;
-  }
-
-  .budgets-header .fork-version__build {
-    display: none;
   }
 }
 
@@ -624,43 +621,6 @@ $fork-outflow-amount: 96px;
   cursor: pointer;
   white-space: nowrap;
   font-size: 0.9rem;
-}
-
-// A newer version is ready (update.js).
-.fork-version__dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: #ffd54a;
-  vertical-align: 1px;
-}
-
-// Top of the changelog dialog. Fixed height, so nothing jumps on a change.
-.fork-update {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 1em;
-}
-
-.fork-update__button {
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  border-radius: 6px;
-  background: mix($primary, black, 65%);
-  color: $white;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.fork-version__build {
-  font-size: 0.8em;
-  opacity: 0.8;
 }
 
 // Changelog dialog: about as wide as the budget list on the overview.

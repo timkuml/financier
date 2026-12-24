@@ -15,6 +15,7 @@
       ng-click="menu.toggle()"
       aria-expanded="{{menu.open}}"
     >
+      <fork-update-dot class="fork-bar__name-dot"></fork-update-dot>
       <span>{{dbCtrl.budgetRecord.name}}</span>
       <i class="fa fa-angle-down fork-bar__angle"></i>
     </button>
@@ -23,6 +24,17 @@
       ng-if="menu.open"
       ng-click="menu.close()"
     >
+      <div class="fork-bar__phone-only" ng-if="update.state === 'ready'">
+        <button
+          type="button"
+          class="fork-panel__item fork-panel__item--update"
+          ng-click="update.reload()"
+        >
+          <i class="fa fa-fw"><fork-update-dot></fork-update-dot></i>
+          {{'FORK_UPDATE_LOAD' | translate}}
+        </button>
+        <hr />
+      </div>
       <button type="button" class="fork-panel__item" ui-sref="user.budget">
         <i class="fa fa-fw fa-home"></i> {{'FORK_BAR_ALL_BUDGETS' | translate}}
       </button>
@@ -65,5 +77,6 @@
     title="{{'SETTINGS' | translate}}"
   >
     <i class="fa fa-cog"></i>
+    <fork-update-dot></fork-update-dot>
   </button>
 </div>

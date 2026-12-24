@@ -4,6 +4,7 @@
 const en = {
   FORK_UPDATE_READY: "New version available",
   FORK_UPDATE_LOAD: "Load new version",
+  FORK_UPDATE_NOW: "Load now",
   FORK_UPDATE_CHECKING: "Checking for a new version…",
   FORK_UPDATE_LOADING: "Downloading the new version…",
   FORK_UPDATE_LATEST: "You have the latest version",
@@ -256,6 +257,7 @@ const en = {
 const de = {
   FORK_UPDATE_READY: "Neue Version verfügbar",
   FORK_UPDATE_LOAD: "Neue Version laden",
+  FORK_UPDATE_NOW: "Jetzt laden",
   FORK_UPDATE_CHECKING: "Suche nach neuer Version …",
   FORK_UPDATE_LOADING: "Neue Version wird heruntergeladen …",
   FORK_UPDATE_LATEST: "Du hast die neueste Version",

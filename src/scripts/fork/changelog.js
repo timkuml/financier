@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.115",
+    date: "2026-12-24 19:40",
+    changes: [
+      "Neue Version: Ein blauer Punkt zeigt sie jetzt auch im Budget an, am Mac am Zahnrad, am iPhone am Budgetnamen. In den Einstellungen steht dann ganz oben „Jetzt laden“, am iPhone zusätzlich „Neue Version laden“ als erster Eintrag im Menü des Budgetnamens. Geladen wird weiterhin nur, wenn du es antippst.",
+      "Startseite: Oben steht nur noch die Versionsnummer, ohne Datum und Uhrzeit. Der Punkt für eine neue Version ist jetzt blau.",
+      "Kopf am Mac: Die Wolke sitzt wieder mittig.",
+    ],
+  },
+  {
     version: "1.114",
     date: "2026-12-24 18:25",
     changes: [

@@ -1,4 +1,4 @@
-// Version label ("v1.23 · 16.12.26 - 18:20") in the header of the budget
+// Version label ("v1.23") in the header of the budget
 // overview (start screen). Clicking it opens the fork changelog, so it is easy
 // to see whether the latest deploy is running. A dot marks that a newer version
 // is ready, the button to load it is at the top of the changelog (update.js).
@@ -19,7 +19,6 @@ angular
       number: changelog[0].version,
       upstream: VERSION.number,
       hash: FORK_BUILD.hash,
-      buildShort: time.format("DD.MM.YY - HH:mm"),
       buildLong: time.format("DD.MM.YY - HH:mm"),
       changelog: changelog.map((entry) => ({
         ...entry,
@@ -35,10 +34,9 @@ angular
     (forkVersion, forkUpdate, ngDialog, $rootScope, $timeout) => ({
       restrict: "EA",
       scope: {},
-      template: `<span class="fork-version__dot" ng-if="update.state === 'ready'" title="{{ 'FORK_UPDATE_READY' | translate }}"></span>v{{ v.number }} <small class="fork-version__build">· {{ v.buildShort }}</small>`,
+      template: `<fork-update-dot></fork-update-dot> v{{ v.number }}`,
       link(scope, element) {
         scope.v = forkVersion;
-        scope.update = forkUpdate;
         element.addClass("fork-version");
         element.attr("title", "Changelog");
 
