@@ -465,3 +465,42 @@ html.fork-dark .fork-repeat__fields {
     bottom: 7px;
   }
 }
+
+// Page change: like the other pages, in the order of the sidebar. "Geplant"
+// is below Budget and Berichte and above the accounts. Keyframes come from
+// styles/viewTransition.scss (their names say left/right, they move up/down);
+// the settings page has its own rules in fork.scss.
+$planned: ".state-user-app-manager-view-planned";
+$account: ".state-user-app-manager-view-account";
+$settings: ".state-user-app-manager-view-settings";
+
+.view-transition#{$planned} {
+  &.ng-enter {
+    animation: slideInRight 0.5s both ease;
+  }
+
+  &#{$account}-leave.ng-enter,
+  &#{$settings}-leave.ng-enter {
+    animation: slideInLeft 0.5s both ease;
+  }
+
+  &.ng-leave {
+    animation: slideOutRight 0.5s both ease;
+  }
+}
+
+#{$account} + .view-transition#{$planned}.ng-leave {
+  animation: slideOutLeft 0.5s both ease;
+}
+
+@each $report in "netWorth", "heatMap" {
+  $name: ".state-user-app-manager-view-reports-#{$report}";
+
+  #{$planned} + .view-transition#{$name}.ng-leave {
+    animation: slideOutLeft 0.5s both ease;
+  }
+
+  .view-transition#{$name}#{$planned}-leave.ng-enter {
+    animation: slideInLeft 0.5s both ease;
+  }
+}

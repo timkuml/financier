@@ -4,6 +4,7 @@
 
 $bar-height: 48px;
 $phone: "(max-width: 600px)";
+$phone-offset: 82px; // undo, redo and cloud against the menu button
 $narrow: "(max-width: 980px)"; // number of months moves into the year panel
 
 // ---- The bar ----
@@ -434,6 +435,24 @@ fork-sync-button {
   }
 }
 
+// ---- Width of the months (months.js) ----
+.budget__tr {
+  max-width: var(--fork-widest, none);
+}
+
+// The lines above the amount stay inside the box.
+.budget .month-overview__month-list {
+  width: 100%;
+
+  dt {
+    width: 5.2em;
+  }
+
+  dd {
+    margin-left: 5.7em;
+  }
+}
+
 // ---- Fewer columns ----
 @each $column in budget, outflow, balance {
   .fork-months--no-#{$column} .fork-col--#{$column} {
@@ -460,18 +479,6 @@ fork-sync-button {
 .fork-months--two .month-overview__month-total {
   font-size: 1.45em;
   white-space: nowrap;
-}
-
-.fork-months--two .month-overview__month-list {
-  width: 100%;
-
-  dt {
-    width: 5.2em;
-  }
-
-  dd {
-    margin-left: 5.8em;
-  }
 }
 
 // One column: only month and amount fit above it.
@@ -548,7 +555,25 @@ fork-sync-button {
 
   .fork-bar__budget {
     flex: 1 1 0;
+    display: flex;
+    justify-content: center;
     max-width: none;
+
+    // The right side holds more buttons than the left. This evens it out, so
+    // the name sits in the middle of the screen; a long name takes the room.
+    &::before {
+      content: "";
+      flex: 0 1000 $phone-offset;
+    }
+
+    > .fork-panel {
+      left: calc(50% + #{$phone-offset * 0.5});
+      transform: translateX(-50%);
+    }
+  }
+
+  .fork-bar__name {
+    min-width: 0;
   }
 
   .fork-bar__undo {

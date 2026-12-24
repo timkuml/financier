@@ -9,6 +9,10 @@ const THREE_COLUMNS = 205;
 const TWO_COLUMNS = 140;
 const ONE_COLUMN = 68;
 
+// Wider than this a month only pulls its amounts apart.
+const WIDEST_MONTH = 260;
+const GAP = 5; // between two months
+
 const MOST_MONTHS = 12;
 const COUNTS = [1, 2, 3, 4, 6];
 const PHONE_COUNTS = [1, 2, 3];
@@ -36,6 +40,11 @@ export function monthLayout(width, labelWidth, choice) {
   }
 
   return { count, max, columns };
+}
+
+/** Widest the rows of the table may get with that many months (px). */
+export function widestTable(count, labelWidth) {
+  return labelWidth + count * WIDEST_MONTH + (count - 1) * GAP;
 }
 
 /**

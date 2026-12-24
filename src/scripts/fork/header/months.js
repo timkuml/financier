@@ -3,7 +3,8 @@
 // - forkMonths: the choice of this device (localStorage) and what the current
 //   width makes of it
 // - fork-month-columns: on the budget table, replaces upstream's flex-months.
-//   Measures the width and hides columns when the months get narrow
+//   Measures the width, hides columns when the months get narrow and keeps
+//   a few months from filling the whole window (not on the iPhone)
 // - forkMonthName: the month above its columns
 // - <fork-column-switch>: picks the column that stays
 //
@@ -16,6 +17,7 @@ import {
   countOptions,
   monthLayout,
   visibleColumns,
+  widestTable,
 } from "./monthLayout.js";
 
 const COUNT_KEY = "forkMonths.count";
@@ -37,6 +39,7 @@ angular
       count: 1,
       max: 1,
       columns: 3,
+      widest: null,
     };
     let size = null;
 
@@ -46,6 +49,9 @@ angular
           state,
           monthLayout(size.width, size.labelWidth, state.choice),
         );
+        state.widest = isPhone()
+          ? null
+          : widestTable(state.count, size.labelWidth);
         $rootScope.$emit("budget:columns", state.count);
       }
     }
@@ -103,6 +109,16 @@ angular
       observer.observe(table);
       observer.observe(label);
       scope.$on("$destroy", () => observer.disconnect());
+
+      scope.$watch(
+        () => forkMonths.state.widest,
+        (widest) => {
+          table.style.setProperty(
+            "--fork-widest",
+            widest ? `${widest}px` : "none",
+          );
+        },
+      );
 
       scope.$watch(
         () => `${forkMonths.state.columns} ${forkMonths.state.column}`,

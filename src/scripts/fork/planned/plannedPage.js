@@ -1,4 +1,4 @@
-// Page "Geplant" (sidebar, below "Konten"): all planned bookings of the next
+// Page "Geplant" (sidebar, above "Konten"): all planned bookings of the next
 // twelve months, foldable, by month or by category.
 //
 // Upstream hook: the link in src/views/appView.html (<li> with

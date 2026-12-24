@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.112",
+    date: "2026-12-24 16:52",
+    changes: [
+      "Budget am Mac: Ein Monat wird nicht mehr breiter als bei drei Monaten nebeneinander. Bei weniger Monaten bleibt rechts frei. Die Zeilen über dem grünen Betrag bleiben immer im Kasten.",
+      "iPhone: Der Budgetname steht mittig im Kopf.",
+      "„Geplant“ gleitet beim Seitenwechsel herein wie die anderen Seiten.",
+    ],
+  },
+  {
     version: "1.111",
     date: "2026-12-24 15:33",
     changes: [

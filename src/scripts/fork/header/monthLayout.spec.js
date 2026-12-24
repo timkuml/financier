@@ -3,6 +3,7 @@ import {
   monthLayout,
   monthRange,
   visibleColumns,
+  widestTable,
 } from "./monthLayout.js";
 
 describe("month layout", () => {
@@ -28,6 +29,11 @@ describe("month layout", () => {
     expect(monthLayout(382, 160, 6).count).toBe(3);
     expect(monthLayout(5000, 160, 40).count).toBe(12);
     expect(monthLayout(0, 160, null)).toEqual({ count: 1, max: 1, columns: 3 });
+  });
+
+  it("limits the width of a month", () => {
+    expect(widestTable(1, 160)).toBe(420);
+    expect(widestTable(3, 160)).toBe(950);
   });
 
   it("picks the visible columns", () => {
