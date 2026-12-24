@@ -91,12 +91,12 @@
       role="switch"
       aria-checked="{{done.showing}}"
     >
-      {{(doneCount() === 1 ? 'FORK_VIEW_DONE_ONE' : 'FORK_VIEW_DONE') |
-      translate : {count: doneCount()} }}
       <i
         class="fork-view-menu__toggle"
         ng-class="{'fork-view-menu__toggle--on': done.showing}"
       ></i>
+      {{(doneCount() === 1 ? 'FORK_VIEW_DONE_ONE' : 'FORK_VIEW_DONE') |
+      translate : {count: doneCount()} }}
     </button>
 
     <div ng-if="!forkBudgetView.byAccount">

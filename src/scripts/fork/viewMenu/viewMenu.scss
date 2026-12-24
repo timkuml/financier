@@ -187,7 +187,7 @@ html.fork-dark .fork-view-menu__button--filtered {
 .fork-view-menu__row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   min-height: 40px;
   padding: 0;
@@ -198,13 +198,12 @@ html.fork-dark .fork-view-menu__button--filtered {
 }
 
 .fork-view-menu__row--add {
-  justify-content: flex-start;
-  gap: 8px;
   color: var(--panel-green);
 }
 
 .fork-view-menu__toggle {
   position: relative;
+  flex: none;
   width: 36px;
   height: 22px;
   border-radius: 11px;

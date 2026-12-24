@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.123",
+    date: "2026-12-25 00:55",
+    changes: [
+      "Budget: Unter „Ansicht“ steht der Schalter für die erledigten Kategorien jetzt links vor dem Text.",
+    ],
+  },
+  {
     version: "1.122",
     date: "2026-12-25 00:49",
     changes: [
