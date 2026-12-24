@@ -1,26 +1,13 @@
-<div class="budget" flex-months fork-budget-view>
+<div class="budget" fork-month-columns fork-budget-view>
   <div class="budget__table">
     <div class="budget__thead">
-      <div class="budget__tr">
-        <div
-          class="budget__td budget__category-label"
-          resize-categories
-          ng-style="styles"
-        ></div>
-        <div class="budget__td" colspan="{{budgetCtrl.showMonths * 3}}">
-          <month-selector
-            ng-model="dbCtrl.currentMonth"
-            show-months="budgetCtrl.showMonths"
-          ></month-selector>
-        </div>
-      </div>
       <div class="budget__tr month-overview__row">
         <div
           class="budget__th budget__category-label"
           resize-categories
           ng-style="styles"
         >
-          <fork-sync-status></fork-sync-status>
+          <fork-column-switch></fork-column-switch>
         </div>
         <div
           class="budget__th month-overview__month-overview"
@@ -46,7 +33,7 @@
               class="fa fa-angle-down fork-month-toggle__arrow"
               ng-class="{'fork-month-toggle__arrow--closed': dbCtrl.collapsed.monthOverview}"
             ></i>
-            {{month.date | date: 'MMMM yyyy'}}
+            {{month.date | forkMonthName}}
           </div>
           <div collapse="dbCtrl.collapsed.monthOverview">
             <dl class="month-overview__month-list">
@@ -146,7 +133,7 @@
           </div>
         </div>
         <div
-          class="budget__th budget__month-row month-overview__cell-head"
+          class="budget__th budget__month-row month-overview__cell-head fork-col--budget"
           ng-repeat-start="month in dbCtrl.months | limitTo : budgetCtrl.showMonths track by $index"
         >
           {{'BUDGETED' | translate}}
@@ -156,7 +143,9 @@
             dbCtrl.currencyDigits}}
           </div>
         </div>
-        <div class="budget__th budget__month-row month-overview__cell-head">
+        <div
+          class="budget__th budget__month-row month-overview__cell-head fork-col--outflow"
+        >
           {{'OUTFLOWS' | translate}}
           <div>
             {{month.cache.totalOutflow | intCurrency : true :
@@ -165,7 +154,7 @@
           </div>
         </div>
         <div
-          class="budget__th budget__month-row month-overview__cell-head"
+          class="budget__th budget__month-row month-overview__cell-head fork-col--balance"
           ng-class="{'budget__month-end': !$last}"
           ng-repeat-end
         >
@@ -219,7 +208,7 @@
             </div>
           </div>
           <div
-            class="budget__td budget__month-row month-body__cell-head"
+            class="budget__td budget__month-row month-body__cell-head fork-col--budget"
             ng-repeat-start="month in dbCtrl.months | limitTo : budgetCtrl.showMonths track by $index"
             ng-controller="masterCategoryCtrl as masterCategoryCtrl"
           >
@@ -227,14 +216,14 @@
             dbCtrl.currencyDigits | currency : '' : dbCtrl.currencyDigits}}
           </div>
           <div
-            class="budget__td budget__month-row month-body__cell-head"
+            class="budget__td budget__month-row month-body__cell-head fork-col--outflow"
             ng-controller="masterCategoryCtrl as masterCategoryCtrl"
           >
             {{(masterCategoryCtrl.outflow || 0) | intCurrency : true :
             dbCtrl.currencyDigits | currency : '' : dbCtrl.currencyDigits}}
           </div>
           <div
-            class="budget__td budget__month-row month-body__cell-head"
+            class="budget__td budget__month-row month-body__cell-head fork-col--balance"
             ng-class="{'budget__month-end': !$last}"
             ng-controller="masterCategoryCtrl as masterCategoryCtrl"
             ng-repeat-end
@@ -290,7 +279,7 @@
               </div>
             </div>
             <div
-              class="budget__td budget__month-row month-body__cell-head budget__month-cell--input"
+              class="budget__td budget__month-row month-body__cell-head budget__month-cell--input fork-col--budget"
               ng-repeat-start="month in dbCtrl.months | limitTo : budgetCtrl.showMonths track by $index"
             >
               <input
@@ -326,7 +315,7 @@
               ></i>
             </div>
             <div
-              class="budget__td budget__month-row month-body__cell-head budget__month-cell--display"
+              class="budget__td budget__month-row month-body__cell-head budget__month-cell--display fork-col--outflow"
               outflow-helper
               outflow-date="month.date"
               outflow-category="category.name"
@@ -346,7 +335,7 @@
               >
             </div>
             <div
-              class="budget__td budget__month-row month-body__cell-head budget__month-cell--display"
+              class="budget__td budget__month-row month-body__cell-head budget__month-cell--display fork-col--balance"
               ng-class="{'budget__month-end': !$last,
                             'budget__month-row--zero': !month.categoryCache[category.id].balance,
                             'budget__month-row--none': !month.categoryCache[category.id].balance && !month.categoryCache[category.id].outflow && !month.categoryCache[category.id].outflowCount && !month.categories[category.id].budget}"

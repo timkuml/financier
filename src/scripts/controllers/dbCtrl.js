@@ -33,6 +33,7 @@ angular
       $filter,
       backup,
       forkLock,
+      forkMonths,
       forkPlanned,
     ) {
       const that = this;
@@ -366,9 +367,9 @@ angular
         return payee;
       };
 
-      $scope.$watch(
-        () => this.currentMonth,
-        (currentMonth) => {
+      $scope.$watchCollection(
+        () => [this.currentMonth, forkMonths.state.count],
+        ([currentMonth]) => {
           if (angular.isDefined(currentMonth)) {
             this.months = getView(
               currentMonth.toDate ? currentMonth.toDate() : currentMonth,
@@ -462,14 +463,15 @@ angular
       function getView(date) {
         // Make sure that we have the months
         manager.getMonth(date);
-        const dateUntil = moment(date).add(5, "months").toDate();
+        const count = Math.max(5, forkMonths.state.count);
+        const dateUntil = moment(date).add(count, "months").toDate();
         manager.getMonth(dateUntil);
 
         const dateId = Month.createID(date);
 
         for (let i = manager.months.length - 1; i >= 0; i--) {
           if (manager.months[i].date === dateId) {
-            return manager.months.slice(i, i + 5);
+            return manager.months.slice(i, i + count);
           }
         }
         throw new Error("Could not find base month in database!");

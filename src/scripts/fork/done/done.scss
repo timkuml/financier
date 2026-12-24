@@ -5,15 +5,14 @@
   display: none !important;
 }
 
-// The free field left of the months, from top to bottom: sync cloud, switch
+// The free field left of the months, from top to bottom: column
+// switch (many months, header/header.scss), switch
 // Kategorien/Konten, button "6 sind erledigt". The switch and the button hang
 // on the bottom edge; the room of the button stays free when nothing is done,
 // so nothing jumps.
-$month-selector: 32px; // row with the months, its left cell is empty
 $button: 26px;
 $switch: 24px;
 $gap: 5px;
-$strip: 40px; // yellow column header strip, the cell that holds both
 
 .budget__categories-label {
   top: auto;
@@ -48,16 +47,6 @@ $strip: 40px; // yellow column header strip, the cell that holds both
     flex: 0 0 100%;
     height: $button;
   }
-}
-
-// The cloud: centered between the top edge and the switch.
-.budget__category-label fork-sync-status {
-  position: absolute;
-  top: -$month-selector;
-  right: 0;
-  bottom: $button + $switch + 2 * $gap - $strip;
-  left: 0;
-  height: auto;
 }
 
 .fork-done-toggle {

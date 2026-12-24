@@ -10,6 +10,7 @@
         ng-class="{'app-view__accounts-angle--collapsed': isCollapsed(group)}"
       ></i>
       {{group.name}}
+      <fork-add-account place="{{group.id}}"></fork-add-account>
     </span>
     <span class="app-view__accounts-value"
       >{{dbCtrl.totalAccountsBalance(group.accounts) | intCurrency : true :

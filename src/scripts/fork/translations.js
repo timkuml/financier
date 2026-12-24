@@ -47,7 +47,6 @@ const en = {
   FORK_ADD_ACCOUNT: "Account",
   FORK_ADD_ACCOUNT_TITLE: "Add account",
   FORK_HOME: "Budget overview",
-  FORK_EXPORT_MENU: "Export & backup",
   FORK_SYNC_SETUP_HINT: "Sync is not set up yet",
   FORK_RECONCILE: "Reconcile",
   FORK_CHANGELOG: "Changelog",
@@ -183,7 +182,7 @@ const en = {
   FORK_BACKUP_LAST_SERVER: "Last server backup",
   FORK_BACKUP_EXPORT: "Own JSON export",
   FORK_BACKUP_EXPORT_HINT:
-    "An independent copy outside the server, via “Export” in the sidebar. Recommended now and then, e.g. once a month.",
+    "An independent copy outside the server, via “Download backup” in the menu of the budget name. Recommended now and then, e.g. once a month.",
   FORK_BACKUP_IMPORT_HINT:
     "To read a file back in: start page → “+” tile → “Restore budget from file”. This always creates a new budget and never overwrites one.",
   FORK_BACKUP_PLAIN: "not encrypted",
@@ -303,7 +302,6 @@ const de = {
   FORK_ADD_ACCOUNT: "Konto",
   FORK_ADD_ACCOUNT_TITLE: "Konto hinzufügen",
   FORK_HOME: "Budget-Übersicht",
-  FORK_EXPORT_MENU: "Export & Backup",
   FORK_SYNC_SETUP_HINT: "Sync ist noch nicht eingerichtet",
   FORK_RECONCILE: "Abgleich",
   FORK_CHANGELOG: "Änderungsprotokoll",
@@ -442,7 +440,7 @@ const de = {
   FORK_BACKUP_LAST_SERVER: "Letzte Server-Sicherung",
   FORK_BACKUP_EXPORT: "Eigener JSON-Export",
   FORK_BACKUP_EXPORT_HINT:
-    "Eine unabhängige Kopie außerhalb des Servers, über „Exportieren“ in der Seitenleiste. Empfehlenswert ab und zu, z. B. einmal im Monat.",
+    "Eine unabhängige Kopie außerhalb des Servers, über „Sicherung herunterladen“ im Menü am Budgetnamen. Empfehlenswert ab und zu, z. B. einmal im Monat.",
   FORK_BACKUP_IMPORT_HINT:
     "Eine Datei wieder einlesen: Startseite → Kachel „+“ → „Budget aus einer Datei wiederherstellen“. Dabei entsteht immer ein neues Budget, es wird keins überschrieben.",
   FORK_BACKUP_PLAIN: "unverschlüsselt",

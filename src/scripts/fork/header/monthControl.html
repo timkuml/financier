@@ -1,0 +1,62 @@
+<div class="fork-range">
+  <button
+    type="button"
+    class="fork-range__step"
+    ng-click="step(-1)"
+    title="{{'PREVIOUS' | translate}}"
+  >
+    <i class="fa fa-angle-left"></i>
+  </button>
+  <button
+    type="button"
+    class="fork-range__label"
+    ng-click="toggle()"
+    aria-expanded="{{panel.open}}"
+  >
+    <span>{{label()}}</span> <i class="fa fa-angle-down fork-bar__angle"></i>
+  </button>
+  <button
+    type="button"
+    class="fork-range__step"
+    ng-click="step(1)"
+    title="{{'NEXT' | translate}}"
+  >
+    <i class="fa fa-angle-right"></i>
+  </button>
+
+  <div class="fork-panel fork-year" ng-if="panel.open">
+    <div class="fork-year__head">
+      <button
+        type="button"
+        ng-click="turn(-1)"
+        title="{{'PREVIOUS' | translate}}"
+      >
+        <i class="fa fa-angle-left"></i>
+      </button>
+      <span>{{year}}</span>
+      <button type="button" ng-click="turn(1)" title="{{'NEXT' | translate}}">
+        <i class="fa fa-angle-right"></i>
+      </button>
+    </div>
+    <div class="fork-year__months">
+      <button
+        type="button"
+        class="fork-year__month"
+        ng-repeat="cell in cells track by cell.id"
+        data-index="{{$index}}"
+        ng-class="look(cell)"
+        ng-click="pick(cell)"
+      >
+        {{cell.name}}
+      </button>
+    </div>
+    <p class="fork-year__hint">{{'FORK_MONTHS_HINT' | translate}}</p>
+    <div class="fork-year__foot">
+      <button type="button" class="fork-year__today" ng-click="today()">
+        {{'FORK_MONTHS_TODAY' | translate}}
+      </button>
+      <fork-month-count class="fork-count fork-count--panel"></fork-month-count>
+    </div>
+  </div>
+</div>
+<fork-month-count class="fork-count fork-count--bar"></fork-month-count>

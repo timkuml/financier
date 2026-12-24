@@ -1,0 +1,624 @@
+// Header of a budget (appHeader.js), its panels, and the columns of the
+// budget table that go when many months are shown (months.js).
+@import "../../../styles/core/variables";
+
+$bar-height: 48px;
+$phone: "(max-width: 600px)";
+$narrow: "(max-width: 980px)"; // number of months moves into the year panel
+
+// ---- The bar ----
+.fork-bar {
+  --bar-green: #{$primary};
+  --bar-inset: rgba(0, 0, 0, 0.14);
+
+  position: relative;
+  z-index: 20; // panels hang over the page
+  display: flex;
+  align-items: center;
+  height: $bar-height;
+  background: var(--bar-green);
+  color: $white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  font-weight: 300;
+  user-select: none;
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.fork-bar__button {
+  flex: none;
+  width: 42px;
+  height: $bar-height - 1px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+
+  .fa {
+    font-size: 20px;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.12);
+  }
+}
+
+.fork-bar__menu {
+  width: 48px;
+}
+
+.fork-bar__settings {
+  margin-right: 6px;
+}
+
+.fork-bar__budget {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 90px;
+  max-width: 260px;
+}
+
+.fork-bar__name {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  height: $bar-height - 1px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+
+  span {
+    overflow: hidden;
+    font-size: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.12);
+  }
+}
+
+.fork-bar__angle {
+  margin-left: 6px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.fork-bar__undo {
+  flex: none;
+  display: flex;
+  margin-left: 12px;
+}
+
+.fork-bar__middle {
+  flex: 1;
+  min-width: 0;
+}
+
+.fork-bar .fork-bar__phone-only {
+  display: none;
+}
+
+// ---- Months in the bar ----
+fork-month-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.fork-range {
+  position: relative;
+  display: flex;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--bar-inset);
+}
+
+.fork-range__step,
+.fork-range__label {
+  padding: 0 13px;
+  border: 0;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+.fork-range__step {
+  border-radius: 6px;
+  font-size: 18px;
+}
+
+.fork-bar .fork-range__label {
+  border: solid rgba(255, 255, 255, 0.18);
+  border-width: 0 1px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.fork-count {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.fork-count__label {
+  padding: 0 4px 0 10px;
+  font-size: 13px;
+}
+
+.fork-count__button {
+  min-width: 30px;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+
+  &:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.fork-count--bar {
+  background: var(--bar-inset);
+
+  .fork-count__button--on,
+  .fork-count__button--on:hover:not(:disabled) {
+    background: $white;
+    color: #3f6f28;
+    font-weight: 700;
+  }
+
+  @media #{$narrow} {
+    display: none;
+  }
+}
+
+.fork-count--panel {
+  display: none;
+  background: var(--panel-raised);
+
+  .fork-count__button--on,
+  .fork-count__button--on:hover:not(:disabled) {
+    background: $dark-primary;
+    color: $white;
+  }
+
+  .fork-count__button {
+    min-width: 28px;
+    padding: 0 6px;
+  }
+
+  @media #{$narrow} {
+    display: flex;
+  }
+}
+
+// ---- Panels below a button ----
+.fork-panel {
+  --panel-paper: #{$white};
+  --panel-ink: #333;
+  --panel-muted: #777;
+  --panel-line: #e4e4e4;
+  --panel-raised: #eee;
+  --panel-green: #{$dark-primary};
+  --panel-range: #dcefd0;
+
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--panel-paper);
+  color: var(--panel-ink);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.fork-panel--menu {
+  min-width: 230px;
+  padding: 6px 0;
+
+  hr {
+    margin: 5px 0;
+    border: 0;
+    border-top: 1px solid var(--panel-line);
+  }
+}
+
+.fork-panel__item {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+
+  .fa {
+    margin-right: 8px;
+    color: var(--panel-green);
+  }
+
+  &:hover {
+    background: var(--panel-raised);
+  }
+}
+
+// ---- The year ----
+.fork-year {
+  width: 310px;
+  padding: 12px 14px 14px;
+
+  @media #{$narrow} {
+    width: 360px;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+}
+
+.fork-year__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 18px;
+
+  button {
+    padding: 6px 16px;
+    color: var(--panel-green);
+  }
+}
+
+.fork-year__months {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 6px;
+  touch-action: none; // drawing over the months, no scrolling
+}
+
+.fork-year .fork-year__month {
+  position: relative;
+  height: 38px;
+  padding: 0;
+
+  &:hover {
+    background: var(--panel-raised);
+  }
+
+  &.fork-year__month--in {
+    background: var(--panel-range);
+  }
+
+  &.fork-year__month--first,
+  &.fork-year__month--last {
+    background: $dark-primary;
+    color: $white;
+  }
+
+  &.fork-year__month--first {
+    border-radius: 6px 0 0 6px;
+  }
+
+  &.fork-year__month--last {
+    border-radius: 0 6px 6px 0;
+  }
+
+  &.fork-year__month--first.fork-year__month--last {
+    border-radius: 6px;
+  }
+}
+
+// Same red corner as the current month in the table.
+.fork-year__month--today::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  border-top: 8px solid $danger;
+  border-left: 8px solid transparent;
+}
+
+.fork-year__hint {
+  margin: 10px 0 0;
+  color: var(--panel-muted);
+  font-size: 12.5px;
+}
+
+.fork-year__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fork-year .fork-year__today {
+  padding: 7px 12px;
+  border: 1px solid var(--panel-green);
+  border-radius: 6px;
+  color: var(--panel-green);
+}
+
+// ---- Sync cloud ----
+fork-sync-button {
+  flex: none;
+}
+
+.fork-sync-button {
+  position: relative;
+}
+
+.fork-sync-button__cloud {
+  width: 46px;
+
+  .fork-sync-cloud {
+    display: block;
+    width: 30px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .fork-sync__stop-bar {
+    fill: var(--bar-green);
+  }
+}
+
+// Has to be seen: the last sync did not work.
+.fork-sync-button__cloud--problem {
+  color: #ffe09a;
+}
+
+.fork-sync-button__panel {
+  right: 6px;
+  left: auto;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 20px));
+  padding: 10px 14px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.fork-sync-button__panel--problem {
+  color: #b05050;
+}
+
+// ---- Sidebar ----
+@media (min-width: 601px) {
+  .fork-sidebar-hidden .app-view__sidebar {
+    display: none;
+  }
+}
+
+.fork-add-account {
+  margin: -4px 0 -4px 4px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.15);
+  }
+}
+
+// ---- Fewer columns ----
+@each $column in budget, outflow, balance {
+  .fork-months--no-#{$column} .fork-col--#{$column} {
+    display: none;
+  }
+}
+
+// The gap between two months hangs on the last column, which may be hidden.
+// Here every month gets it, the last one too, so all rows stay in line.
+.fork-months--two .month-overview__month-overview,
+.fork-months--two .fork-col--outflow,
+.fork-months--two .fork-col--balance,
+.fork-months--one .month-overview__month-overview,
+.fork-months--one .fork-col--budget,
+.fork-months--one .fork-col--outflow,
+.fork-months--one .fork-col--balance {
+  margin-right: 5px;
+}
+
+.fork-months--two .month-overview__month-text {
+  font-size: 1.05em;
+}
+
+.fork-months--two .month-overview__month-total {
+  font-size: 1.45em;
+  white-space: nowrap;
+}
+
+.fork-months--two .month-overview__month-list {
+  width: 100%;
+
+  dt {
+    width: 5.2em;
+  }
+
+  dd {
+    margin-left: 5.8em;
+  }
+}
+
+// One column: only month and amount fit above it.
+.fork-months--one {
+  .month-overview__month-overview {
+    container-type: inline-size; // the amount follows the width
+    padding: 8px 0;
+  }
+
+  .month-overview__month-overview .collapse,
+  .month-overview__month-overview .collapsing,
+  .month-overview__month-total-subtext,
+  .month-overview__month-total > span,
+  .month-overview__quick-budget,
+  .fork-month-toggle__arrow {
+    display: none;
+  }
+
+  .month-overview__month-text {
+    font-size: 1em;
+    pointer-events: none;
+  }
+
+  .month-overview__month-total {
+    margin: 0.2em 0 0;
+    font-size: clamp(12px, 15cqw, 18px);
+    pointer-events: none;
+  }
+}
+
+// Upstream gives that cell a fixed 20px height; let it fill the row.
+.budget__category-label:has(> fork-column-switch) {
+  height: auto;
+  align-self: stretch;
+}
+
+.fork-column-switch {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 12;
+
+  // The head of the table would cut it off. Fixed without a place of its own
+  // it stays right below the button.
+  .fork-panel {
+    position: fixed;
+    top: auto;
+    left: auto;
+    min-width: 0;
+    margin-top: 4px;
+  }
+}
+
+.fork-column-switch__button {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid $primary;
+  border-radius: 6px;
+  background: none;
+  color: $dark-primary;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+// ---- iPhone: months in a row of their own ----
+@media #{$phone} {
+  .fork-bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: $bar-height;
+  }
+
+  .fork-bar__budget {
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  .fork-bar__undo {
+    margin-left: 0;
+  }
+
+  .fork-bar__middle {
+    order: 9;
+    flex: 0 0 100%;
+  }
+
+  fork-month-control {
+    padding: 6px 8px;
+  }
+
+  .fork-range {
+    flex: 1;
+    height: 38px;
+  }
+
+  .fork-range__step {
+    width: 52px;
+  }
+
+  .fork-range__label {
+    flex: 1;
+  }
+
+  .fork-year {
+    width: 100%;
+  }
+
+  .fork-year__hint,
+  .fork-bar__settings {
+    display: none;
+  }
+
+  .fork-bar .fork-bar__phone-only {
+    display: block;
+  }
+
+  .fork-months--one {
+    .month-overview__month-text {
+      font-size: 0.9em;
+    }
+  }
+}
+
+// ---- Dark mode ----
+html.fork-dark {
+  .fork-bar {
+    --bar-green: #1b2219; // $dark-green in darkMode.scss
+    --bar-inset: rgba(255, 255, 255, 0.08);
+  }
+
+  .fork-panel {
+    --panel-paper: #1f2326;
+    --panel-ink: #eef0f1;
+    --panel-muted: #9aa3a8;
+    --panel-line: #2f3539;
+    --panel-raised: #2a2f33;
+    --panel-green: #9ccb80;
+    --panel-range: #2c4420;
+  }
+
+  .fork-sync-button__panel--problem {
+    color: #ffb3ae;
+  }
+
+  .fork-column-switch__button {
+    color: #9ccb80;
+  }
+}

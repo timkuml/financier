@@ -3,15 +3,10 @@
     <staging-warning></staging-warning>
     <apply-update></apply-update>
 
-    <h1 class="app-view__title">
-      <span class="fork-home-link" ui-sref="user.budget">F</span>
-      <a>{{dbCtrl.budgetRecord.name}}</a>
-      <fork-undo direction="undo"></fork-undo>
-      <fork-undo direction="redo"></fork-undo>
-      <span ng-click="sidebarOpen = !sidebarOpen"
-        ><i class="fa fa-bars"></i
-      ></span>
-    </h1>
+    <fork-app-header
+      db-ctrl="dbCtrl"
+      sidebar-open="sidebarOpen"
+    ></fork-app-header>
   </div>
 
   <div class="app-view__main">
@@ -22,13 +17,6 @@
       r-flex="true"
       r-width="dbCtrl.sidebarInitialWidth"
     >
-      <h1 class="app-view__title">
-        <span class="fork-home-link" ui-sref="user.budget">F</span>
-        <a>{{dbCtrl.budgetRecord.name}}</a>
-        <fork-undo direction="undo"></fork-undo>
-        <fork-undo direction="redo"></fork-undo>
-      </h1>
-
       <div class="app-view__sidebar-main">
         <ul class="app-view__links">
           <li class="app-view__link" ui-sref-active="app-view__link--active">
@@ -90,6 +78,7 @@
                   ng-class="{'app-view__accounts-angle--collapsed': dbCtrl.collapsed.onBudgetAccounts}"
                 ></i>
                 {{'ON_BUDGET' | translate}}
+                <fork-add-account place="on"></fork-add-account>
               </span>
               <span class="app-view__accounts-value"
                 >{{dbCtrl.totalAccountsBalance(dbCtrl.forkOnBudgetAccounts) |
@@ -138,6 +127,7 @@
                   ng-class="{'app-view__accounts-angle--collapsed': dbCtrl.collapsed.offBudgetAccounts}"
                 ></i>
                 {{'OFF_BUDGET' | translate}}
+                <fork-add-account place="off"></fork-add-account>
               </span>
               <span class="app-view__accounts-value"
                 >{{dbCtrl.totalAccountsBalance(dbCtrl.forkOffBudgetAccounts) |
@@ -222,42 +212,7 @@
             </ul>
           </div>
 
-          <div class="fork-sidebar-tools">
-            <button
-              type="button"
-              class="fork-sidebar-tools__button"
-              ng-click="dbCtrl.createAccount()"
-              title="{{'FORK_ADD_ACCOUNT_TITLE' | translate}}"
-            >
-              <i class="fa fa-plus"></i>
-            </button>
-            <button
-              type="button"
-              class="fork-sidebar-tools__button"
-              ui-sref="user.budget"
-              title="{{'FORK_HOME' | translate}}"
-            >
-              <i class="fa fa-home"></i>
-            </button>
-            <button
-              type="button"
-              class="fork-sidebar-tools__button"
-              budget-options
-              on-export="dbCtrl.export()"
-              on-backup="dbCtrl.backup()"
-              title="{{'FORK_EXPORT_MENU' | translate}}"
-            >
-              <i class="fa fa-share-square-o"></i>
-            </button>
-            <button
-              type="button"
-              class="fork-sidebar-tools__button"
-              ui-sref="user.app.manager.view.settings"
-              title="{{'SETTINGS' | translate}}"
-            >
-              <i class="fa fa-cog"></i>
-            </button>
-          </div>
+          <fork-add-account place="none"></fork-add-account>
         </div>
       </div>
 

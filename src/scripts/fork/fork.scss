@@ -261,32 +261,6 @@
   color: $dark-primary;
 }
 
-// Sidebar bottom: add account, home, export/backup menu, settings.
-.fork-sidebar-tools {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25em;
-  margin: 0.35em 0.5em 0;
-}
-
-.fork-sidebar-tools__button {
-  background: none;
-  border: 0;
-  padding: 0.3em 0.5em;
-  color: inherit;
-  font-size: 1.1em;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.85;
-  border-radius: 4px;
-
-  &:hover,
-  &.drop-enabled {
-    opacity: 1;
-    background-color: rgba(0, 0, 0, 0.1);
-  }
-}
-
 // Start page: "Deine Budgets" with the tiles centered in the free space,
 // with some room to the screen edge on the iPhone.
 .budgets {
@@ -926,60 +900,6 @@ fork-budget-view-switch {
 
 // ---------------------------------------------------------------- Sync
 
-// Status circle in the free field above the Kategorien/Konten switch.
-// Upstream gives that cell a fixed 20px height; let it fill the row instead.
-.budget__category-label:has(> fork-sync-status) {
-  height: auto;
-  align-self: stretch;
-}
-
-.budget__category-label fork-sync-status {
-  display: flex;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-}
-
-.fork-sync {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  // room for the two text lines; the text itself is positioned absolutely,
-  // so the circle never moves when the text changes (e.g. while syncing)
-  padding: 0.4em 0 2.6em;
-}
-
-.fork-sync__circle {
-  width: 40%;
-  max-width: 5.2em;
-  min-width: 2.4em;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  color: #d2d2d2;
-  line-height: 0;
-  outline: none;
-  transition: color 0.2s;
-
-  fork-sync-cloud {
-    display: block;
-  }
-
-  svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  &:hover,
-  &:focus-visible {
-    color: #b4b4b4;
-  }
-}
-
 .fork-sync__cloud {
   fill: none;
   stroke: currentColor;
@@ -1015,35 +935,6 @@ fork-budget-view-switch {
 
 .fork-sync__stop-bar {
   fill: #fff;
-}
-
-.fork-sync__circle--error,
-.fork-sync__circle--needsKey {
-  color: #dcbcbc;
-
-  &:hover {
-    color: #c9a0a0;
-  }
-}
-
-.fork-sync__text {
-  position: absolute;
-  top: calc(100% - 2.9em);
-  left: 2.5%;
-  right: 2.5%;
-  color: #b4b4b4;
-  font-size: 0.8em;
-  text-align: center;
-  line-height: 1.25;
-  white-space: normal;
-}
-
-.budget__category-label .fork-sync__text {
-  padding-left: 0;
-}
-
-.fork-sync__text--problem {
-  color: #c09a9a;
 }
 
 // Settings page
@@ -1093,7 +984,7 @@ fork-budget-view-switch {
 .fork-sync-link {
   cursor: pointer;
 
-  // Same cloud as above the Kategorien/Konten switch, in the header color.
+  // Same cloud as in the header of a budget.
   fork-sync-cloud {
     display: inline-block;
     vertical-align: middle;
@@ -1117,12 +1008,6 @@ fork-budget-view-switch {
   max-width: 95vw;
   max-height: 90vh;
   overflow-y: auto;
-}
-
-// The "F" left of the budget name leads back to the budget overview (the
-// name itself no longer does, src/views/appView.html).
-.fork-home-link {
-  cursor: pointer;
 }
 
 // Account view: a little more room above and below the action row

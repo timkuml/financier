@@ -123,9 +123,9 @@ test("creates a budget, adds an account with math input, and renders Net Worth C
   await page.locator("form[name='createBudgetForm'] button.primary").click();
 
   await expect(page).toHaveURL(/\/budget$/);
-  await expect(
-    page.locator(".app-view__sidebar .app-view__title"),
-  ).toContainText("Playwright Budget");
+  await expect(page.locator(".fork-bar__name")).toContainText(
+    "Playwright Budget",
+  );
 
   // Add an on-budget account using arithmetic expression in on-update (evaluateMath)
   await page.locator(".app-view__add-account").click();

@@ -1,0 +1,69 @@
+<div class="fork-bar">
+  <button
+    type="button"
+    class="fork-bar__button fork-bar__menu"
+    ng-click="toggleSidebar()"
+    title="{{'FORK_BAR_SIDEBAR' | translate}}"
+  >
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <div class="fork-bar__budget">
+    <button
+      type="button"
+      class="fork-bar__name"
+      ng-click="menu.toggle()"
+      aria-expanded="{{menu.open}}"
+    >
+      <span>{{dbCtrl.budgetRecord.name}}</span>
+      <i class="fa fa-angle-down fork-bar__angle"></i>
+    </button>
+    <div
+      class="fork-panel fork-panel--menu"
+      ng-if="menu.open"
+      ng-click="menu.close()"
+    >
+      <button type="button" class="fork-panel__item" ui-sref="user.budget">
+        <i class="fa fa-fw fa-home"></i> {{'FORK_BAR_ALL_BUDGETS' | translate}}
+      </button>
+      <hr />
+      <button type="button" class="fork-panel__item" ng-click="dbCtrl.export()">
+        <i class="fa fa-fw fa-table"></i> {{'FORK_BAR_EXPORT' | translate}}
+      </button>
+      <button type="button" class="fork-panel__item" ng-click="dbCtrl.backup()">
+        <i class="fa fa-fw fa-download"></i> {{'FORK_BAR_BACKUP' | translate}}
+      </button>
+      <hr class="fork-bar__phone-only" />
+      <button
+        type="button"
+        class="fork-panel__item fork-bar__phone-only"
+        ui-sref="user.app.manager.view.settings"
+      >
+        <i class="fa fa-fw fa-cog"></i> {{'SETTINGS' | translate}}
+      </button>
+    </div>
+  </div>
+
+  <div class="fork-bar__undo">
+    <fork-undo direction="undo"></fork-undo>
+    <fork-undo direction="redo"></fork-undo>
+  </div>
+
+  <div class="fork-bar__middle">
+    <fork-month-control
+      ng-if="onBudgetPage()"
+      db-ctrl="dbCtrl"
+    ></fork-month-control>
+  </div>
+
+  <fork-sync-button></fork-sync-button>
+
+  <button
+    type="button"
+    class="fork-bar__button fork-bar__settings"
+    ui-sref="user.app.manager.view.settings"
+    title="{{'SETTINGS' | translate}}"
+  >
+    <i class="fa fa-cog"></i>
+  </button>
+</div>

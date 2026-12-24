@@ -1,13 +1,12 @@
 // Mobile account sidebar: a tap outside the open sidebar closes it.
 //
 // Upstream only toggles `sidebarOpen` with the menu button in the header
-// (appView.html) and dims the rest with an overlay that does nothing.
+// (header/appHeader.js) and dims the rest with an overlay that does nothing.
 // While the sidebar is open, a touch or click anywhere outside the sidebar
 // and the button closes it by clicking the button (so Angular's own
 // ng-click flips the flag) and is swallowed, so it does not also hit what
 // lies under the overlay. Popovers and dialogs opened from the menu count
-// as inside. The button now sits on the left, see
-// mobileMenu.scss.
+// as inside.
 
 import "./mobileMenu.scss";
 
@@ -17,14 +16,9 @@ const OPEN_CLASS = "app-view--sidebar-open";
 // sideways (mobileMenu.scss).
 const SLIDING_QUERY =
   "(max-width: 600px), (max-height: 500px) and (hover: none) and (pointer: coarse)";
-const isSliding = () => window.matchMedia(SLIDING_QUERY).matches;
+export const isSliding = () => window.matchMedia(SLIDING_QUERY).matches;
 
-const findToggle = () => {
-  const icon = document.querySelector(
-    ".app-view__header .app-view__title .fa-bars",
-  );
-  return icon ? icon.parentElement : null;
-};
+const findToggle = () => document.querySelector(".fork-bar__menu");
 
 let swallowClickUntil = 0;
 

@@ -8,6 +8,19 @@
 
 export default [
   {
+    version: "1.111",
+    date: "2026-12-24 15:33",
+    changes: [
+      "Neuer Kopf: Eine grüne Leiste geht über die ganze Breite, am Mac und am iPhone gleich aufgebaut. Rückgängig, Sync-Wolke und Einstellungen liegen oben. Ein Klick auf den Budgetnamen öffnet ein Menü mit „Alle Budgets“, Export und Sicherung, am iPhone auch mit den Einstellungen. Das F und die Knöpfe unten in der Seitenleiste entfallen.",
+      "Der Knopf ganz links blendet am Mac die Seitenleiste aus und wieder ein. Das Gerät merkt sich das.",
+      "Budget: Oben wählst du, wie viele Monate zu sehen sind: 1, 2, 3, 4, 6 oder „Auto“ (so viele, wie passen). Am iPhone 1 bis 3. Jedes Gerät merkt sich seine Wahl.",
+      "Budget: Ein Klick auf den Zeitraum öffnet das Jahr. Ein Klick auf einen Monat beginnt dort, Ziehen über mehrere zeigt genau diese. „Heute“ springt zurück.",
+      "Wird es eng, zeigt jeder Monat weniger Spalten. Links über den Kategorien wählst du, welche bleibt: Budget, Ausgaben oder Verfügbar.",
+      "Die Sync-Wolke ist jetzt auf jeder Seite des Budgets zu sehen. Ein Klick gleicht ab und zeigt, wann es zuletzt geklappt hat. Bei einem Problem wird sie gelb.",
+      "Neues Konto: Das Plus sitzt in der Seitenleiste neben „Im Budget“.",
+    ],
+  },
+  {
     version: "1.110",
     date: "2026-12-24 14:52",
     changes: [

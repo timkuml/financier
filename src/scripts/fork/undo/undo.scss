@@ -1,26 +1,5 @@
-// Undo and redo arrows on the right of the budget name (forkUndo.js).
+// Undo and redo arrows in the header (forkUndo.js).
 @import "../../../styles/core/variables";
-
-.app-view__title {
-  // The arrows take the room of a long name.
-  > a {
-    min-width: 0;
-    padding: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  fork-undo {
-    flex: none;
-    display: flex;
-  }
-
-  // Distance to the edge, on the iPhone to the "F".
-  fork-undo[direction="redo"] {
-    margin-right: 0.5rem;
-  }
-}
 
 .fork-undo {
   width: 2.6rem;

@@ -7,8 +7,8 @@
 // another device, so the sync carries it on. If a document has changed in the
 // meantime (other device), the step is refused instead of overwriting it.
 //
-// Upstream hook: <fork-undo direction="undo|redo"> left and right of the
-// budget name in src/views/appView.html. Keys: Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z.
+// Upstream hook: <fork-undo direction="undo|redo"> in the header
+// (header/appHeader.html). Keys: Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z.
 //
 // The steps live in memory only: per device, until the app is closed or the
 // budget is left.

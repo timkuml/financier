@@ -22,7 +22,7 @@ angular
 
       this.showMonths = 0;
       $rootScope.$on("budget:columns", (event, months) => {
-        this.showMonths = (months >= 5 ? 5 : months) || 1;
+        this.showMonths = months || 1;
       });
 
       $scope.styles = {}; // for resize-categories directive

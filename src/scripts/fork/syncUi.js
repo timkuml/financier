@@ -1,41 +1,48 @@
 // Sync UI (fork-only):
-// - <fork-sync-status>: the gray cloud in the free field above the
-//   Kategorien/Konten switch in the budget view, with the last sync time below
+// - <fork-sync-button>: the cloud in the header of a budget. A click syncs
+//   and shows below it what is going on and when the last sync was
 // - <fork-sync-settings>: the "Sync" section on the settings page
 // - <fork-sync-cloud>: the cloud symbol, shared by the two above
 // - fork-sync-link: the cloud (no text) in the header of the budget overview, opens the
 //   same settings in a dialog (a new device has no budget yet, so it can't
 //   reach the settings page of a budget)
 
+import { attachPanel } from "./header/panel.js";
 import syncSettingsHtml from "./syncSettings.html?raw";
 
 angular
   .module("financier")
-  .directive("forkSyncStatus", (forkSync) => ({
+  .directive("forkSyncButton", (forkSync) => ({
     restrict: "E",
     scope: {},
     template: `
-      <div class="fork-sync" ng-if="sync.status.configured">
+      <div class="fork-sync-button" ng-if="sync.status.configured">
         <button
           type="button"
-          class="fork-sync__circle fork-sync__circle--{{sync.status.state}}"
+          class="fork-bar__button fork-sync-button__cloud"
+          ng-class="{'fork-sync-button__cloud--problem': sync.broken()}"
           ng-click="sync.click()"
+          aria-expanded="{{sync.panel.open}}"
           title="{{sync.title()}}"
         >
           <fork-sync-cloud></fork-sync-cloud>
         </button>
-        <div class="fork-sync__text" ng-class="{'fork-sync__text--problem': sync.problem()}">
+        <div
+          class="fork-panel fork-sync-button__panel"
+          ng-class="{'fork-sync-button__panel--problem': sync.broken()}"
+          ng-if="sync.panel.open"
+        >
           <div>{{sync.line1()}}</div>
           <div>{{sync.line2()}}</div>
         </div>
       </div>
     `,
     controllerAs: "sync",
-    controller: function ($filter, $translate) {
+    controller: function ($scope, $element, $filter, $translate) {
       this.status = forkSync.status;
+      this.panel = attachPanel($scope, $element[0]);
 
-      this.problem = () =>
-        ["error", "needsKey", "offline"].indexOf(this.status.state) !== -1;
+      this.broken = () => ["error", "needsKey"].includes(this.status.state);
 
       const time = () =>
         this.status.lastSync
@@ -63,15 +70,20 @@ angular
 
       this.line2 = time;
 
-      this.title = () => $translate.instant("FORK_SYNC_NOW");
+      // The reason of a problem without a click, else the last sync.
+      this.title = () =>
+        [this.line1(), this.line2()].filter((line) => line).join(" ");
 
       this.click = () => {
-        forkSync.syncNow();
+        this.panel.toggle();
+        if (this.panel.open) {
+          forkSync.syncNow();
+        }
       };
     },
   }))
   // The sync cloud itself (outline, progress dots, check, pending count,
-  // stop sign). Used in <fork-sync-status> and in fork-sync-link.
+  // stop sign). Used in <fork-sync-button> and in fork-sync-link.
   .directive("forkSyncCloud", (forkSync) => ({
     restrict: "E",
     scope: {},

@@ -15,8 +15,8 @@ $dark-hover: #232a2e;
 $dark-input: #101315;
 $dark-cell-header: #23281f;
 
-// Green bars: the dark green of the striped rows; active entries, the
-// chosen month and the "F" only slightly lighter.
+// Green bars: the dark green of the striped rows; active entries
+// only slightly lighter.
 // Keep $dark-green in sync with DARK_THEME_COLOR in displayPrefs.js.
 $dark-green: #1b2219; // same as $dark-zebra (striped rows)
 $dark-green-bottom: #1b2219;
@@ -38,14 +38,6 @@ html.fork-dark {
     background: linear-gradient($dark-green, $dark-green-bottom);
   }
 
-  .app-view__title {
-    background: $dark-green;
-
-    span {
-      background-color: $dark-green-active;
-    }
-  }
-
   .app-view__link--active,
   .app-view__account--active {
     background-color: $dark-green-active;
@@ -56,28 +48,8 @@ html.fork-dark {
   }
 
   .budgets-header,
-  .account__th,
-  .month-select__control,
-  .month-select__month {
+  .account__th {
     background-color: $dark-green;
-  }
-
-  .month-select__control,
-  .month-select__month {
-    &:hover {
-      background-color: lighten($dark-green, 3%);
-    }
-  }
-
-  .month-select__month--selected {
-    &,
-    &:hover {
-      background-color: $dark-green-active;
-    }
-  }
-
-  .month-select__year {
-    background-color: $dark-green-active;
   }
 
   .ngdialog.ngdialog-theme-default .ngdialog-content {
