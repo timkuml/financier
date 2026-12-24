@@ -93,12 +93,40 @@ html.fork-dark .fork-available__pill--missing {
   stroke: $primary;
 }
 
-.fork-ring--red .fork-ring__part {
-  stroke: #d9302a;
+.fork-category--gone-ring {
+  display: none !important;
+}
+
+// Instead of the rows when the chosen rings leave none (ringFilter.js).
+.fork-ring-empty {
+  padding: 40px 16px;
+  text-align: center;
+
+  button {
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid $primary;
+    border-radius: 6px;
+    background: none;
+    color: $dark-primary;
+    font: inherit;
+    cursor: pointer;
+
+    html.fork-dark & {
+      color: #9ccb80;
+    }
+  }
 }
 
 html.fork-dark .fork-ring__back {
   stroke: #35472c;
+}
+
+// Overdrawn: mostly 0 percent, so the whole ring has to be red.
+.fork-ring--red .fork-ring__back,
+.fork-ring--red .fork-ring__part,
+html.fork-dark .fork-ring--red .fork-ring__back {
+  stroke: #d9302a;
 }
 
 fork-goal-missing {

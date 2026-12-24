@@ -1,10 +1,12 @@
 <button
   type="button"
   class="fork-view-menu__button"
+  ng-class="{'fork-view-menu__button--filtered': isFiltered()}"
   ng-click="panel.toggle()"
   aria-expanded="{{panel.open}}"
+  title="{{(isFiltered() ? 'FORK_VIEW_FILTERED' : 'FORK_VIEW') | translate}}"
 >
-  <i class="fa fa-sliders"></i>
+  <i class="fa" ng-class="isFiltered() ? 'fa-filter' : 'fa-sliders'"></i>
   {{'FORK_VIEW' | translate}}
   <i class="fa fa-angle-down"></i>
 </button>
@@ -46,6 +48,38 @@
         {{columnLabels[column] | translate}}
       </button>
     </div>
+  </div>
+
+  <div class="fork-view-menu__title">{{'FORK_VIEW_RINGS' | translate}}</div>
+  <div class="fork-view-rings">
+    <button
+      type="button"
+      ng-repeat="kind in ringFilter.KINDS track by kind"
+      ng-class="{'fork-view-rings__on': ringFilter.isOn(kind)}"
+      ng-disabled="!ringsPossible()"
+      ng-click="ringFilter.toggle(kind)"
+      aria-pressed="{{ringFilter.isOn(kind)}}"
+      title="{{rings[kind].title | translate}}"
+    >
+      <i class="fork-view-rings__none" ng-if="kind === 'none'"></i>
+      <i
+        class="fork-ring fork-ring--{{rings[kind].color}}"
+        ng-if="kind !== 'none'"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle class="fork-ring__back" cx="8" cy="8" r="5.5" />
+          <circle
+            class="fork-ring__part"
+            cx="8"
+            cy="8"
+            r="5.5"
+            pathLength="100"
+            ng-attr-stroke-dasharray="{{rings[kind].percent}} 200"
+          />
+        </svg>
+      </i>
+      <div>{{rings[kind].label | translate}}</div>
+    </button>
   </div>
 
   <button

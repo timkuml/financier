@@ -35,6 +35,13 @@ fork-view-menu {
   }
 }
 
+// Has to be seen: some rows are missing.
+.fork-view-menu__button--filtered,
+html.fork-dark .fork-view-menu__button--filtered {
+  background: $dark-primary;
+  color: $white;
+}
+
 // The head of the table would cut it off. Fixed without a place of its own
 // it stays right below the button.
 .fork-panel.fork-view-menu__panel {
@@ -72,6 +79,60 @@ fork-view-menu {
   .fork-segments__on {
     background: $dark-primary;
     color: $white;
+  }
+}
+
+// Rings to show: each button on its own, so not like the ones above.
+.fork-view-rings {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+
+  button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 0 4px;
+    border: 1px solid var(--panel-line);
+    border-radius: 6px;
+    background: none;
+    color: var(--panel-muted);
+    font-size: 12.5px;
+    text-align: center;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  .fork-ring,
+  .fork-view-rings__none {
+    margin: 0 auto 3px;
+    opacity: 0.45;
+    cursor: inherit;
+  }
+
+  .fork-view-rings__none {
+    display: block;
+    width: 10px;
+    height: 16px;
+    background: linear-gradient(currentcolor, currentcolor) center / 100% 2px
+      no-repeat;
+  }
+
+  .fork-view-rings__on {
+    border-color: var(--panel-green);
+    background: var(--panel-range);
+    color: var(--panel-ink);
+
+    .fork-ring,
+    .fork-view-rings__none {
+      opacity: 1;
+    }
+
+    .fork-ring--green .fork-ring__back {
+      stroke: rgba(128, 128, 128, 0.35);
+    }
   }
 }
 

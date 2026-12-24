@@ -8,6 +8,14 @@
 
 export default [
   {
+    version: "1.119",
+    date: "2026-12-25 00:10",
+    changes: [
+      "Budget: Unter „Ansicht“ blendest du Kategorien nach ihrem Kreis ein und aus: ohne Kreis, rot, noch offen und voll. Alle Summen zählen weiter alles mit. Ist etwas ausgeblendet, wird der Knopf „Ansicht“ grün. Jedes Gerät merkt sich die Auswahl.",
+      "Budget: Der Kreis einer überzogenen Kategorie ist jetzt ganz rot. Vorher sah er oft leer aus.",
+    ],
+  },
+  {
     version: "1.118",
     date: "2026-12-24 20:27",
     changes: [

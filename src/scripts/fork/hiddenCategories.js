@@ -155,35 +155,42 @@ angular
   }))
 
   // On a group in budget.html: `fork-hidden-group="masterCategory"`.
-  // Not shown if it has categories and all of them are hidden and inactive or
-  // done for this month (done/doneCategories.js).
-  .directive("forkHiddenGroup", (hiddenCategories, forkDone) => ({
-    restrict: "A",
-    link(scope, element, attrs) {
-      scope.$watch(
-        () => {
-          const group = scope.$eval(attrs.forkHiddenGroup);
-          const dbCtrl = scope.dbCtrl;
-          const br = dbCtrl.budgetRecord;
+  // Not shown if it has categories and all of them are hidden and inactive,
+  // done for this month (done/doneCategories.js) or filtered by their goal
+  // ring (goals/ringFilter.js).
+  .directive(
+    "forkHiddenGroup",
+    (hiddenCategories, forkDone, forkRingFilter) => ({
+      restrict: "A",
+      link(scope, element, attrs) {
+        scope.$watch(
+          () => {
+            const group = scope.$eval(attrs.forkHiddenGroup);
+            const dbCtrl = scope.dbCtrl;
+            const br = dbCtrl.budgetRecord;
 
-          if (!group || !group.categories || !group.categories.length) {
-            return false;
-          }
+            const count = scope.budgetCtrl.showMonths;
 
-          const months = dbCtrl.months.slice(0, scope.budgetCtrl.showMonths);
+            if (!group || !group.categories || !group.categories.length) {
+              return forkRingFilter.isEmptyGroupGone(dbCtrl, count);
+            }
 
-          return group.categories.every(
-            (c) =>
-              !hiddenCategories.visible(br, c.id, months) ||
-              forkDone.isGone(dbCtrl, c.id),
-          );
-        },
-        (gone) => {
-          element.toggleClass("fork-category--gone", gone);
-        },
-      );
-    },
-  }))
+            const months = dbCtrl.months.slice(0, count);
+
+            return group.categories.every(
+              (c) =>
+                !hiddenCategories.visible(br, c.id, months) ||
+                forkDone.isGone(dbCtrl, c.id) ||
+                forkRingFilter.isGone(dbCtrl, count, c.id),
+            );
+          },
+          (gone) => {
+            element.toggleClass("fork-category--gone", gone);
+          },
+        );
+      },
+    }),
+  )
 
   // Button in the category's rename popover (next to "Kategorie löschen").
   .directive("forkCategoryHide", (hiddenCategories, $rootScope) => ({

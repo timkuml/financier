@@ -241,9 +241,30 @@ angular
       return months.find((m) => m.date === now) || months[0];
     }
 
+    // Past months have no goals, see info().
+    const hasRings = (dbCtrl, count) =>
+      monthOf(dbCtrl, count).date >= monthStart(monthNumber(today()));
+
+    /**
+     * What the ring of a category shows.
+     * @param {number} count - of the months shown
+     * @returns {?{color: string, percent: number}} null without a ring
+     */
+    function ring(dbCtrl, count, id) {
+      const goal = info(dbCtrl, monthOf(dbCtrl, count), id);
+      return (
+        goal && {
+          color: goal.balance < 0 ? "red" : "green",
+          percent: Math.floor(goal.progress.part * 100),
+        }
+      );
+    }
+
     return {
       get,
       info,
+      ring,
+      hasRings,
       path,
       catchUp,
       monthOf,
@@ -284,10 +305,12 @@ angular
 
       scope.$watch(
         () => {
-          const info = forkGoals.info(scope.dbCtrl, month(), scope.category.id);
-          return info
-            ? `${info.balance < 0 ? "red" : "green"} ${Math.floor(info.progress.part * 100)}`
-            : "";
+          const ring = forkGoals.ring(
+            scope.dbCtrl,
+            scope.budgetCtrl.showMonths,
+            scope.category.id,
+          );
+          return ring ? `${ring.color} ${ring.percent}` : "";
         },
         (text) => {
           const [color, dash] = text.split(" ");

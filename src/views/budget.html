@@ -1,4 +1,4 @@
-<div class="budget" fork-month-columns fork-budget-view>
+<div class="budget" fork-month-columns fork-budget-view fork-ring-filter>
   <div class="budget__table">
     <div class="budget__thead">
       <div class="budget__tr month-overview__row">
@@ -157,6 +157,7 @@
         </div>
       </div>
     </div>
+    <fork-ring-empty></fork-ring-empty>
     <div
       class="budget__tbody overflowable"
       ng-sortable="masterCategorySortable"
@@ -192,7 +193,7 @@
               </div>
               <div
                 class="budget__add-category"
-                add-category="budgetCtrl.addCategory(name, masterCategory)"
+                add-category="budgetCtrl.addCategory(name, masterCategory); forkRingFilter.show('none')"
                 add-label="{{'ADD_CATEGORY' | translate}}"
               ></div>
             </div>
@@ -238,6 +239,7 @@
             ng-class="{'budget__month-row--last': $last}"
             fork-hidden-category="category.id"
             fork-done-category="category"
+            fork-ring-category="category.id"
           >
             <div
               class="budget__td budget__month-row budget__category-label"
