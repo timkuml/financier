@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.122",
+    date: "2026-12-25 00:49",
+    changes: [
+      "Budget: Das Fenster von „Ansicht“ wächst jetzt weich aus dem Knopf heraus und schrumpft beim Schließen wieder hinein. Die harte Kante beim Ausfahren ist weg, der Schatten blendet mit ein und aus.",
+    ],
+  },
+  {
     version: "1.121",
     date: "2026-12-25 00:35",
     changes: [

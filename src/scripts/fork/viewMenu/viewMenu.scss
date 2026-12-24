@@ -64,30 +64,41 @@ html.fork-dark .fork-view-menu__button--filtered {
   font-size: 14px;
 }
 
-// Slides out of the button and back into it. The clip moves along, so
-// nothing shows left of the button's edge; -40px leaves room for the shadow.
+// Grows out of the arrow in the button and shrinks back into it. Fades as a
+// whole, so the shadow comes and goes with it and there is no cut edge.
 .fork-view-menu__place > .fork-view-menu__panel {
-  &.ng-enter,
-  &.ng-leave {
-    transition:
-      transform 200ms ease-out,
-      clip-path 200ms ease-out;
+  transform-origin: -14px 15px;
 
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
+  &.ng-enter {
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.85, 0.25, 1),
+      opacity 100ms ease-out;
+  }
+
+  &.ng-leave {
+    pointer-events: none;
+    transition:
+      transform 180ms ease-in,
+      opacity 110ms ease-in 70ms;
   }
 
   &.ng-enter,
   &.ng-leave.ng-leave-active {
-    transform: translateX(calc(-100% - 6px));
-    clip-path: inset(-40px -40px -40px calc(100% + 6px));
+    transform: scale(0.3);
+    opacity: 0;
   }
 
   &.ng-leave,
   &.ng-enter.ng-enter-active {
     transform: none;
-    clip-path: inset(-40px -40px -40px 0);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.ng-enter,
+    &.ng-leave {
+      transition: none;
+    }
   }
 }
 
