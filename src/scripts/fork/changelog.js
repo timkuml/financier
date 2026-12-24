@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.117",
+    date: "2026-12-24 19:59",
+    changes: [
+      "Seitenleiste: „Konto hinzufügen“ ist klein, dünn und blass und hält sich unter den Konten zurück.",
+    ],
+  },
+  {
     version: "1.116",
     date: "2026-12-24 19:55",
     changes: [
