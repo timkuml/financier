@@ -3,11 +3,11 @@
 Einmalig, ca. 10 Minuten. Danach gleichen Mac und iPhone alle Budgets über
 `https://financier.example.com/sync/sync.php` ab.
 
-## 1. Datenbank anlegen (konsoleH)
+## 1. Datenbank anlegen
 
-1. In der konsoleH die Domain wählen → **Datenbanken → MySQL** → neue Datenbank anlegen.
+1. In der Verwaltung deines Webhostings eine neue **MySQL-Datenbank** anlegen.
 2. Notieren: **Datenbankname**, **Benutzer**, **Passwort** und den **Host**
-   (steht dort, meist `localhost` oder `sqlXXX.your-server.de`).
+   (steht dort, oft `localhost`).
 
 Die Tabellen legt `sync.php` beim ersten Abgleich selbst an (alle beginnen mit `fs_`).
 Der normale Datenbank-Benutzer reicht. Ein Benutzer mit nur Lese-/Schreibrechten geht auch,

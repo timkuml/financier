@@ -11,7 +11,7 @@
 // PHP-Datei gibt sie ohnehin nichts aus).
 
 return [
-    // MySQL-Zugang aus der konsoleH (Datenbanken → MySQL)
+    // MySQL-Zugang aus der Verwaltung deines Webhostings
     'db_host' => 'localhost',
     'db_name' => 'DATENBANKNAME',
     'db_user' => 'BENUTZERNAME',

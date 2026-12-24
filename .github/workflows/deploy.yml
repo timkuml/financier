@@ -1,13 +1,13 @@
-# Fork-only: builds the app and uploads dist/ to the Hetzner webhosting
+# Fork-only: builds the app and uploads dist/ to the own web hosting
 # (financier.example.com) via FTPS. Only changed files are transferred.
 #
 # Required repository secrets:
-#   FTP_SERVER      e.g. wwwXXX.your-server.de
+#   FTP_SERVER      host name of the FTP server
 #   FTP_USERNAME    FTP user of the webhosting
 #   FTP_PASSWORD    FTP password
 #   FTP_SERVER_DIR  target folder on the server, must end with "/"
 
-name: Deploy to Hetzner
+name: Deploy to web hosting
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-hetzner
+  group: deploy
   cancel-in-progress: false
 
 jobs:
@@ -26,9 +26,9 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "26.12.1"
           cache: pnpm

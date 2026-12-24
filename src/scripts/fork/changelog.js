@@ -864,7 +864,7 @@ export default [
   {
     version: "1.4",
     date: "2026-12-16 17:31",
-    changes: ["Automatisches Deployment auf Hetzner per GitHub Action."],
+    changes: ["Automatisches Deployment auf den Webspace per GitHub Action."],
   },
   {
     version: "1.3",
