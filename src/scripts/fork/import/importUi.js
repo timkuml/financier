@@ -2,13 +2,15 @@
 //
 // Upstream hooks:
 // - src/views/account.html: <fork-import-button> in the action row,
-//   <fork-import-panel> below it, `fork-unconfirmed` class on the rows.
+//   <fork-import-panel> below it, `fork-unconfirmed` class on the rows, tag
+//   `fork-pending` ("vorgemerkt") in front of the memo.
 // - bulkEditTransactions.html: fork-confirm-imports ("Bestätigen").
 // - transactionEditor.html: fork-save-rule ("Speichern + Regel").
 // - transactionEditor.js, submit(): saving confirms an imported transaction.
 
 import "./import.scss";
 import importUiHtml from "./importUi.html?raw";
+import monthsHtml from "./months.html?raw";
 import ruleDialogHtml from "./ruleDialog.html?raw";
 
 // How long a result without open points stays visible.
@@ -30,7 +32,7 @@ angular
 
   .directive(
     "forkImportPanel",
-    ($timeout, $translate, forkImport, forkPanels) => ({
+    ($timeout, $translate, $filter, forkImport, forkPanels, forkSheet) => ({
       restrict: "E",
       // No own scope: the button in the action row uses `importUi` too.
       template: `
@@ -39,6 +41,14 @@ angular
           <i class="fa" ng-class="importUi.result.open ? 'fa-exclamation-triangle' : 'fa-check'"></i>
           <span>{{importUi.result.text}}</span>
           <button type="button" ng-click="importUi.result = null"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="fork-import-result" ng-if="importUi.months" ng-click="dbCtrl.stopPropagation($event)">
+          <i class="fa fa-calendar"></i>
+          <span>
+            {{importUi.months.text}} ·
+            <a href="" ng-click="importUi.showMonths()">{{'FORK_IMPORT_SHOW' | translate}}</a>
+          </span>
+          <button type="button" ng-click="importUi.months = null"><i class="fa fa-times"></i></button>
         </div>
       `,
       link(scope, element) {
@@ -52,6 +62,7 @@ angular
           busy: false,
           asking: false,
           result: null,
+          months: null, // purchases around the change of the month
 
           accounts: () =>
             (openAccounts = sameList(
@@ -68,6 +79,7 @@ angular
             ui.busy = true;
             ui.current = 1;
             showResult(null);
+            ui.months = null;
 
             forkImport
               .run({
@@ -78,7 +90,10 @@ angular
                 onProgress: (n) => scope.$applyAsync(() => (ui.current = n)),
               })
               .then(
-                (r) => showResult(describe(r)),
+                (r) => {
+                  showResult(describe(r));
+                  ui.months = describeMonths(r);
+                },
                 (error) => {
                   console.error("Screenshot import failed", error);
                   showResult({
@@ -92,6 +107,23 @@ angular
                 ui.files = [];
                 input.value = "";
               });
+          },
+
+          // Moves single purchases to the other month. Without a click the
+          // months stay as the import has chosen them.
+          showMonths() {
+            const { transactions } = accountCtrl.manager;
+            forkSheet.open({
+              template: monthsHtml,
+              dbCtrl,
+              values: {
+                items: ui.months.items.filter(
+                  ({ trans }) => transactions[trans.id],
+                ),
+                name: ({ memo, payee }) =>
+                  memo || dbCtrl.getPayeeName(payee) || "",
+              },
+            });
           },
 
           confirmAll() {
@@ -122,6 +154,8 @@ angular
           }
           const parts = [t("FORK_IMPORT_ADDED", r.added)];
           [
+            [r.pending, "FORK_IMPORT_PENDING"],
+            [r.settled, "FORK_IMPORT_SETTLED"],
             [r.planned, "FORK_IMPORT_PLANNED"],
             [r.known, "FORK_IMPORT_KNOWN"],
             [r.uncertain, "FORK_IMPORT_UNCERTAIN"],
@@ -133,6 +167,32 @@ angular
           return {
             open: !!(r.uncertain || r.maybeKnown || r.undated || r.unreadable),
             text: parts.join(" · "),
+          };
+        }
+
+        // "3 Käufe vom Dezember wurden erst im Januar gebucht"
+        function describeMonths({ late, early }) {
+          const items = [...late, ...early];
+          if (!items.length) {
+            return null;
+          }
+          const counted = late.length ? late : early;
+          const names = (key) => [
+            ...new Set(
+              counted.map((item) => $filter("date")(item[key], "MMMM")),
+            ),
+          ];
+          const [before, after] = [names("before"), names("after")];
+          const key = late.length ? "FORK_IMPORT_LATE" : "FORK_IMPORT_EARLY";
+          const single = before.length === 1 && after.length === 1;
+          const one = counted.length === 1 ? "_ONE" : "";
+          return {
+            items,
+            text: $translate.instant(single ? key + one : `${key}_MIXED`, {
+              count: counted.length,
+              before: before[0],
+              after: after[0],
+            }),
           };
         }
 
@@ -153,8 +213,9 @@ angular
           () => (ui.asking = false),
         );
 
-        // For ng-class on the rows.
+        // For the rows.
         scope.forkIsUnconfirmed = forkImport.isUnconfirmed;
+        scope.forkIsPending = forkImport.isPending;
 
         scope.$on("$destroy", () => $timeout.cancel(hideResult));
       },

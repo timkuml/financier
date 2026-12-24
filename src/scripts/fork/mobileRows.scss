@@ -172,7 +172,7 @@ $fork-account-cell: ".account__td--large:not(.account__td--payee):not(.account__
     .account__cell-memo {
       grid-column: 5;
 
-      &:has(> span > span:empty) {
+      &:has(> span > span:empty):not(:has(.fork-pending)) {
         display: none;
       }
 

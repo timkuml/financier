@@ -215,6 +215,23 @@ const en = {
   FORK_IMPORT_FAILED: "The screenshots could not be read. Please try again.",
   FORK_IMPORT_NOTHING: "No bookings found on the screenshots.",
   FORK_IMPORT_ADDED: "{{count}} new",
+  FORK_IMPORT_PENDING: "{{count}} of them pending",
+  FORK_IMPORT_SETTLED: "{{count}} pending now booked",
+  FORK_PENDING: "pending",
+  FORK_IMPORT_SHOW: "Show",
+  FORK_IMPORT_LATE:
+    "{{count}} purchases from {{before}} were only booked in {{after}}",
+  FORK_IMPORT_LATE_ONE:
+    "1 purchase from {{before}} was only booked in {{after}}",
+  FORK_IMPORT_LATE_MIXED:
+    "{{count}} purchases were only booked in the following month",
+  FORK_IMPORT_EARLY:
+    "{{count}} card payments from early {{after}} may belong to {{before}}",
+  FORK_IMPORT_EARLY_ONE:
+    "1 card payment from early {{after}} may belong to {{before}}",
+  FORK_IMPORT_EARLY_MIXED:
+    "{{count}} card payments may belong to the month before",
+  FORK_IMPORT_MONTHS: "Which month do they count in?",
   FORK_IMPORT_KNOWN: "{{count}} already there",
   FORK_IMPORT_UNCERTAIN: "{{count}} hard to read (red flag)",
   FORK_IMPORT_MAYBE_KNOWN: "{{count}} maybe entered already (red flag)",
@@ -457,6 +474,21 @@ const de = {
     "Die Screenshots ließen sich nicht lesen. Bitte noch einmal versuchen.",
   FORK_IMPORT_NOTHING: "Keine Buchungen auf den Screenshots gefunden.",
   FORK_IMPORT_ADDED: "{{count}} neu",
+  FORK_IMPORT_PENDING: "davon {{count}} vorgemerkt",
+  FORK_IMPORT_SETTLED: "{{count}} vorgemerkte jetzt gebucht",
+  FORK_PENDING: "vorgemerkt",
+  FORK_IMPORT_SHOW: "Ansehen",
+  FORK_IMPORT_LATE:
+    "{{count}} Käufe vom {{before}} wurden erst im {{after}} gebucht",
+  FORK_IMPORT_LATE_ONE: "1 Kauf vom {{before}} wurde erst im {{after}} gebucht",
+  FORK_IMPORT_LATE_MIXED: "{{count}} Käufe wurden erst im Folgemonat gebucht",
+  FORK_IMPORT_EARLY:
+    "{{count}} Kartenzahlungen von Anfang {{after}} sind vielleicht noch vom {{before}}",
+  FORK_IMPORT_EARLY_ONE:
+    "1 Kartenzahlung von Anfang {{after}} ist vielleicht noch vom {{before}}",
+  FORK_IMPORT_EARLY_MIXED:
+    "{{count}} Kartenzahlungen sind vielleicht noch vom Vormonat",
+  FORK_IMPORT_MONTHS: "In welchem Monat zählen sie?",
   FORK_IMPORT_KNOWN: "{{count}} schon vorhanden",
   FORK_IMPORT_UNCERTAIN: "{{count}} unsicher gelesen (rote Flagge)",
   FORK_IMPORT_MAYBE_KNOWN:

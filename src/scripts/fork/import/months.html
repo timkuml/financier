@@ -1,0 +1,32 @@
+<h2 class="fork-sheet__title">{{'FORK_IMPORT_MONTHS' | translate}}</h2>
+
+<div class="fork-sheet__list fork-import-months">
+  <div class="fork-sheet__row" ng-repeat="item in items">
+    <span class="fork-sheet__name"
+      >{{name(item.trans)}}
+      <small>{{item.trans.value | forkMoney:dbCtrl}}</small></span
+    >
+    <span class="fork-import-months__choice">
+      <button
+        type="button"
+        ng-class="{'fork-import-months__on': item.isBefore()}"
+        aria-pressed="{{item.isBefore()}}"
+        ng-click="item.move(true)"
+      >
+        {{item.before | date:'MMMM'}}
+      </button>
+      <button
+        type="button"
+        ng-class="{'fork-import-months__on': !item.isBefore()}"
+        aria-pressed="{{!item.isBefore()}}"
+        ng-click="item.move(false)"
+      >
+        {{item.after | date:'MMMM'}}
+      </button>
+    </span>
+  </div>
+</div>
+
+<button type="button" class="fork-sheet__primary" ng-click="close()">
+  {{'FORK_RULES_DONE' | translate}}
+</button>

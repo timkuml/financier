@@ -23,8 +23,8 @@ const parse = (words, extra) =>
   parseScreenshot({ words, width: 1000, height: 2160, ...extra }, today);
 
 describe("fork: bank screenshot", () => {
-  it("reads rows below date headers only", () => {
-    const { rows, undated } = parse([
+  it("reads booked and pending rows, but not the balance", () => {
+    const { rows, pending, undated } = parse([
       word("Girokonto", 40, 300),
       word("100,00", 720, 320, 870),
       word("EUR", 880, 320, 950),
@@ -43,6 +43,9 @@ describe("fork: bank screenshot", () => {
         uncertain: false,
       },
       { date: "2026-12-21", cents: 1500, text: "Muster", uncertain: false },
+    ]);
+    expect(pending).toEqual([
+      { cents: -1900, text: "TICKETS", uncertain: false },
     ]);
     expect(undated).toEqual([]);
   });

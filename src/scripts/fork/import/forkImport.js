@@ -8,15 +8,30 @@
 //     unconfirmed         light blue row until it is saved in the editor or
 //                         confirmed
 //     flagged             the import has set the red flag (uncertain)
+//     pending             the bank had not booked it yet; `date` is the day of
+//                         the import then
 //   }
+//
+// Pending ones count right away. A later import finds them again (settle):
+// text and date become those of the bank, category and memo stay. If the bank
+// books it in a later month, the transaction keeps its own date, because the
+// money was planned in the month of the purchase.
 
 import moment from "moment";
 
 import { readScreenshots } from "./ocr.js";
 import { similar } from "./bankScreenshot.js";
-import { mergeScreenshots, splitKnown } from "./matching.js";
+import { mergePending, mergeScreenshots, splitKnown } from "./matching.js";
+import { shortId } from "../docs.js";
 
 const RED = "#ff0000";
+
+// Card payments booked up to this day of a month can be from the month before.
+const LATE_UNTIL = 5;
+const CARD = /^visa\b/i;
+
+const toDate = (day) => moment(day).toDate();
+const isLaterMonth = (a, b) => a.slice(0, 7) > b.slice(0, 7);
 
 angular
   .module("financier")
@@ -25,22 +40,59 @@ angular
 
     const isUnconfirmed = (trans) => !!(info(trans) || {}).unconfirmed;
 
+    const isPending = (trans) => !!(info(trans) || {}).pending;
+
     // Changes the data only; the caller saves (editor: with everything else).
     // The red flag has done its job then, unless it got another color.
     function markConfirmed(trans) {
       if (!isUnconfirmed(trans)) {
         return false;
       }
-      const { text, date, cents, flagged } = info(trans);
+      const { text, date, cents, flagged, pending } = info(trans);
       trans.data.forkImport = { text, date, cents };
+      if (pending) {
+        trans.data.forkImport.pending = true;
+      }
       if (flagged && trans.data.flag === RED) {
         trans.data.flag = null;
       }
       return true;
     }
 
+    // Several changes, saved once: two saves at once would be a conflict.
+    function saveOnce(trans, change) {
+      const all = [trans, trans.transfer]
+        .concat(trans.splits.map((s) => s.transfer))
+        .filter(Boolean);
+      const saves = all.map((t) => t.fn);
+      all.forEach((t) => (t.fn = null));
+      change();
+      all.forEach((t, i) => (t.fn = saves[i]));
+      all.forEach((t) => t._emitChange());
+    }
+
+    // The bank has booked a pending one. Returns true if the transaction
+    // keeps its date, because the bank was only that far in a later month.
+    function settle(trans, { date, cents, text }, plan) {
+      const own = moment(trans.date).format("YYYY-MM-DD");
+      const late = isLaterMonth(date, own);
+      saveOnce(trans, () => {
+        const old = { ...info(trans) };
+        delete old.pending;
+        trans.data.forkImport = { ...old, text, date, cents };
+        if (plan) {
+          trans.data.forkPlan = { id: shortId(plan._id), due: plan.date };
+        }
+        if (!late && date !== own) {
+          trans.date = toDate(date);
+        }
+      });
+      return late;
+    }
+
     return {
       isUnconfirmed,
+      isPending,
       markConfirmed,
       text: (trans) => (info(trans) || {}).text,
 
@@ -79,22 +131,63 @@ angular
           const unit = Math.pow(10, currencyDigits - 2);
 
           const existing = account.transactions.map((trans) => {
-            const { text, date, cents } = info(trans) || {};
+            const { text, date, cents, pending } = info(trans) || {};
+            const value = Math.round(trans.value / unit);
             return {
+              trans,
               importText: text,
+              pending: !!pending,
+              value,
               date: date || moment(trans.date).format("YYYY-MM-DD"),
-              cents: text ? cents : Math.round(trans.value / unit),
+              cents: text ? cents : value,
             };
           });
 
-          const rows = mergeScreenshots(pages.map((p) => p.rows));
-          const { fresh, known } = splitKnown(rows, existing);
+          const today = moment().format("YYYY-MM-DD");
+          const rows = [
+            ...mergeScreenshots(pages.map((p) => p.rows)),
+            ...mergePending(pages, today),
+          ];
+          const { fresh, known, settled } = splitKnown(rows, existing);
           const usedRules = [];
+
+          // What the unconfirmed transaction of a row remembers
+          const remember = ({ date, cents, text, pending }, flagged) => ({
+            text,
+            date,
+            cents,
+            unconfirmed: true,
+            flagged,
+            ...(pending && { pending }),
+          });
+
+          // Purchases around the change of the month, see monthItem()
+          const late = [];
+          const early = [];
 
           // The real booking replaces the planned one. Oldest first: a
           // series is open for one day at a time.
           const plannedAmounts = [];
           const matched = new Set();
+
+          settled.forEach(({ row, existing: { trans } }) => {
+            // Its text as pending may not have told that it was planned.
+            const hit =
+              !trans.data.forkPlan &&
+              forkPlanned.match(account.id, {
+                date: row.date,
+                text: row.text,
+                value: row.cents * unit,
+              });
+            if (settle(trans, row, hit && hit.plan)) {
+              late.push(monthItem(trans, trans.date, toDate(row.date)));
+            }
+            if (hit) {
+              forkPlanned.advance(hit.plan);
+              plannedAmounts.push(hit);
+            }
+          });
+
           [...fresh]
             .sort((a, b) => a.date.localeCompare(b.date))
             .forEach((row) => {
@@ -107,14 +200,14 @@ angular
               if (!hit) {
                 return;
               }
-              const flagged = row.uncertain || row.maybeKnown;
+              const flagged = !!(row.uncertain || row.maybeKnown);
               forkPlanned.create(hit.plan, {
                 value: hit.value,
                 date,
                 imported: {
                   account: account.id,
                   flag: flagged ? RED : null,
-                  data: { text, date, cents, unconfirmed: true, flagged },
+                  data: remember(row, flagged),
                 },
               });
               forkPlanned.advance(hit.plan);
@@ -128,7 +221,7 @@ angular
               return;
             }
             const { date, cents, text } = row;
-            const flagged = row.uncertain || row.maybeKnown;
+            const flagged = !!(row.uncertain || row.maybeKnown);
             const rule =
               account.onBudget && forkImportRules.find(budgetRecord, text);
             const category = rule && categoryExists(dbCtrl, rule.category);
@@ -143,10 +236,20 @@ angular
               memo: text,
               category: category ? rule.category : null,
               flag: flagged ? RED : null,
-              forkImport: { text, date, cents, unconfirmed: true, flagged },
+              forkImport: remember(row, flagged),
             });
             manager.addTransaction(trans);
             myBudget.put(trans);
+
+            if (
+              !row.pending &&
+              cents < 0 &&
+              CARD.test(text) &&
+              +date.slice(8) <= LATE_UNTIL
+            ) {
+              const before = moment(date).startOf("month").subtract(1, "day");
+              early.push(monthItem(trans, before.toDate(), toDate(date)));
+            }
           });
 
           forkImportRules.count(budgetRecord, usedRules);
@@ -173,6 +276,10 @@ angular
             added: fresh.length,
             planned: matched.size,
             known: known.length,
+            pending: fresh.filter((r) => r.pending).length,
+            settled: settled.length,
+            late,
+            early,
             uncertain: fresh.filter((r) => r.uncertain).length,
             maybeKnown: fresh.filter((r) => r.maybeKnown).length,
             undated,
@@ -181,6 +288,23 @@ angular
         });
       },
     };
+
+    // A purchase that can count in one of two months; `before` and `after` are
+    // its date in either of them.
+    function monthItem(trans, before, after) {
+      const item = {
+        trans,
+        before,
+        after,
+        isBefore: () => moment(trans.date).isSame(before, "month"),
+        move(toBefore) {
+          if (item.isBefore() !== toBefore) {
+            trans.date = new Date(toBefore ? before : after);
+          }
+        },
+      };
+      return item;
+    }
 
     function categoryExists(dbCtrl, id) {
       return (

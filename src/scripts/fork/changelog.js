@@ -8,6 +8,15 @@
 
 export default [
   {
+    version: "1.108",
+    date: "2026-12-24 10:08",
+    changes: [
+      "Import: Vorgemerkte Umsätze kommen jetzt mit. Sie bekommen den Tag des Imports als Datum, tragen den Hinweis „vorgemerkt“ und zählen sofort im Budget.",
+      "Beim nächsten Import findet die App sie wieder, sobald die Bank sie gebucht hat, und übernimmt das Datum der Bank. Kategorie und Notiz bleiben. Passt es nur halb, zum Beispiel weil sich beim Tanken der Betrag geändert hat, kommt die gebuchte Zeile mit roter Flagge dazu, und du löschst die überflüssige.",
+      "Monatswechsel: Bucht die Bank einen vorgemerkten Kauf erst im nächsten Monat, bleibt er im Monat des Kaufs. Nach dem Import steht dazu eine Zeile, und unter „Ansehen“ verschiebst du einzelne Käufe mit einem Tipp in den anderen Monat, auch Kartenzahlungen vom 1. bis 5.",
+    ],
+  },
+  {
     version: "1.107",
     date: "2026-12-23 18:32",
     changes: [

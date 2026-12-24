@@ -67,6 +67,59 @@ $fork-unconfirmed-stripe: mix($blue-hover, $white, 22%);
   }
 }
 
+.fork-import-result a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+// "vorgemerkt" in front of the memo
+.account .fork-pending {
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  margin-right: 0.4em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.85em;
+  font-style: normal;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+// "Ansehen": purchases around the change of the month
+.fork-sheet .fork-import-months {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.fork-sheet .fork-import-months__choice {
+  display: flex;
+  flex: none;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--sheet-line);
+  overflow: hidden;
+
+  button {
+    min-height: 36px;
+    margin: 0;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--sheet-muted);
+    font: inherit;
+    font-size: 0.93em;
+    cursor: pointer;
+  }
+
+  .fork-import-months__on {
+    background: var(--sheet-chosen);
+    color: var(--sheet-ink);
+    font-weight: 700;
+  }
+}
+
 .fork-save-rule--disabled {
   opacity: 0.5;
   cursor: default;

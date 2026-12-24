@@ -4,11 +4,12 @@
 // Layout of the bank app (all positions relative to the image width):
 //   21. Dezember                     EUR    <- date header, starts at the left
 //   [icon] VISA MUSTER APOTHEKE   -20,50    <- text (1-3 lines), amount right
-//   Vorgemerkter Umsatz              EUR    <- header without a date: ignored
+//   Vorgemerkter Umsatz              EUR    <- pending: not booked, no date yet
 //   ( Übersicht  Insight  ... Service )     <- tab bar floating over the list
 //
-// Only rows below a visible date header count. Everything else (balance,
-// pending bookings, rows cut off by the tab bar or the image edge) is left out.
+// Only rows below a visible date header or the header of the pending ones
+// count. Everything else (balance, rows cut off by the tab bar or the image
+// edge) is left out.
 
 const HEADER_LEFT = 0.08; // a header starts left of this
 const TEXT_LEFT = 0.115; // left of this are only the icons
@@ -103,6 +104,10 @@ export function resolveDate({ day, month, year }, today = new Date()) {
   return `${y}-${two(month + 1)}-${two(day)}`;
 }
 
+// "Vorgemerkter Umsatz", "Vorgemerkte Umsätze", with a few misread characters
+const isPendingHeader = (text) =>
+  distance(text.toLowerCase().slice(0, 10), "vorgemerkt") <= 3;
+
 const middle = (w) => (w.y0 + w.y1) / 2;
 
 // Words -> lines from top to bottom, words from left to right.
@@ -132,9 +137,10 @@ const lineText = (words) => words.map((w) => w.text).join(" ");
  * @param {function} [page.isInflow] - (word) => is the amount on the green
  *   background of incoming money? Checks the sign the OCR has read.
  * @param {Date} [today]
- * @returns {{rows: Array, undated: Array, unreadable: number}} rows:
- *   { date, cents, text, uncertain }; undated: the same without a date, for
- *   rows above the first header.
+ * @returns {{rows: Array, pending: Array, undated: Array,
+ *   unreadable: number}} rows: { date, cents, text, uncertain }; without a
+ *   date: pending (not booked by the bank yet) and undated (rows above the
+ *   first header).
  */
 export function parseScreenshot(
   { words, width, height, isInflow },
@@ -175,7 +181,7 @@ export function parseScreenshot(
       if (date || (isHeaderRow && !/\d,\d{2}/.test(lineText(left)))) {
         sections.push({
           date,
-          pending: /^vorgemerkt/i.test(lineText(left)),
+          pending: !date && isPendingHeader(lineText(left)),
           amounts: [],
           texts: [],
         });
@@ -211,13 +217,9 @@ export function parseScreenshot(
     }
   });
 
-  const result = { rows: [], undated: [], unreadable: 0 };
+  const result = { rows: [], pending: [], undated: [], unreadable: 0 };
 
   sections.forEach((section) => {
-    if (section.pending) {
-      return;
-    }
-
     const rows = section.amounts.map((amount) => ({ amount, texts: [] }));
     let orphans = 0;
     section.texts.forEach((text) => {
@@ -246,6 +248,9 @@ export function parseScreenshot(
 
     if (section.date) {
       parsed.forEach((b) => result.rows.push({ date: section.date, ...b }));
+      result.unreadable += orphans;
+    } else if (section.pending) {
+      result.pending.push(...parsed);
       result.unreadable += orphans;
     } else if (section.first) {
       // Balance and buttons are up there too: only complete rows count.
