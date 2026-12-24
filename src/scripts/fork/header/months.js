@@ -3,9 +3,10 @@
 // - forkMonths: the choice of this device (localStorage) and what the current
 //   width makes of it
 // - fork-month-columns: on the budget table, replaces upstream's flex-months.
-//   Measures the width, hides columns when the months get narrow and keeps
-//   a few months from filling the whole window (not on the iPhone). Also
-//   tells the header where the months begin
+//   Measures the width and hides columns when the months get narrow. The
+//   months fill the window, or keep a fixed width if the device chose that
+//   (not with "Auto", not on the iPhone). Also tells the header where the
+//   months begin
 // - forkMonthName: the month above its columns
 //
 // The controls are in the header (monthControl.js), the choice of the column
@@ -22,6 +23,7 @@ import {
 
 const COUNT_KEY = "forkMonths.count";
 const COLUMN_KEY = "forkMonths.column";
+const FIXED_KEY = "forkMonths.fixedWidth";
 
 // Two columns: the budget and one of these.
 const BESIDE_BUDGET = ["balance", "outflow"];
@@ -36,6 +38,8 @@ angular
       count: 1,
       max: 1,
       columns: 3,
+      fixed: localStorage.getItem(FIXED_KEY) === "true",
+      canFix: false, // the fixed width would leave something free
       widest: null,
     };
     let size = null;
@@ -46,9 +50,9 @@ angular
           state,
           monthLayout(size.width, size.labelWidth, state.choice),
         );
-        state.widest = isPhone()
-          ? null
-          : widestTable(state.count, size.labelWidth);
+        const widest = widestTable(state.count, size.labelWidth);
+        state.canFix = !isPhone() && !!state.choice && widest < size.width;
+        state.widest = state.canFix && state.fixed ? widest : null;
         $rootScope.$emit("budget:columns", state.count);
       }
     }
@@ -63,6 +67,11 @@ angular
         } else {
           localStorage.removeItem(COUNT_KEY);
         }
+        update();
+      },
+      toggleFixed() {
+        state.fixed = !state.fixed;
+        localStorage.setItem(FIXED_KEY, state.fixed);
         update();
       },
       columnChoices: () => (state.columns === 2 ? BESIDE_BUDGET : COLUMNS),

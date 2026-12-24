@@ -6,6 +6,7 @@ const en = {
   FORK_MONTHS: "Months",
   FORK_MONTHS_AUTO: "Auto",
   FORK_MONTHS_AUTO_HINT: "As many months as fit with all columns",
+  FORK_MONTHS_FILL: "Months fill the whole width",
   FORK_MONTHS_TODAY: "Today",
   FORK_MONTHS_HINT:
     "Click: start at this month. Drag: show exactly these months.",
@@ -20,6 +21,7 @@ const de = {
   FORK_MONTHS: "Monate",
   FORK_MONTHS_AUTO: "Auto",
   FORK_MONTHS_AUTO_HINT: "So viele Monate, wie mit allen Spalten passen",
+  FORK_MONTHS_FILL: "Monate füllen die ganze Breite",
   FORK_MONTHS_TODAY: "Heute",
   FORK_MONTHS_HINT: "Klick: ab diesem Monat. Ziehen: genau diese Monate.",
   FORK_MONTHS_COLUMN: "Welche Spalte zu sehen ist",

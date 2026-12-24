@@ -181,6 +181,7 @@ fork-month-control {
 }
 
 .fork-count__button {
+  flex: none;
   min-width: 30px;
   height: 100%;
   padding: 0 8px;
@@ -196,6 +197,10 @@ fork-month-control {
     opacity: 0.35;
     cursor: default;
   }
+}
+
+.fork-bar .fork-count__fill {
+  border-left: 1px solid rgba(128, 128, 128, 0.35);
 }
 
 .fork-count--bar {
@@ -294,8 +299,10 @@ fork-month-control {
   width: 310px;
   padding: 12px 14px 14px;
 
+  // Holds the number of months too.
   @media #{$narrow} {
-    width: 360px;
+    width: max-content;
+    min-width: 360px;
   }
 
   button {
@@ -597,6 +604,7 @@ fork-sync-button {
 
   .fork-year {
     width: 100%;
+    min-width: 0;
   }
 
   .fork-year__hint,

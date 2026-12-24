@@ -32,6 +32,7 @@ angular
       scope.options = forkMonths.options;
       scope.isPhone = isPhone;
       scope.choose = forkMonths.choose;
+      scope.toggleFixed = forkMonths.toggleFixed;
       scope.isChosen = (count) =>
         forkMonths.state.choice
           ? forkMonths.state.choice === count
@@ -173,7 +174,8 @@ angular
     },
   }))
 
-  // 1 2 3 4 6 Auto, in the header and (narrow windows) in the year panel.
+  // 1 2 3 4 6 Auto and the switch between filling the window and a fixed
+  // width, in the header and (narrow windows) in the year panel.
   .directive("forkMonthCount", () => ({
     restrict: "E",
     template: `
@@ -193,5 +195,15 @@ angular
         ng-class="{'fork-count__button--on': !months.choice}"
         ng-click="choose(null)"
         title="{{'FORK_MONTHS_AUTO_HINT' | translate}}"
-      >{{'FORK_MONTHS_AUTO' | translate}}</button>`,
+      >{{'FORK_MONTHS_AUTO' | translate}}</button>
+      <button
+        type="button"
+        class="fork-count__button fork-count__fill"
+        ng-if="!isPhone()"
+        ng-class="{'fork-count__button--on': months.canFix && !months.fixed}"
+        ng-disabled="!months.canFix"
+        ng-click="toggleFixed()"
+        aria-pressed="{{!months.canFix || !months.fixed}}"
+        title="{{'FORK_MONTHS_FILL' | translate}}"
+      ><i class="fa fa-arrows-h"></i></button>`,
   }));

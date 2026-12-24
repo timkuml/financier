@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.118",
+    date: "2026-12-24 20:27",
+    changes: [
+      "Budget am Mac: Die Monate füllen wieder die ganze Breite, bei „Auto“ immer. Der neue Knopf mit dem Doppelpfeil neben „Auto“ schaltet bei einer gewählten Monatszahl auf eine feste Monatsbreite um, dann bleibt rechts frei. Jedes Gerät merkt sich das.",
+    ],
+  },
+  {
     version: "1.117",
     date: "2026-12-24 19:59",
     changes: [

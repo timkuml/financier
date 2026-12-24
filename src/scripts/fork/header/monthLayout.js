@@ -9,7 +9,7 @@ const THREE_COLUMNS = 205;
 const TWO_COLUMNS = 140;
 const ONE_COLUMN = 68;
 
-// Wider than this a month only pulls its amounts apart.
+// Width of a month when the months do not fill the window.
 const WIDEST_MONTH = 260;
 const GAP = 5; // between two months
 
