@@ -8,6 +8,13 @@
 
 export default [
   {
+    version: "1.120",
+    date: "2026-12-25 00:21",
+    changes: [
+      "Budget am Mac: Die feste Monatsbreite (Knopf mit dem Doppelpfeil) ist breiter: 300 statt 260 Pixel.",
+    ],
+  },
+  {
     version: "1.119",
     date: "2026-12-25 00:10",
     changes: [

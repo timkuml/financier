@@ -32,8 +32,8 @@ describe("month layout", () => {
   });
 
   it("limits the width of a month", () => {
-    expect(widestTable(1, 160)).toBe(420);
-    expect(widestTable(3, 160)).toBe(950);
+    expect(widestTable(1, 160)).toBe(460);
+    expect(widestTable(3, 160)).toBe(1070);
   });
 
   it("picks the visible columns", () => {

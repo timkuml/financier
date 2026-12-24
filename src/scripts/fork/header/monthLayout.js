@@ -10,7 +10,7 @@ const TWO_COLUMNS = 140;
 const ONE_COLUMN = 68;
 
 // Width of a month when the months do not fill the window.
-const WIDEST_MONTH = 260;
+const WIDEST_MONTH = 300;
 const GAP = 5; // between two months
 
 const MOST_MONTHS = 12;
